@@ -180,3 +180,53 @@ main {
   font-weight: 700;
   border-bottom: none;
 }
+
+.dario-game {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.dario-game p {
+  margin: 0;
+  text-align: center;
+}
+
+/* 9:16 like the recorded clip, small enough to see the whole game on one screen. */
+.dario-game canvas {
+  width: min(100%, 75dvh * 9 / 16);
+  height: auto;
+  border-radius: 12px;
+}
+
+.game-buttons,
+.touch-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dario-game button {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dario-game button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.touch-buttons button {
+  min-width: 72px;
+  min-height: 56px;
+  font-size: 1.4rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

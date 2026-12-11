@@ -18,6 +18,9 @@ export function HomePage() {
         <li>
           <Link to="/cagr-calculator">{text.navCagr}</Link>: {text.cagrToolDesc}
         </li>
+        <li>
+          <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
+        </li>
       </ul>
     </>
   )
