@@ -13,6 +13,7 @@ export function Header() {
         <NavLink to="/salary-calculator">{text.navSalary}</NavLink>
         <NavLink to="/loan-calculator">{text.navLoan}</NavLink>
         <NavLink to="/cagr-calculator">{text.navCagr}</NavLink>
+        <NavLink to="/dario-game">{text.navDarioGame}</NavLink>
       </nav>
       <LanguageSwitcher />
     </header>
