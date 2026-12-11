@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { formatMoneyInput, parseMoney } from './money'
+import { formatMoneyInput, parseMoney } from '../../src/money'
 
 describe('parseMoney', () => {
   test.each([

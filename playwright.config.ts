@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
-  testDir: 'e2e',
+  testDir: 'tests/e2e',
   // .e2e.ts keeps these files out of vitest's default *.test / *.spec glob
   testMatch: '*.e2e.ts',
   forbidOnly: !!process.env.CI,

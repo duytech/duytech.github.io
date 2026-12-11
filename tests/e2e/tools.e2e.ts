@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-// Expected amounts are the hand-checked cases from src/*.test.ts, so unit and E2E tests agree.
+// Expected amounts are the hand-checked cases from tests/unit/*.test.ts, so unit and E2E tests agree.
 
 function resultValue(scope: Page | Locator, label: string): Locator {
   // `has` is matched inside each row, so the row header locator must start from the page, not from `scope`.
