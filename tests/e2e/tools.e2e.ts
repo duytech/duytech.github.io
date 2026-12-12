@@ -108,6 +108,27 @@ test.describe('CAGR calculator', () => {
   })
 })
 
+test.describe('Day counter', () => {
+  test('counts days between two dates', async ({ page }) => {
+    await page.goto('/day-counter')
+    await page.getByLabel('Từ ngày').fill('2026-01-01')
+    await page.getByLabel('Đến ngày').fill('2026-12-31')
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('365')
+    await expect(resultValue(page, 'Quy đổi')).toHaveText('52 tuần 1 ngày')
+    await page.getByLabel('Tính cả ngày cuối').uncheck()
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('364')
+  })
+
+  test('a holiday button counts from today to that holiday', async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 11, 12))
+    await page.goto('/day-counter')
+    await page.getByRole('button', { name: 'Tết Nguyên đán' }).click()
+    await expect(page.getByLabel('Từ ngày')).toHaveValue('2026-12-12')
+    await expect(page.getByLabel('Đến ngày')).toHaveValue('2027-02-06')
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('57')
+  })
+})
+
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],

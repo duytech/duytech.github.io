@@ -19,6 +19,9 @@ export function HomePage() {
           <Link to="/cagr-calculator">{text.navCagr}</Link>: {text.cagrToolDesc}
         </li>
         <li>
+          <Link to="/day-counter">{text.navDayCounter}</Link>: {text.dayCounterToolDesc}
+        </li>
+        <li>
           <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
         </li>
       </ul>
