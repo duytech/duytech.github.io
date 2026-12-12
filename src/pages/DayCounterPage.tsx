@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
+import { DayCountResult } from '../components/DayCountResult.tsx'
 import { HolidayButtons } from '../components/HolidayButtons.tsx'
-import { ResultRow } from '../components/ResultRow.tsx'
 import { countDays, todayIsoDate } from '../dayCounter.ts'
 import { useText } from '../i18n.ts'
 
@@ -12,9 +12,7 @@ export function DayCounterPage() {
   const [endDate, setEndDate] = useState(todayIsoDate)
   const [includeEndDay, setIncludeEndDay] = useState(true)
 
-  const number = new Intl.NumberFormat(text.locale)
   const days = startDate && endDate ? countDays(startDate, endDate, includeEndDay) : undefined
-  const absoluteDays = Math.abs(days ?? 0)
   const today = todayIsoDate()
 
   function chooseHoliday(date: string) {
@@ -46,21 +44,7 @@ export function DayCounterPage() {
       </form>
 
       {days !== undefined ? (
-        <div className="salary-results" aria-live="polite">
-          <section>
-            <table>
-              <tbody>
-                <ResultRow
-                  label={text.weeksAndDaysLabel}
-                  value={text.weeksAndDays
-                    .replace('{weeks}', number.format(Math.floor(absoluteDays / 7)))
-                    .replace('{days}', number.format(absoluteDays % 7))}
-                />
-                <ResultRow label={text.totalDays} value={number.format(days)} total />
-              </tbody>
-            </table>
-          </section>
-        </div>
+        <DayCountResult days={days} />
       ) : (
         <p className="hint">{text.enterDayCounter}</p>
       )}
