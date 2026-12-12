@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router'
 import { CagrPage } from './pages/CagrPage.tsx'
+import { DayCounterPage } from './pages/DayCounterPage.tsx'
 import { DarioGamePage } from './pages/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -17,6 +18,7 @@ function App() {
           <Route path="/salary-calculator" element={<SalaryPage />} />
           <Route path="/loan-calculator" element={<LoanPage />} />
           <Route path="/cagr-calculator" element={<CagrPage />} />
+          <Route path="/day-counter" element={<DayCounterPage />} />
           <Route path="/dario-game" element={<DarioGamePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

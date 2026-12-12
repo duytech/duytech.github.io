@@ -7,7 +7,7 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(contentWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth)
 }
 
-for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/dario-game']) {
+for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game']) {
   test(`${path} fits the screen`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()

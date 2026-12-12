@@ -108,10 +108,23 @@ test.describe('CAGR calculator', () => {
   })
 })
 
+test.describe('Day counter', () => {
+  test('counts days between two dates', async ({ page }) => {
+    await page.goto('/day-counter')
+    await page.getByLabel('Từ ngày').fill('2026-01-01')
+    await page.getByLabel('Đến ngày').fill('2026-12-31')
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('365')
+    await expect(resultValue(page, 'Quy đổi')).toHaveText('52 tuần 1 ngày')
+    await page.getByLabel('Tính cả ngày cuối').uncheck()
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('364')
+  })
+})
+
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],
   ['/cagr-calculator', 'Nhập giá trị ban đầu, giá trị cuối kỳ và số kỳ để xem kết quả.'],
+  ['/day-counter', 'Chọn ngày bắt đầu và ngày kết thúc để xem kết quả.'],
 ]) {
   test(`${path} shows a hint and no results before input`, async ({ page }) => {
     await page.goto(path)
