@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { calculateNetSalary, calculatePersonalIncomeTax, calculateTaxBrackets } from './salary'
+import { calculateNetSalary, calculatePersonalIncomeTax, calculateTaxBrackets } from '../../src/salary'
 
 // Expected values are worked out by hand from the rules in salary.ts (effective 01/07/2026).
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { createGame, isRunOver, stepGame, TILE, type Controls, type Game } from './darioGame'
+import { createGame, isRunOver, stepGame, TILE, type Controls, type Game } from '../../src/darioGame'
 
 function run(game: Game, controls: Controls, steps: number) {
   for (let i = 0; i < steps; i++) stepGame(game, controls)
