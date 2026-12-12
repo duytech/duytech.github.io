@@ -20,7 +20,8 @@ const RUN_SPEED = 8
 const FINISH_SCREEN_FRAMES = 119
 const LOST_SCREEN_FRAMES = 45
 
-export type TileKind = 'ground' | 'pillar' | 'goldBox' | 'usedBox' | 'brick' | 'stair'
+export type Level = 1 | 2
+export type TileKind ='ground' | 'pillar' | 'goldBox' | 'usedBox' | 'brick' | 'stair'
 export type SenseKind = 'gap' | 'wall' | 'enemy' | 'box'
 export type Controls = 'bot' | { left: boolean; right: boolean; jump: boolean }
 
@@ -60,6 +61,7 @@ export interface Sense {
 }
 
 export interface Game {
+  level: Level
   /** Last completed step, -1 before the first one. */
   frame: number
   phase: 'run' | 'slide' | 'walk' | 'done' | 'lost'
@@ -88,38 +90,95 @@ export function tileAt(game: Game, x: number, y: number): Tile | undefined {
   return game.tiles.get(tileKey(Math.floor(x / TILE), Math.floor(y / TILE)))
 }
 
-function createTiles(): Map<string, Tile> {
-  const tiles = new Map<string, Tile>()
-  const put = (column: number, row: number, kind: TileKind) => tiles.set(tileKey(column, row), { column, row, kind })
+type PutTile = (column: number, row: number, kind: TileKind) => void
 
-  for (let column = 0; column < COLUMNS; column++) {
-    const isGap = (column >= 15 && column < 18) || (column >= 36 && column < 39)
-    if (isGap) continue
-    put(column, 14, 'ground')
-    put(column, 15, 'ground')
-  }
-  for (const column of [9, 10]) for (const row of [12, 13]) put(column, row, 'pillar')
-  for (const column of [28, 29]) for (const row of [11, 12, 13]) put(column, row, 'pillar')
-  put(20, 10, 'goldBox')
-  for (const column of [21, 22, 23]) put(column, 10, 'brick')
+interface LevelLayout {
+  /** Column ranges without ground, start included and end excluded. */
+  gaps: [start: number, end: number][]
+  placeTiles: (put: PutTile) => void
+  coinCells: [column: number, row: number][]
+  enemies: Enemy[]
+}
+
+function placeStairs(put: PutTile) {
   for (let column = 46; column < 51; column++) {
     const height = Math.min(column - 45, 4)
     for (let row = 14 - height; row < 14; row++) put(column, row, 'stair')
   }
+}
+
+function placePillar(put: PutTile, columns: number[], topRow: number) {
+  for (const column of columns) for (let row = topRow; row < 14; row++) put(column, row, 'pillar')
+}
+
+export const LEVELS: Record<Level, LevelLayout> = {
+  1: {
+    gaps: [[15, 18], [36, 39]],
+    placeTiles(put) {
+      placePillar(put, [9, 10], 12)
+      placePillar(put, [28, 29], 11)
+      put(20, 10, 'goldBox')
+      for (const column of [21, 22, 23]) put(column, 10, 'brick')
+      placeStairs(put)
+    },
+    coinCells: [
+      [4, 13], [5, 13], [6, 13],
+      [15, 10], [16, 10], [17, 10],
+      [9, 10], [10, 10],
+      [36, 10], [37, 10], [38, 10],
+      [31, 13], [32, 13], [33, 13],
+      [51, 7], [52, 8],
+    ],
+    enemies: [
+      { x: 25 * TILE, speed: -1.6, minX: 18 * TILE, maxX: 27 * TILE },
+      { x: 34 * TILE, speed: -1.6, minX: 30 * TILE, maxX: 35 * TILE },
+      { x: 43 * TILE, speed: -1.6, minX: 39 * TILE, maxX: 45 * TILE },
+    ],
+  },
+  2: {
+    gaps: [[12, 15], [34, 37], [42, 45]],
+    placeTiles(put) {
+      placePillar(put, [7], 11)
+      put(18, 10, 'goldBox')
+      for (const column of [19, 20]) put(column, 10, 'brick')
+      put(21, 10, 'goldBox')
+      placePillar(put, [26, 27], 11)
+      placeStairs(put)
+    },
+    coinCells: [
+      [4, 13], [5, 13],
+      [7, 9],
+      [12, 10], [13, 10], [14, 10],
+      [26, 9], [27, 9],
+      [34, 10], [35, 10], [36, 10],
+      [42, 10], [43, 10], [44, 10],
+      [51, 7], [52, 8],
+    ],
+    enemies: [
+      { x: 22 * TILE, speed: -1.8, minX: 16 * TILE, maxX: 24 * TILE },
+      { x: 30 * TILE, speed: 1.8, minX: 29 * TILE, maxX: 31 * TILE },
+      { x: 40 * TILE, speed: -1.8, minX: 37 * TILE, maxX: 41 * TILE },
+    ],
+  },
+}
+
+function createTiles(layout: LevelLayout): Map<string, Tile> {
+  const tiles = new Map<string, Tile>()
+  const put: PutTile = (column, row, kind) => tiles.set(tileKey(column, row), { column, row, kind })
+
+  for (let column = 0; column < COLUMNS; column++) {
+    if (layout.gaps.some(([start, end]) => column >= start && column < end)) continue
+    put(column, 14, 'ground')
+    put(column, 15, 'ground')
+  }
+  layout.placeTiles(put)
   return tiles
 }
 
-const COIN_CELLS = [
-  [4, 13], [5, 13], [6, 13],
-  [15, 10], [16, 10], [17, 10],
-  [9, 10], [10, 10],
-  [36, 10], [37, 10], [38, 10],
-  [31, 13], [32, 13], [33, 13],
-  [51, 7], [52, 8],
-]
-
-export function createGame(): Game {
+export function createGame(level: Level = 1): Game {
+  const layout = LEVELS[level]
   return {
+    level,
     frame: -1,
     phase: 'run',
     x: 2 * TILE,
@@ -132,13 +191,9 @@ export function createGame(): Game {
     score: 0,
     coinCount: 0,
     stompCount: 0,
-    tiles: createTiles(),
-    coins: COIN_CELLS.map(([column, row]) => ({ x: (column + 0.5) * TILE, y: (row + 0.5) * TILE, taken: false })),
-    enemies: [
-      { x: 25 * TILE, speed: -1.6, minX: 18 * TILE, maxX: 27 * TILE },
-      { x: 34 * TILE, speed: -1.6, minX: 30 * TILE, maxX: 35 * TILE },
-      { x: 43 * TILE, speed: -1.6, minX: 39 * TILE, maxX: 45 * TILE },
-    ],
+    tiles: createTiles(layout),
+    coins: layout.coinCells.map(([column, row]) => ({ x: (column + 0.5) * TILE, y: (row + 0.5) * TILE, taken: false })),
+    enemies: layout.enemies.map((enemy) => ({ ...enemy })),
     events: [],
     senses: [],
   }

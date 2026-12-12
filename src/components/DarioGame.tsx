@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { createGame, FRAMES_PER_SECOND, isRunOver, stepGame } from '../darioGame.ts'
+import { createGame, FRAMES_PER_SECOND, isRunOver, stepGame, type Level } from '../darioGame.ts'
 import { createGameAudio, type GameAudio } from '../darioGameAudio.ts'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, drawGame, type GameMode } from '../darioGameRenderer.ts'
 import { useText } from '../i18n.ts'
+import { LevelButtons } from './LevelButtons.tsx'
 
 type Action = 'left' | 'right' | 'jump'
 type Message = 'recordingCancelled' | 'recordingFailed'
@@ -38,7 +39,9 @@ const canRecord = typeof MediaRecorder !== 'undefined' && 'captureStream' in HTM
 export function DarioGame() {
   const text = useText()
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const gameRef = useRef(createGame())
+  const [level, setLevel] = useState<Level>(1)
+  const [levelTwoUnlocked, setLevelTwoUnlocked] = useState(false)
+  const gameRef = useRef(createGame(level))
   const heldRef = useRef({ left: false, right: false, jump: false })
   // Remembers a tap shorter than one step, which would be missed otherwise.
   const jumpTappedRef = useRef(false)
@@ -62,11 +65,13 @@ export function DarioGame() {
       const clipIsFull = recordingRef.current && gameRef.current.frame >= MAX_CLIP_FRAMES
       if (clipIsFull || isRunOver(gameRef.current)) {
         stopRecording()
-        gameRef.current = createGame()
+        gameRef.current = createGame(level)
       }
       const game = gameRef.current
       const held = heldRef.current
       stepGame(game, mode === 'bot' ? 'bot' : { ...held, jump: held.jump || jumpTappedRef.current })
+      // Only the visitor's own win counts, not the bot's.
+      if (mode === 'player' && game.level === 1 && game.phase === 'slide') setLevelTwoUnlocked(true)
       jumpTappedRef.current = false
       audioRef.current?.playStep(game)
     }
@@ -86,7 +91,7 @@ export function DarioGame() {
       request = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(request)
-  }, [mode, paused, text])
+  }, [level, mode, paused, text])
 
   // The browser stops drawing hidden tabs, which would leave a frozen part in the clip.
   useEffect(() => {
@@ -130,8 +135,8 @@ export function DarioGame() {
     return audioRef.current
   }
 
-  function restart() {
-    gameRef.current = createGame()
+  function restart(nextLevel = level) {
+    gameRef.current = createGame(nextLevel)
     releaseControls()
     setPaused(false)
   }
@@ -151,6 +156,12 @@ export function DarioGame() {
     setMode(nextMode)
     restart()
     focusGame(nextMode)
+  }
+
+  function chooseLevel(nextLevel: Level) {
+    setLevel(nextLevel)
+    restart(nextLevel)
+    focusGame()
   }
 
   function toggleSound() {
@@ -228,6 +239,7 @@ export function DarioGame() {
         <button type="button" onClick={toggleMode} disabled={recording}>
           {mode === 'bot' ? text.darioGame.play : text.darioGame.watchBot}
         </button>
+        <LevelButtons level={level} levelTwoUnlocked={levelTwoUnlocked} disabled={recording} onChoose={chooseLevel} />
         <button type="button" onClick={togglePause} disabled={recording}>
           {paused ? text.darioGame.resume : text.darioGame.pause}
         </button>
@@ -272,6 +284,7 @@ export function DarioGame() {
       )}
 
       <div aria-live="polite">
+        {!levelTwoUnlocked && <p className="hint">{text.darioGame.levelTwoLocked}</p>}
         {!canRecord && <p className="hint">{text.darioGame.recordingUnsupported}</p>}
         {recording && <p className="hint">{text.darioGame.recordingHint}</p>}
         {message && <p className="hint">{text.darioGame[message]}</p>}
