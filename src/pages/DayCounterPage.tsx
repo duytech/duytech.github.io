@@ -1,9 +1,8 @@
 import { useId, useState } from 'react'
+import { HolidayButtons } from '../components/HolidayButtons.tsx'
 import { ResultRow } from '../components/ResultRow.tsx'
-import { countDays, nextHolidayDate, todayIsoDate, type Holiday } from '../dayCounter.ts'
+import { countDays, todayIsoDate } from '../dayCounter.ts'
 import { useText } from '../i18n.ts'
-
-const HOLIDAYS: Holiday[] = ['newYear', 'lunarNewYear', 'hungKingsDay', 'reunificationDay', 'nationalDay', 'christmas']
 
 export function DayCounterPage() {
   const text = useText()
@@ -36,18 +35,7 @@ export function DayCounterPage() {
         <div className="field">
           <label htmlFor={endDateId}>{text.endDateLabel}</label>
           <input id={endDateId} type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
-          <div className="date-shortcuts" role="group" aria-label={text.holidayShortcutsLabel}>
-            {HOLIDAYS.map((holiday) => {
-              const date = nextHolidayDate(holiday, today)
-              return (
-                date && (
-                  <button key={holiday} type="button" aria-pressed={date === endDate} onClick={() => chooseHoliday(date)}>
-                    {text.holidays[holiday]}
-                  </button>
-                )
-              )
-            })}
-          </div>
+          <HolidayButtons today={today} selectedDate={endDate} onChoose={chooseHoliday} />
         </div>
         <div className="field checkbox-field">
           <label>
