@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { countDays, todayIsoDate } from '../../src/dayCounter'
+import { countDays, nextHolidayDate, todayIsoDate } from '../../src/dayCounter'
 
 describe('countDays', () => {
   test('same day is 0, or 1 when the end day counts', () => {
@@ -29,4 +29,29 @@ describe('countDays', () => {
 
 test('todayIsoDate is YYYY-MM-DD', () => {
   expect(todayIsoDate()).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+})
+
+describe('nextHolidayDate', () => {
+  test('fixed holiday later this year, or next year once it has passed', () => {
+    expect(nextHolidayDate('nationalDay', '2026-03-01')).toBe('2026-09-02')
+    expect(nextHolidayDate('reunificationDay', '2026-12-12')).toBe('2027-04-30')
+    expect(nextHolidayDate('newYear', '2026-12-12')).toBe('2027-01-01')
+  })
+
+  test('on the holiday itself it is today', () => {
+    expect(nextHolidayDate('christmas', '2026-12-25')).toBe('2026-12-25')
+  })
+
+  test('lunar new year from the list', () => {
+    expect(nextHolidayDate('lunarNewYear', '2026-12-12')).toBe('2027-02-06')
+    expect(nextHolidayDate('lunarNewYear', '2027-02-07')).toBe('2028-01-26')
+    expect(nextHolidayDate('lunarNewYear', '2035-02-09')).toBeUndefined()
+    // Vietnam (UTC+7) celebrates a day before China in 2030.
+    expect(nextHolidayDate('lunarNewYear', '2030-01-01')).toBe('2030-02-02')
+  })
+
+  test('Hung Kings Day from the list', () => {
+    expect(nextHolidayDate('hungKingsDay', '2026-12-12')).toBe('2027-04-16')
+    expect(nextHolidayDate('hungKingsDay', '2026-04-26')).toBe('2026-04-26')
+  })
 })

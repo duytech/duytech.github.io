@@ -118,13 +118,21 @@ test.describe('Day counter', () => {
     await page.getByLabel('Tính cả ngày cuối').uncheck()
     await expect(resultValue(page, 'Tổng số ngày')).toHaveText('364')
   })
+
+  test('a holiday button counts from today to that holiday', async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 11, 12))
+    await page.goto('/day-counter')
+    await page.getByRole('button', { name: 'Tết Nguyên đán' }).click()
+    await expect(page.getByLabel('Từ ngày')).toHaveValue('2026-12-12')
+    await expect(page.getByLabel('Đến ngày')).toHaveValue('2027-02-06')
+    await expect(resultValue(page, 'Tổng số ngày')).toHaveText('57')
+  })
 })
 
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],
   ['/cagr-calculator', 'Nhập giá trị ban đầu, giá trị cuối kỳ và số kỳ để xem kết quả.'],
-  ['/day-counter', 'Chọn ngày bắt đầu và ngày kết thúc để xem kết quả.'],
 ]) {
   test(`${path} shows a hint and no results before input`, async ({ page }) => {
     await page.goto(path)

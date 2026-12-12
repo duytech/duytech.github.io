@@ -1,19 +1,28 @@
 import { useId, useState } from 'react'
 import { ResultRow } from '../components/ResultRow.tsx'
-import { countDays, todayIsoDate } from '../dayCounter.ts'
+import { countDays, nextHolidayDate, todayIsoDate, type Holiday } from '../dayCounter.ts'
 import { useText } from '../i18n.ts'
+
+const HOLIDAYS: Holiday[] = ['newYear', 'lunarNewYear', 'hungKingsDay', 'reunificationDay', 'nationalDay', 'christmas']
 
 export function DayCounterPage() {
   const text = useText()
   const startDateId = useId()
   const endDateId = useId()
-  const [startDate, setStartDate] = useState('')
+  const [startDate, setStartDate] = useState(todayIsoDate)
   const [endDate, setEndDate] = useState(todayIsoDate)
   const [includeEndDay, setIncludeEndDay] = useState(true)
 
   const number = new Intl.NumberFormat(text.locale)
   const days = startDate && endDate ? countDays(startDate, endDate, includeEndDay) : undefined
   const absoluteDays = Math.abs(days ?? 0)
+  const today = todayIsoDate()
+
+  function chooseHoliday(date: string) {
+    setEndDate(date)
+    // Counting to a holiday means counting from today unless a start date was picked.
+    if (!startDate) setStartDate(today)
+  }
 
   return (
     <>
@@ -27,6 +36,18 @@ export function DayCounterPage() {
         <div className="field">
           <label htmlFor={endDateId}>{text.endDateLabel}</label>
           <input id={endDateId} type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <div className="date-shortcuts" role="group" aria-label={text.holidayShortcutsLabel}>
+            {HOLIDAYS.map((holiday) => {
+              const date = nextHolidayDate(holiday, today)
+              return (
+                date && (
+                  <button key={holiday} type="button" aria-pressed={date === endDate} onClick={() => chooseHoliday(date)}>
+                    {text.holidays[holiday]}
+                  </button>
+                )
+              )
+            })}
+          </div>
         </div>
         <div className="field checkbox-field">
           <label>

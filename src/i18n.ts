@@ -88,6 +88,15 @@ const vi = {
   weeksAndDays: '{weeks} tuần {days} ngày',
   totalDays: 'Tổng số ngày',
   enterDayCounter: 'Chọn ngày bắt đầu và ngày kết thúc để xem kết quả.',
+  holidayShortcutsLabel: 'Chọn nhanh ngày lễ sắp tới',
+  holidays: {
+    newYear: 'Tết Dương lịch',
+    lunarNewYear: 'Tết Nguyên đán',
+    hungKingsDay: 'Giỗ Tổ Hùng Vương',
+    reunificationDay: '30/4',
+    nationalDay: 'Quốc khánh 2/9',
+    christmas: 'Giáng sinh',
+  },
 
   navDarioGame: 'Dario game',
   darioGameToolDesc: 'Xem bot tự chơi game đi cảnh, tự chơi thử và quay clip ngay trên trình duyệt.',
@@ -260,6 +269,15 @@ const en: typeof vi = {
   weeksAndDays: '{weeks} weeks {days} days',
   totalDays: 'Total days',
   enterDayCounter: 'Pick a start date and an end date to see the result.',
+  holidayShortcutsLabel: 'Pick an upcoming holiday',
+  holidays: {
+    newYear: 'New Year',
+    lunarNewYear: 'Lunar New Year (Tết)',
+    hungKingsDay: 'Hung Kings Day',
+    reunificationDay: 'Reunification Day (30/4)',
+    nationalDay: 'National Day (2/9)',
+    christmas: 'Christmas',
+  },
 
   navDarioGame: 'Dario game',
   darioGameToolDesc: 'Watch a bot play a platformer, play it yourself and record a clip in your browser.',

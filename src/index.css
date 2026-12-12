@@ -114,6 +114,29 @@ main {
   width: auto;
 }
 
+.date-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.date-shortcuts button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.date-shortcuts button[aria-pressed='true'] {
+  border-color: currentColor;
+  font-weight: 600;
+}
+
 .field option {
   background: Canvas;
   color: CanvasText;
