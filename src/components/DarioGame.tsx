@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { createGame, FRAMES_PER_SECOND, isRunOver, stepGame, type Level } from '../darioGame.ts'
 import { createGameAudio, type GameAudio } from '../darioGameAudio.ts'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, drawGame, type GameMode } from '../darioGameRenderer.ts'
+import { readStorage, writeStorage } from '../browserStorage.ts'
 import { useText } from '../i18n.ts'
+import { GameSettings } from './GameSettings.tsx'
 import { LevelButtons } from './LevelButtons.tsx'
 
-type Action = 'left' | 'right' | 'jump'
+type Action = 'left' | 'right' | 'jump' | 'fire'
 type Message = 'recordingCancelled' | 'recordingFailed'
 
 const STEP_MILLISECONDS = 1000 / FRAMES_PER_SECOND
@@ -25,6 +27,8 @@ const KEY_ACTIONS: Record<string, Action> = {
   KeyD: 'right',
   ArrowUp: 'jump',
   KeyW: 'jump',
+  KeyX: 'fire',
+  KeyJ: 'fire',
   Space: 'jump',
 }
 
@@ -32,7 +36,17 @@ const TOUCH_BUTTONS: [Action, string][] = [
   ['left', '◀'],
   ['right', '▶'],
   ['jump', '▲'],
+  ['fire', '●'],
 ]
+
+const SHOW_CAPTION_KEY = 'dario-game-show-caption'
+const UNLOCKED_LEVEL_KEY = 'dario-game-unlocked-level'
+const PLAYER_NAME_KEY = 'dario-game-player-name'
+
+function storedUnlockedLevel(): Level {
+  const stored = Number(readStorage(UNLOCKED_LEVEL_KEY))
+  return stored === 2 || stored === 3 ? stored : 1
+}
 
 const canRecord = typeof MediaRecorder !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype
 
@@ -40,24 +54,27 @@ export function DarioGame() {
   const text = useText()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [level, setLevel] = useState<Level>(1)
-  const [levelTwoUnlocked, setLevelTwoUnlocked] = useState(false)
+  const [unlockedLevel, setUnlockedLevel] = useState(storedUnlockedLevel)
   const gameRef = useRef(createGame(level))
-  const heldRef = useRef({ left: false, right: false, jump: false })
+  const heldRef = useRef({ left: false, right: false, jump: false, fire: false })
   // Remembers a tap shorter than one step, which would be missed otherwise.
   const jumpTappedRef = useRef(false)
+  const fireTappedRef = useRef(false)
   const audioRef = useRef<GameAudio | null>(null)
   const recordingRef = useRef<{ recorder: MediaRecorder; discarded: boolean } | null>(null)
 
   const [mode, setMode] = useState<GameMode>('bot')
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [soundOn, setSoundOn] = useState(false)
+  const [showCaption, setShowCaption] = useState(() => readStorage(SHOW_CAPTION_KEY) === 'true')
+  const [playerName, setPlayerName] = useState(() => readStorage(PLAYER_NAME_KEY) ?? '')
   const [recording, setRecording] = useState(false)
   const [clip, setClip] = useState<{ url: string; fileName: string; worksOnX: boolean } | null>(null)
   const [message, setMessage] = useState<Message | null>(null)
 
   useEffect(() => {
     const context = canvasRef.current!.getContext('2d')!
-    const draw = () => drawGame(context, gameRef.current, text, mode)
+    const draw = () => drawGame(context, gameRef.current, text, mode, { showCaption, playerName })
     draw()
     if (paused) return
 
@@ -69,10 +86,16 @@ export function DarioGame() {
       }
       const game = gameRef.current
       const held = heldRef.current
-      stepGame(game, mode === 'bot' ? 'bot' : { ...held, jump: held.jump || jumpTappedRef.current })
-      // Only the visitor's own win counts, not the bot's.
-      if (mode === 'player' && game.level === 1 && game.phase === 'slide') setLevelTwoUnlocked(true)
+      stepGame(
+        game,
+        mode === 'bot' ? 'bot' : { ...held, jump: held.jump || jumpTappedRef.current, fire: held.fire || fireTappedRef.current },
+      )
+      // Finishing a level, by the visitor or the bot, unlocks the next one.
+      if (game.level < 3 && game.phase === 'slide') {
+        setUnlockedLevel((current) => Math.max(current, game.level + 1) as Level)
+      }
       jumpTappedRef.current = false
+      fireTappedRef.current = false
       audioRef.current?.playStep(game)
     }
 
@@ -91,7 +114,11 @@ export function DarioGame() {
       request = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(request)
-  }, [level, mode, paused, text])
+  }, [level, mode, paused, playerName, showCaption, text])
+
+  useEffect(() => writeStorage(UNLOCKED_LEVEL_KEY, String(unlockedLevel)), [unlockedLevel])
+  useEffect(() => writeStorage(SHOW_CAPTION_KEY, String(showCaption)), [showCaption])
+  useEffect(() => writeStorage(PLAYER_NAME_KEY, playerName), [playerName])
 
   // The browser stops drawing hidden tabs, which would leave a frozen part in the clip.
   useEffect(() => {
@@ -142,8 +169,9 @@ export function DarioGame() {
   }
 
   function releaseControls() {
-    heldRef.current = { left: false, right: false, jump: false }
+    heldRef.current = { left: false, right: false, jump: false, fire: false }
     jumpTappedRef.current = false
+    fireTappedRef.current = false
   }
 
   /** Keys only work while the canvas has focus, so Space never presses a button or scrolls the page. */
@@ -182,7 +210,7 @@ export function DarioGame() {
     setMessage(null)
     focusGame()
     // X shows the first frame as the preview picture, so it must not be the end of the previous run.
-    drawGame(canvas.getContext('2d')!, gameRef.current, text, mode)
+    drawGame(canvas.getContext('2d')!, gameRef.current, text, mode, { showCaption, playerName })
 
     const videoTracks = canvas.captureStream(FRAMES_PER_SECOND).getVideoTracks()
     try {
@@ -217,6 +245,7 @@ export function DarioGame() {
   function press(action: Action, down: boolean) {
     heldRef.current[action] = down
     if (action === 'jump' && down) jumpTappedRef.current = true
+    if (action === 'fire' && down) fireTappedRef.current = true
   }
 
   function handleKey(event: KeyboardEvent, down: boolean) {
@@ -239,7 +268,7 @@ export function DarioGame() {
         <button type="button" onClick={toggleMode} disabled={recording}>
           {mode === 'bot' ? text.darioGame.play : text.darioGame.watchBot}
         </button>
-        <LevelButtons level={level} levelTwoUnlocked={levelTwoUnlocked} disabled={recording} onChoose={chooseLevel} />
+        <LevelButtons level={level} unlockedLevel={unlockedLevel} disabled={recording} onChoose={chooseLevel} />
         <button type="button" onClick={togglePause} disabled={recording}>
           {paused ? text.darioGame.resume : text.darioGame.pause}
         </button>
@@ -249,6 +278,12 @@ export function DarioGame() {
         <button type="button" onClick={recording ? () => stopRecording() : startRecording} disabled={!canRecord}>
           {recording ? text.darioGame.stopRecording : text.darioGame.record}
         </button>
+        <GameSettings
+          showCaption={showCaption}
+          onShowCaptionChange={setShowCaption}
+          playerName={playerName}
+          onPlayerNameChange={setPlayerName}
+        />
       </div>
 
       <canvas
@@ -284,7 +319,7 @@ export function DarioGame() {
       )}
 
       <div aria-live="polite">
-        {!levelTwoUnlocked && <p className="hint">{text.darioGame.levelTwoLocked}</p>}
+        {unlockedLevel < 3 && <p className="hint">{text.darioGame.levelLocked[(unlockedLevel + 1) as 2 | 3]}</p>}
         {!canRecord && <p className="hint">{text.darioGame.recordingUnsupported}</p>}
         {recording && <p className="hint">{text.darioGame.recordingHint}</p>}
         {message && <p className="hint">{text.darioGame[message]}</p>}
