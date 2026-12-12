@@ -217,6 +217,34 @@ main {
   cursor: pointer;
 }
 
+.game-settings {
+  min-width: min(320px, 90vw);
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 12px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.game-settings::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.game-settings .field {
+  margin-bottom: 16px;
+}
+
+.game-settings h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.game-settings form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
 .dario-game button[aria-pressed='true'] {
   border-color: currentColor;
   font-weight: 700;
