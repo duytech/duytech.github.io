@@ -1,6 +1,6 @@
 import {
   CASTLE_X, COLUMNS, ENEMY_HEIGHT, ENEMY_WIDTH, FLAG_X, FRAMES_PER_SECOND, GROUND_Y, PLAYER_HEIGHT, PLAYER_WIDTH, ROWS,
-  TILE, tileAt, type Enemy, type Game, type Tile,
+  TILE, tileAt, type Enemy, type Game, type Level, type Tile,
 } from './darioGame.ts'
 import type { Dictionary } from './i18n.ts'
 
@@ -27,7 +27,31 @@ const GLOW = 'rgb(140, 255, 240)'
 const FULL_CIRCLE = Math.PI * 2
 
 // The bot always plays the same way, so its captions (text.darioGame.captions) start at fixed frames.
-const CAPTION_FRAMES = [0, 43, 108, 150, 166, 292, 366, 410, 444, 480]
+const CAPTION_FRAMES: Record<Level, number[]> = {
+  1: [0, 43, 108, 150, 166, 292, 366, 410, 444, 480],
+  2: [0, 25, 89, 150, 181, 242, 296, 368, 402, 490],
+}
+
+const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGlow: string; innerGlow: string; clouds: string; farHills: string; nearHills: string }> = {
+  1: {
+    skyTop: 'rgb(88, 62, 140)',
+    skyBottom: 'rgb(255, 176, 120)',
+    outerGlow: 'rgb(255, 214, 140)',
+    innerGlow: 'rgb(255, 230, 170)',
+    clouds: 'rgba(255, 236, 222, 0.78)',
+    farHills: 'rgb(196, 112, 140)',
+    nearHills: 'rgb(150, 82, 120)',
+  },
+  2: {
+    skyTop: 'rgb(10, 14, 40)',
+    skyBottom: 'rgb(52, 60, 120)',
+    outerGlow: 'rgb(200, 210, 240)',
+    innerGlow: 'rgb(240, 244, 255)',
+    clouds: 'rgba(170, 180, 220, 0.35)',
+    farHills: 'rgb(44, 52, 100)',
+    nearHills: 'rgb(28, 34, 72)',
+  },
+}
 
 const font = (weight: number, size: number) => `${weight} ${size}px Inter, system-ui, sans-serif`
 
@@ -148,20 +172,23 @@ function fillShifted(context: Context, path: Path2D, offset: number, color: stri
   context.restore()
 }
 
-function drawBackground(context: Context, frame: number, camera: number) {
+function drawBackground(context: Context, frame: number, camera: number, level: Level) {
+  const scenery = SCENERY[level]
   const sky = context.createLinearGradient(0, 0, 0, WORLD_HEIGHT)
-  sky.addColorStop(0, 'rgb(88, 62, 140)')
-  sky.addColorStop(1, 'rgb(255, 176, 120)')
+  sky.addColorStop(0, scenery.skyTop)
+  sky.addColorStop(1, scenery.skyBottom)
   context.fillStyle = sky
   context.fillRect(0, 0, VIEW_WIDTH, WORLD_HEIGHT)
-  ellipse(context, [500, 520, 700, 720], 'rgb(255, 214, 140)')
-  ellipse(context, [525, 545, 675, 695], 'rgb(255, 230, 170)')
+  // Level 1 has a setting sun low in the sky, level 2 a moon high up.
+  const glowTop = level === 1 ? 520 : 330
+  ellipse(context, [500, glowTop, 700, glowTop + 200], scenery.outerGlow)
+  ellipse(context, [525, glowTop + 25, 675, glowTop + 175], scenery.innerGlow)
 
   const cloudOffset = Math.max(0, camera * 0.15 + frame * 0.5) % CLOUDS_WIDTH
-  fillShifted(context, clouds, cloudOffset, 'rgba(255, 236, 222, 0.78)')
-  fillShifted(context, clouds, cloudOffset - CLOUDS_WIDTH, 'rgba(255, 236, 222, 0.78)')
-  fillShifted(context, farHills, camera * 0.3, 'rgb(196, 112, 140)')
-  fillShifted(context, nearHills, camera * 0.5, 'rgb(150, 82, 120)')
+  fillShifted(context, clouds, cloudOffset, scenery.clouds)
+  fillShifted(context, clouds, cloudOffset - CLOUDS_WIDTH, scenery.clouds)
+  fillShifted(context, farHills, camera * 0.3, scenery.farHills)
+  fillShifted(context, nearHills, camera * 0.5, scenery.nearHills)
 }
 
 // ---------- world ----------
@@ -342,7 +369,7 @@ function drawWorld(context: Context, game: Game, text: Dictionary, mode: GameMod
   context.translate(0, GAME_TOP)
   context.scale(ZOOM, ZOOM)
   context.translate(0, -SKY_CROP)
-  drawBackground(context, frame, camera)
+  drawBackground(context, frame, camera, game.level)
 
   context.translate(-camera, 0)
   drawCastle(context)
@@ -409,8 +436,9 @@ function drawFinishBanner(context: Context, game: Game, text: Dictionary) {
 
 function currentCaption(game: Game, text: Dictionary, mode: GameMode): { caption: string; startFrame: number } {
   if (mode === 'bot') {
-    const index = Math.max(0, CAPTION_FRAMES.findLastIndex((frame) => frame <= game.frame))
-    return { caption: text.darioGame.captions[index], startFrame: CAPTION_FRAMES[index] }
+    const captionFrames = CAPTION_FRAMES[game.level]
+    const index = Math.max(0, captionFrames.findLastIndex((frame) => frame <= game.frame))
+    return { caption: text.darioGame.captions[game.level][index], startFrame: captionFrames[index] }
   }
   if (game.endFrame === undefined) return { caption: text.darioGame.playerCaption, startFrame: 0 }
   const caption = game.phase === 'lost' ? text.darioGame.lostCaption : text.darioGame.finishedCaption
@@ -442,7 +470,7 @@ export function drawGame(context: Context, game: Game, text: Dictionary, mode: G
 
   const title = mode === 'bot' ? text.darioGame.botHeading : text.darioGame.playerHeading
   label(context, title, CANVAS_WIDTH / 2, 130, font(900, 74), 'white')
-  label(context, text.darioGame.level, CANVAS_WIDTH / 2, 218, font(700, 38), ORANGE)
+  label(context, text.darioGame.levels[game.level], CANVAS_WIDTH / 2, 218, font(700, 38), ORANGE)
   context.fillStyle = ORANGE
   context.fillRect(0, GAME_TOP - 6, CANVAS_WIDTH, 6)
   context.fillRect(0, GAME_BOTTOM, CANVAS_WIDTH, 6)

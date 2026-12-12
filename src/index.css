@@ -217,6 +217,11 @@ main {
   cursor: pointer;
 }
 
+.dario-game button[aria-pressed='true'] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
 .dario-game button:disabled {
   opacity: 0.5;
   cursor: default;

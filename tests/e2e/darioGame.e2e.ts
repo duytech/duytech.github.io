@@ -18,6 +18,11 @@ test('the bot plays by itself', async ({ page }) => {
   await expect.poll(() => robotIsAtStart(page)).toBe(false)
 })
 
+test('level 2 is locked until the visitor finishes level 1', async ({ page }) => {
+  await expect(page.getByRole('button', { name: 'Màn 2' })).toBeDisabled()
+  await expect(page.getByText('Tự chơi xong màn 1 để mở khoá màn 2.')).toBeVisible()
+})
+
 test('visitor moves the robot with the keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'Tự chơi' }).click()
   await expect(page.locator('canvas')).toBeFocused()

@@ -41,6 +41,18 @@ describe('bot', () => {
   })
 })
 
+describe('bot on level 2', () => {
+  test('reaches the castle', () => {
+    const game = run(createGame(2), 'bot', 570)
+    expect(framesOf(game, 'jump')).toEqual([25, 47, 89, 125, 181, 211, 242, 296, 330, 368, 402, 424, 456])
+    expect(framesOf(game, 'box')).toEqual([188])
+    expect(framesOf(game, 'stomp')).toEqual([157])
+    expect(framesOf(game, 'flag')).toEqual([490])
+    expect(framesOf(game, 'enter')).toEqual([569])
+    expect(game).toMatchObject({ level: 2, phase: 'done', score: 1850, coinCount: 16, stompCount: 1 })
+  })
+})
+
 describe('player', () => {
   test('stands still without input', () => {
     const game = run(createGame(), idle, 300)
@@ -70,6 +82,13 @@ describe('player', () => {
     expect(game.phase).toBe('lost')
     expect(isRunOver(game)).toBe(false)
     expect(isRunOver(run(game, idle, 45))).toBe(true)
+  })
+
+  test('falls into the first gap of level 2', () => {
+    const game = createGame(2)
+    game.x = 10 * TILE
+    run(game, { ...idle, right: true }, 60)
+    expect(game.phase).toBe('lost')
   })
 
   test('loses by touching an enemy from the side', () => {
