@@ -76,7 +76,9 @@ export function DarioGame() {
     const context = canvasRef.current!.getContext('2d')!
     const draw = () => drawGame(context, gameRef.current, text, mode, { showCaption, playerName })
     draw()
-    if (paused) return
+    if (paused) {
+      return
+    }
 
     function advance() {
       const clipIsFull = recordingRef.current && gameRef.current.frame >= MAX_CLIP_FRAMES
@@ -123,7 +125,9 @@ export function DarioGame() {
   // The browser stops drawing hidden tabs, which would leave a frozen part in the clip.
   useEffect(() => {
     function handleVisibilityChange() {
-      if (!document.hidden || !recordingRef.current) return
+      if (!document.hidden || !recordingRef.current) {
+        return
+      }
       stopRecording(true)
       setMessage('recordingCancelled')
     }
@@ -142,17 +146,23 @@ export function DarioGame() {
 
   useEffect(
     () => () => {
-      if (clip) URL.revokeObjectURL(clip.url)
+      if (clip) {
+        URL.revokeObjectURL(clip.url)
+      }
     },
     [clip],
   )
 
   function stopRecording(discard = false) {
     const current = recordingRef.current
-    if (!current) return
+    if (!current) {
+      return
+    }
     recordingRef.current = null
     current.discarded = discard
-    if (current.recorder.state !== 'inactive') current.recorder.stop()
+    if (current.recorder.state !== 'inactive') {
+      current.recorder.stop()
+    }
     setRecording(false)
   }
 
@@ -176,7 +186,9 @@ export function DarioGame() {
 
   /** Keys only work while the canvas has focus, so Space never presses a button or scrolls the page. */
   function focusGame(nextMode = mode) {
-    if (nextMode === 'player') canvasRef.current?.focus()
+    if (nextMode === 'player') {
+      canvasRef.current?.focus()
+    }
   }
 
   function toggleMode() {
@@ -226,8 +238,12 @@ export function DarioGame() {
         setMessage('recordingFailed')
       }
       recorder.onstop = () => {
-        for (const track of videoTracks) track.stop()
-        if (current.discarded) return
+        for (const track of videoTracks) {
+          track.stop()
+        }
+        if (current.discarded) {
+          return
+        }
         const blob = new Blob(chunks, { type: recorder.mimeType })
         const extension = recorder.mimeType.startsWith('video/mp4') ? 'mp4' : 'webm'
         const worksOnX = mimeType !== undefined && X_CLIP_TYPES.includes(mimeType)
@@ -237,22 +253,32 @@ export function DarioGame() {
       recordingRef.current = current
       setRecording(true)
     } catch {
-      for (const track of videoTracks) track.stop()
+      for (const track of videoTracks) {
+        track.stop()
+      }
       setMessage('recordingFailed')
     }
   }
 
   function press(action: Action, down: boolean) {
     heldRef.current[action] = down
-    if (action === 'jump' && down) jumpTappedRef.current = true
-    if (action === 'fire' && down) fireTappedRef.current = true
+    if (action === 'jump' && down) {
+      jumpTappedRef.current = true
+    }
+    if (action === 'fire' && down) {
+      fireTappedRef.current = true
+    }
   }
 
   function handleKey(event: KeyboardEvent, down: boolean) {
     const action = KEY_ACTIONS[event.code]
-    if (mode !== 'player' || !action || event.ctrlKey || event.metaKey || event.altKey) return
+    if (mode !== 'player' || !action || event.ctrlKey || event.metaKey || event.altKey) {
+      return
+    }
     event.preventDefault()
-    if (!event.repeat) press(action, down)
+    if (!event.repeat) {
+      press(action, down)
+    }
   }
 
   function handlePointerDown(event: PointerEvent<HTMLButtonElement>, action: Action) {

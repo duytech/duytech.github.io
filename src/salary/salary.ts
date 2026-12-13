@@ -69,7 +69,9 @@ export function calculatePersonalIncomeTax(taxableIncome: number): number {
   let tax = 0
   let lower = 0
   for (const [upper, rate] of TAX_BRACKETS) {
-    if (taxableIncome <= lower) break
+    if (taxableIncome <= lower) {
+      break
+    }
     tax += (Math.min(taxableIncome, upper) - lower) * rate
     lower = upper
   }
@@ -92,7 +94,9 @@ export function calculateTaxBrackets(taxableIncome: number): TaxBracketRow[] {
   const rows: TaxBracketRow[] = []
   let lower = 0
   for (const [upper, rate] of TAX_BRACKETS) {
-    if (taxableIncome <= lower) break
+    if (taxableIncome <= lower) {
+      break
+    }
     const taxedAmount = Math.min(taxableIncome, upper) - lower
     rows.push({ level: rows.length + 1, lower, upper, rate, taxedAmount, tax: Math.round(taxedAmount * rate) })
     lower = upper

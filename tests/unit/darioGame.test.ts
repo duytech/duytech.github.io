@@ -4,7 +4,9 @@ import {
 } from '../../src/darioGame/darioGame'
 
 function run(game: Game, controls: Controls, steps: number) {
-  for (let i = 0; i < steps; i++) stepGame(game, controls)
+  for (let i = 0; i < steps; i++) {
+    stepGame(game, controls)
+  }
   return game
 }
 
@@ -123,7 +125,9 @@ describe('power-ups', () => {
     let bounced = false
     for (let i = 0; i < 30 && game.bullets.length; i++) {
       run(game, idle, 1)
-      if (game.bullets.length && game.bullets[0].verticalSpeed < 0) bounced = true
+      if (game.bullets.length && game.bullets[0].verticalSpeed < 0) {
+        bounced = true
+      }
     }
     expect(bounced).toBe(true)
     expect(framesOf(game, 'shot')).toHaveLength(1)

@@ -11,7 +11,9 @@ function toUtcTime(isoDate: string): number {
 /** Signed: negative when endDate is before startDate. includeEndDay counts one more day, away from zero. */
 export function countDays(startDate: string, endDate: string, includeEndDay: boolean): number {
   const days = Math.round((toUtcTime(endDate) - toUtcTime(startDate)) / MILLISECONDS_PER_DAY)
-  if (!includeEndDay) return days
+  if (!includeEndDay) {
+    return days
+  }
   return days < 0 ? days - 1 : days + 1
 }
 
@@ -64,7 +66,9 @@ export type Holiday = keyof typeof LUNAR_HOLIDAYS | keyof typeof FIXED_HOLIDAYS
 
 /** The next date of the holiday on or after today (YYYY-MM-DD strings compare in date order). Undefined past the lunar list. */
 export function nextHolidayDate(holiday: Holiday, today: string): string | undefined {
-  if (holiday in LUNAR_HOLIDAYS) return LUNAR_HOLIDAYS[holiday as keyof typeof LUNAR_HOLIDAYS].find((date) => date >= today)
+  if (holiday in LUNAR_HOLIDAYS) {
+    return LUNAR_HOLIDAYS[holiday as keyof typeof LUNAR_HOLIDAYS].find((date) => date >= today)
+  }
   const monthAndDay = FIXED_HOLIDAYS[holiday as keyof typeof FIXED_HOLIDAYS]
   const year = Number(today.slice(0, 4))
   const thisYear = `${year}-${monthAndDay}`
