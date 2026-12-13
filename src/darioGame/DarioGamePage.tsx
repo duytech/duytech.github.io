@@ -1,4 +1,4 @@
-import { DarioGame } from '../components/DarioGame.tsx'
+import { DarioGame } from './DarioGame.tsx'
 import { useText } from '../i18n.ts'
 
 export function DarioGamePage() {

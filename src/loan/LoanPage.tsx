@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { MoneyField } from '../components/MoneyField.tsx'
 import { ResultRow } from '../components/ResultRow.tsx'
 import { useText } from '../i18n.ts'
-import { calculateLoan, type LoanMethod } from '../loan.ts'
+import { calculateLoan, type LoanMethod } from './loan.ts'
 
 const METHODS: LoanMethod[] = ['reducing', 'annuity']
 const MAX_MONTHS = 600

@@ -1,5 +1,5 @@
 import { useText } from '../i18n.ts'
-import { ResultRow } from './ResultRow.tsx'
+import { ResultRow } from '../components/ResultRow.tsx'
 
 interface DayCountResultProps {
   /** Signed: negative when the end date is before the start date. */

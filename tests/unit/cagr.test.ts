@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { calculateCagr } from '../../src/cagr'
+import { calculateCagr } from '../../src/cagr/cagr'
 
 describe('calculateCagr', () => {
   test('doubling in 5 years is ~14.87% per year', () => {

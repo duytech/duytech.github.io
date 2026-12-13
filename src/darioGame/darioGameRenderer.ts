@@ -3,7 +3,7 @@ import {
   PLAYER_WIDTH, playerHeight, ROWS, TILE, tileAt, type Boss, type Bullet, type Enemy, type Game, type GameEvent, type Item, type Level,
   type Tile,
 } from './darioGame.ts'
-import type { Dictionary } from './i18n.ts'
+import type { Dictionary } from '../i18n.ts'
 
 export const CANVAS_WIDTH = 1080
 export const CANVAS_HEIGHT = 1920

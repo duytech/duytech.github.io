@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   BARRIER_X, BIG_PLAYER_HEIGHT, BOSS_HEALTH, BOSS_HEIGHT, createGame, GROUND_Y, isRunOver, stepGame, TILE, type Controls, type Game,
-} from '../../src/darioGame'
+} from '../../src/darioGame/darioGame'
 
 function run(game: Game, controls: Controls, steps: number) {
   for (let i = 0; i < steps; i++) stepGame(game, controls)

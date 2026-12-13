@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { calculateLoan } from '../../src/loan'
+import { calculateLoan } from '../../src/loan/loan'
 
 // Expected values are worked out by hand.
 

@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { MoneyField } from '../components/MoneyField.tsx'
 import { ResultRow } from '../components/ResultRow.tsx'
-import { calculateCagr } from '../cagr.ts'
+import { calculateCagr } from './cagr.ts'
 import { useText } from '../i18n.ts'
 
 export function CagrPage() {
