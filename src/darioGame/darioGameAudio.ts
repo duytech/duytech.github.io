@@ -53,10 +53,15 @@ export function createGameAudio() {
     const start = context.currentTime + delay
     const end = start + duration
     const oscillator = context.createOscillator()
-    if (wave instanceof PeriodicWave) oscillator.setPeriodicWave(wave)
-    else oscillator.type = wave
+    if (wave instanceof PeriodicWave) {
+      oscillator.setPeriodicWave(wave)
+    } else {
+      oscillator.type = wave
+    }
     oscillator.frequency.setValueAtTime(frequency, start)
-    if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, end)
+    if (endFrequency) {
+      oscillator.frequency.exponentialRampToValueAtTime(endFrequency, end)
+    }
 
     const gain = context.createGain()
     gain.gain.setValueAtTime(0, start)
@@ -64,7 +69,9 @@ export function createGameAudio() {
     if (envelope === 'decay') {
       gain.gain.exponentialRampToValueAtTime(volume * Math.exp(-3 * duration), end)
     } else {
-      if (envelope === 'hold') gain.gain.setValueAtTime(volume, end - RELEASE_SECONDS)
+      if (envelope === 'hold') {
+        gain.gain.setValueAtTime(volume, end - RELEASE_SECONDS)
+      }
       gain.gain.linearRampToValueAtTime(0, end)
     }
 
@@ -76,7 +83,9 @@ export function createGameAudio() {
   }
 
   function playMusic(frame: number) {
-    if (frame % FRAMES_PER_NOTE !== 0) return
+    if (frame % FRAMES_PER_NOTE !== 0) {
+      return
+    }
     const note = frame / FRAMES_PER_NOTE
     const bar = Math.floor(note / NOTES_PER_BAR)
     const beat = note % NOTES_PER_BAR
@@ -98,9 +107,13 @@ export function createGameAudio() {
     close: () => context.close(),
     /** Plays the music note and sound effects of the step the game just finished. */
     playStep(game: Game) {
-      if (game.endFrame === undefined) playMusic(game.frame)
+      if (game.endFrame === undefined) {
+        playMusic(game.frame)
+      }
       for (const event of game.events) {
-        if (event.frame !== game.frame) continue
+        if (event.frame !== game.frame) {
+          continue
+        }
         if (event.kind === 'jump') {
           playTone({ wave: 'square', frequency: 300, endFrequency: 1200, duration: 0.14, volume: 0.05, envelope: 'fade' })
         } else if (event.kind === 'coin' || event.kind === 'box') {

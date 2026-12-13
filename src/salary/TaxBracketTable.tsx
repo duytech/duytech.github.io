@@ -9,7 +9,9 @@ interface TaxBracketTableProps {
 
 export function TaxBracketTable({ brackets, money, percent }: TaxBracketTableProps) {
   const text = useText()
-  if (brackets.length === 0) return null
+  if (brackets.length === 0) {
+    return null
+  }
 
   return (
     <section>

@@ -76,7 +76,9 @@ type Box = [left: number, top: number, right: number, bottom: number]
 function paint(context: Context, fill: string, outline?: string, lineWidth = 0) {
   context.fillStyle = fill
   context.fill()
-  if (!outline) return
+  if (!outline) {
+    return
+  }
   context.strokeStyle = outline
   context.lineWidth = lineWidth
   context.stroke()
@@ -102,7 +104,9 @@ function rectangle(context: Context, [left, top, right, bottom]: Box, radius: nu
 
 function polygon(context: Context, points: [number, number][], fill: string, outline?: string, lineWidth = 0) {
   context.beginPath()
-  for (const [x, y] of points) context.lineTo(x, y)
+  for (const [x, y] of points) {
+    context.lineTo(x, y)
+  }
   context.closePath()
   paint(context, fill, outline, lineWidth)
 }
@@ -228,11 +232,17 @@ function drawTileShape(context: Context, kind: Tile['kind'], isTop: boolean) {
   if (kind === 'ground') {
     rectangle(context, filled, 0, 'rgb(141, 90, 59)')
     const dots = isTop ? [[12, 36], [44, 52], [28, 62], [58, 30]] : [[18, 20], [50, 44], [30, 60], [60, 12]]
-    for (const [x, y] of dots) ellipse(context, [x - 4, y - 4, x + 4, y + 4], 'rgb(118, 72, 46)')
-    if (!isTop) return
+    for (const [x, y] of dots) {
+      ellipse(context, [x - 4, y - 4, x + 4, y + 4], 'rgb(118, 72, 46)')
+    }
+    if (!isTop) {
+      return
+    }
     rectangle(context, [0, 0, TILE + 1, 20], 0, 'rgb(91, 186, 111)')
     rectangle(context, [0, 18, TILE + 1, 24], 0, 'rgb(66, 150, 88)')
-    for (let x = 0; x < TILE; x += 18) polygon(context, [[x, 20], [x + 9, 28], [x + 18, 20]], 'rgb(66, 150, 88)')
+    for (let x = 0; x < TILE; x += 18) {
+      polygon(context, [[x, 20], [x + 9, 28], [x + 18, 20]], 'rgb(66, 150, 88)')
+    }
   } else if (kind === 'pillar') {
     rectangle(context, [2, 2, 70, 70], 8, 'rgb(108, 117, 125)', 'rgb(73, 82, 90)', 4)
     line(context, [10, 12, 30, 12], 'rgb(148, 157, 165)', 4)
@@ -247,15 +257,21 @@ function drawTileShape(context: Context, kind: Tile['kind'], isTop: boolean) {
   } else {
     const mortar = 'rgb(120, 54, 34)'
     rectangle(context, filled, 0, 'rgb(196, 98, 64)')
-    for (const y of [0, 24, 48]) line(context, [0, y, TILE, y], mortar, 3)
-    for (const [x, y] of [[36, 0], [18, 24], [54, 24], [36, 48]]) line(context, [x, y, x, y + 24], mortar, 3)
+    for (const y of [0, 24, 48]) {
+      line(context, [0, y, TILE, y], mortar, 3)
+    }
+    for (const [x, y] of [[36, 0], [18, 24], [54, 24], [36, 48]]) {
+      line(context, [x, y, x, y + 24], mortar, 3)
+    }
   }
 }
 
 function drawTiles(context: Context, game: Game, camera: number) {
   for (const tile of game.tiles.values()) {
     const x = tile.column * TILE
-    if (x + TILE < camera || x > camera + VIEW_WIDTH) continue
+    if (x + TILE < camera || x > camera + VIEW_WIDTH) {
+      continue
+    }
     const bumpAge = game.frame - (tile.bumpFrame ?? -99)
     const bump = bumpAge < 8 ? 14 * Math.sin((Math.PI * bumpAge) / 8) : 0
     context.save()
@@ -279,14 +295,18 @@ function drawFlag(context: Context, game: Game) {
 function drawCoin(context: Context, x: number, y: number, frame: number) {
   const halfWidth = Math.max(4, 22 * Math.abs(Math.cos(frame / 6 + x / 100)))
   ellipse(context, [x - halfWidth, y - 24, x + halfWidth, y + 24], 'rgb(255, 204, 0)', 'rgb(200, 140, 0)', 4)
-  if (halfWidth > 10) line(context, [x, y - 12, x, y + 12], 'rgb(255, 240, 160)', 4)
+  if (halfWidth > 10) {
+    line(context, [x, y - 12, x, y + 12], 'rgb(255, 240, 160)', 4)
+  }
 }
 
 function drawEnemy(context: Context, enemy: Enemy, frame: number) {
   const { x } = enemy
   const body = 'rgb(123, 44, 191)'
   if (enemy.squashFrame !== undefined) {
-    if (frame - enemy.squashFrame <= 18) ellipse(context, [x, GROUND_Y - 16, x + ENEMY_WIDTH, GROUND_Y], body)
+    if (frame - enemy.squashFrame <= 18) {
+      ellipse(context, [x, GROUND_Y - 16, x + ENEMY_WIDTH, GROUND_Y], body)
+    }
     return
   }
   const top = GROUND_Y - ENEMY_HEIGHT + 3 * Math.sin(frame / 3)
@@ -317,7 +337,9 @@ function drawItem(context: Context, item: Item, frame: number) {
     context.closePath()
     paint(context, TEAL, 'rgb(20, 120, 112)', 4)
     const glow = Math.floor(frame / 6) % 2 ? GLOW : 'white'
-    for (const [dotX, dotY] of [[-12, -36], [8, -44], [16, -30]]) ellipse(context, [x + dotX - 5, y + dotY - 5, x + dotX + 5, y + dotY + 5], glow)
+    for (const [dotX, dotY] of [[-12, -36], [8, -44], [16, -30]]) {
+      ellipse(context, [x + dotX - 5, y + dotY - 5, x + dotX + 5, y + dotY + 5], glow)
+    }
     return
   }
   line(context, [x, y, x, y - 30], 'rgb(66, 150, 88)', 6)
@@ -356,14 +378,20 @@ function drawBoss(context: Context, boss: Boss, frame: number) {
   }
   rectangle(context, [x, top + 8, x + BOSS_WIDTH, bottom - 10], 40, body, BOSS_ARMOR, 6)
   rectangle(context, [x + 16, top + 70, x + BOSS_WIDTH - 16, bottom - 18], 16, BOSS_ARMOR)
-  for (const teethX of [x + 30, x + 50, x + 70, x + 90]) polygon(context, [[teethX - 8, top + 70], [teethX, top + 84], [teethX + 8, top + 70]], 'white')
+  for (const teethX of [x + 30, x + 50, x + 70, x + 90]) {
+    polygon(context, [[teethX - 8, top + 70], [teethX, top + 84], [teethX + 8, top + 70]], 'white')
+  }
   const glow = defeated ? 'rgb(90, 90, 90)' : 'rgb(255, 230, 80)'
-  for (const eyeX of [x + 38, x + 82]) ellipse(context, [eyeX - 12, top + 32, eyeX + 12, top + 54], glow, BOSS_ARMOR, 3)
+  for (const eyeX of [x + 38, x + 82]) {
+    ellipse(context, [eyeX - 12, top + 32, eyeX + 12, top + 54], glow, BOSS_ARMOR, 3)
+  }
   const step = (Math.floor(frame / 6) % 2) * 6
   ellipse(context, [x + 6 + step, bottom - 18, x + 46 + step, bottom + 2], BOSS_ARMOR)
   ellipse(context, [x + BOSS_WIDTH - 46 - step, bottom - 18, x + BOSS_WIDTH - 6 - step, bottom + 2], BOSS_ARMOR)
   context.restore()
-  if (defeated) return
+  if (defeated) {
+    return
+  }
 
   const barTop = top - 44
   const segment = (BOSS_WIDTH - 8) / BOSS_HEALTH
@@ -398,7 +426,9 @@ function drawBullet(context: Context, bullet: Bullet) {
 
 function drawPlayer(context: Context, game: Game) {
   const { frame } = game
-  if (isHurtBlinking(game) && Math.floor(frame / 3) % 2 === 0) return
+  if (isHurtBlinking(game) && Math.floor(frame / 3) % 2 === 0) {
+    return
+  }
   let scaleX = 1
   let scaleY = 1
   if (!game.onGround && game.phase === 'run') {
@@ -420,7 +450,9 @@ function drawPlayer(context: Context, game: Game) {
   // Drawn around the middle of the feet, so facing left is a simple mirror.
   context.save()
   context.translate(game.x + PLAYER_WIDTH / 2, game.y + playerHeight(game))
-  if (game.facingLeft) context.scale(-1, 1)
+  if (game.facingLeft) {
+    context.scale(-1, 1)
+  }
   for (const [i, footX] of [-15, 15].entries()) {
     const lift = running && Math.floor(frame / 3) % 2 === i ? 6 : 0
     ellipse(context, [footX - 13, -12 - lift, footX + 13, 2 - lift], VISOR)
@@ -434,8 +466,11 @@ function drawPlayer(context: Context, game: Game) {
   const eyeY = top + 16 + height * 0.18
   const blinking = frame % 75 < 4
   for (const eyeX of [2, 18]) {
-    if (blinking) line(context, [eyeX - 5, eyeY, eyeX + 5, eyeY], GLOW, 3)
-    else ellipse(context, [eyeX - 5, eyeY - 6, eyeX + 5, eyeY + 6], GLOW)
+    if (blinking) {
+      line(context, [eyeX - 5, eyeY, eyeX + 5, eyeY], GLOW, 3)
+    } else {
+      ellipse(context, [eyeX - 5, eyeY - 6, eyeX + 5, eyeY + 6], GLOW)
+    }
   }
   ellipse(context, [-7, -26, 7, -12], Math.floor(frame / 8) % 2 ? ORANGE : 'rgb(255, 200, 150)')
   context.restore()
@@ -451,7 +486,9 @@ function drawBotSenses(context: Context, game: Game, text: Dictionary) {
   }
   for (const { frame, kind, x, y } of game.senses) {
     const age = game.frame - frame
-    if (age >= 14) continue
+    if (age >= 14) {
+      continue
+    }
     const radius = 50 - age * 1.2
     for (const [sideX, sideY] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
       const cornerX = x + sideX * radius
@@ -480,27 +517,51 @@ function drawWorld(context: Context, game: Game, text: Dictionary, mode: GameMod
   drawCastle(context)
   drawTiles(context, game, camera)
   drawFlag(context, game)
-  if (game.boss && game.boss.defeatedFrame === undefined) drawBarrier(context, frame)
-  for (const coin of game.coins) if (!coin.taken) drawCoin(context, coin.x, coin.y, frame)
+  if (game.boss && game.boss.defeatedFrame === undefined) {
+    drawBarrier(context, frame)
+  }
+  for (const coin of game.coins) {
+    if (!coin.taken) {
+      drawCoin(context, coin.x, coin.y, frame)
+    }
+  }
   for (const event of game.events) {
     const age = frame - event.frame
-    if (event.kind === 'box' && age < 22) drawCoin(context, event.x, event.y - 30 - age * 7 + 0.3 * age * age, frame * 3)
+    if (event.kind === 'box' && age < 22) {
+      drawCoin(context, event.x, event.y - 30 - age * 7 + 0.3 * age * age, frame * 3)
+    }
     if (event.kind === 'clash' && age < 8) {
       const radius = 10 + age * 4
       ellipse(context, [event.x - radius, event.y - radius, event.x + radius, event.y + radius], `rgba(255, 240, 220, ${1 - age / 8})`)
     }
   }
-  for (const item of game.items) drawItem(context, item, frame)
-  for (const enemy of game.enemies) drawEnemy(context, enemy, frame)
-  for (const bullet of game.bullets) drawBullet(context, bullet)
-  if (game.boss) drawBoss(context, game.boss, frame)
-  for (const bullet of game.bossBullets) drawBossBullet(context, bullet.x, bullet.y, frame)
-  if (mode === 'bot') drawBotSenses(context, game, text)
-  if (game.phase !== 'done') drawPlayer(context, game)
+  for (const item of game.items) {
+    drawItem(context, item, frame)
+  }
+  for (const enemy of game.enemies) {
+    drawEnemy(context, enemy, frame)
+  }
+  for (const bullet of game.bullets) {
+    drawBullet(context, bullet)
+  }
+  if (game.boss) {
+    drawBoss(context, game.boss, frame)
+  }
+  for (const bullet of game.bossBullets) {
+    drawBossBullet(context, bullet.x, bullet.y, frame)
+  }
+  if (mode === 'bot') {
+    drawBotSenses(context, game, text)
+  }
+  if (game.phase !== 'done') {
+    drawPlayer(context, game)
+  }
   for (const event of game.events) {
     const age = frame - event.frame
     const points = POINTS[event.kind]
-    if (!points || age >= 24) continue
+    if (!points || age >= 24) {
+      continue
+    }
     outlinedLabel(context, points, event.x, event.y - 40 - age * 3, font(900, 36), 'white', NAVY, 5)
   }
   context.restore()
@@ -520,16 +581,22 @@ function drawStatusBar(context: Context, game: Game, text: Dictionary) {
 }
 
 function drawFinishBanner(context: Context, game: Game, text: Dictionary) {
-  if (game.endFrame === undefined || game.phase === 'lost') return
+  if (game.endFrame === undefined || game.phase === 'lost') {
+    return
+  }
   const age = game.frame - game.endFrame
-  if (age < 20) return
+  if (age < 20) {
+    return
+  }
   const progress = Math.min(1, (age - 19) / 12)
   context.fillStyle = `rgba(20, 20, 43, ${0.43 * progress})`
   context.fillRect(0, GAME_TOP, CANVAS_WIDTH, GAME_HEIGHT)
   const size = Math.max(10, 110 * easeOutBack(progress))
   outlinedLabel(context, text.darioGame.completed, CANVAS_WIDTH / 2, GAME_TOP + 330, font(900, size), 'rgb(255, 214, 120)', NAVY, 10)
 
-  if (age < 36) return
+  if (age < 36) {
+    return
+  }
   const cardProgress = Math.min(1, (age - 36) / 10)
   const cardTop = GAME_TOP + 440 + 30 * (1 - cardProgress)
   const statistics = [
@@ -554,7 +621,9 @@ function currentCaption(game: Game, text: Dictionary, mode: GameMode): { caption
     const index = Math.max(0, captionFrames.findLastIndex((frame) => frame <= game.frame))
     return { caption: text.darioGame.captions[game.level][index], startFrame: captionFrames[index] }
   }
-  if (game.endFrame === undefined) return { caption: text.darioGame.playerCaption, startFrame: 0 }
+  if (game.endFrame === undefined) {
+    return { caption: text.darioGame.playerCaption, startFrame: 0 }
+  }
   const caption = game.phase === 'lost' ? text.darioGame.lostCaption : text.darioGame.finishedCaption
   return { caption, startFrame: game.endFrame }
 }
@@ -598,5 +667,7 @@ export function drawGame(context: Context, game: Game, text: Dictionary, mode: G
   context.fillStyle = ORANGE
   context.fillRect(0, GAME_TOP - 6, CANVAS_WIDTH, 6)
   context.fillRect(0, GAME_BOTTOM, CANVAS_WIDTH, 6)
-  if (showCaption) drawCaption(context, game, text, mode)
+  if (showCaption) {
+    drawCaption(context, game, text, mode)
+  }
 }

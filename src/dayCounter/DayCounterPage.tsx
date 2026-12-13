@@ -18,7 +18,9 @@ export function DayCounterPage() {
   function chooseHoliday(date: string) {
     setEndDate(date)
     // Counting to a holiday means counting from today unless a start date was picked.
-    if (!startDate) setStartDate(today)
+    if (!startDate) {
+      setStartDate(today)
+    }
   }
 
   return (

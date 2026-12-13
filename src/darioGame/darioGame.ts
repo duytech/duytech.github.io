@@ -189,12 +189,18 @@ interface LevelLayout {
 function placeStairs(put: PutTile) {
   for (let column = 46; column < 51; column++) {
     const height = Math.min(column - 45, 4)
-    for (let row = 14 - height; row < 14; row++) put(column, row, 'stair')
+    for (let row = 14 - height; row < 14; row++) {
+      put(column, row, 'stair')
+    }
   }
 }
 
 function placePillar(put: PutTile, columns: number[], topRow: number) {
-  for (const column of columns) for (let row = topRow; row < 14; row++) put(column, row, 'pillar')
+  for (const column of columns) {
+    for (let row = topRow; row < 14; row++) {
+      put(column, row, 'pillar')
+    }
+  }
 }
 
 export const LEVELS: Record<Level, LevelLayout> = {
@@ -204,7 +210,9 @@ export const LEVELS: Record<Level, LevelLayout> = {
       placePillar(put, [9, 10], 12)
       placePillar(put, [28, 29], 11)
       put(20, 10, 'goldBox')
-      for (const column of [21, 22, 23]) put(column, 10, 'brick')
+      for (const column of [21, 22, 23]) {
+        put(column, 10, 'brick')
+      }
       placeStairs(put)
     },
     coinCells: [
@@ -226,7 +234,9 @@ export const LEVELS: Record<Level, LevelLayout> = {
     placeTiles(put) {
       placePillar(put, [7], 11)
       put(18, 10, 'goldBox')
-      for (const column of [19, 20]) put(column, 10, 'brick')
+      for (const column of [19, 20]) {
+        put(column, 10, 'brick')
+      }
       put(21, 10, 'goldBox')
       placePillar(put, [26, 27], 11)
       placeStairs(put)
@@ -275,7 +285,9 @@ function createTiles(layout: LevelLayout): Map<string, Tile> {
   const put: PutTile = (column, row, kind, content) => tiles.set(tileKey(column, row), { column, row, kind, content })
 
   for (let column = 0; column < COLUMNS; column++) {
-    if (layout.gaps.some(([start, end]) => column >= start && column < end)) continue
+    if (layout.gaps.some(([start, end]) => column >= start && column < end)) {
+      continue
+    }
     put(column, 14, 'ground')
     put(column, 15, 'ground')
   }
@@ -323,7 +335,9 @@ export function createGame(level: Level = 1): Game {
 
 /** True once the finish or lost screen has been shown long enough to start again. */
 export function isRunOver(game: Game): boolean {
-  if (game.endFrame === undefined) return false
+  if (game.endFrame === undefined) {
+    return false
+  }
   return game.frame - game.endFrame >= (game.phase === 'lost' ? LOST_SCREEN_FRAMES : FINISH_SCREEN_FRAMES)
 }
 
@@ -333,7 +347,9 @@ function senseObstacle(game: Game): Omit<Sense, 'frame'> | undefined {
   const feet = game.y + playerHeight(game)
   let sense: Omit<Sense, 'frame'> | undefined
 
-  if (!tileAt(game, front + 6, feet + 4)) sense = { kind: 'gap', x: front + 6, y: feet + 4 }
+  if (!tileAt(game, front + 6, feet + 4)) {
+    sense = { kind: 'gap', x: front + 6, y: feet + 4 }
+  }
   for (let distance = 0; distance < 120; distance += 12) {
     if (tileAt(game, front + distance, feet - 10)) {
       sense = { kind: 'wall', x: front + distance, y: feet - 10 }
@@ -347,7 +363,9 @@ function senseObstacle(game: Game): Omit<Sense, 'frame'> | undefined {
     }
   }
   for (const tile of game.tiles.values()) {
-    if (tile.kind !== 'goldBox') continue
+    if (tile.kind !== 'goldBox') {
+      continue
+    }
     const boxX = (tile.column + 0.5) * TILE
     const distance = boxX - (game.x + PLAYER_WIDTH / 2)
     const height = feet - (tile.row + 1) * TILE
@@ -371,14 +389,20 @@ function loseGame(game: Game) {
 
 function moveHorizontally(game: Game, direction: number) {
   game.moving = direction !== 0
-  if (direction === 0) return
+  if (direction === 0) {
+    return
+  }
   game.facingLeft = direction < 0
   game.x = Math.max(0, game.x + direction * RUN_SPEED)
   const side = direction > 0 ? game.x + PLAYER_WIDTH : game.x
   const height = playerHeight(game)
   const blocked = [2, height / 2, height - 2].some((offset) => tileAt(game, side, game.y + offset))
-  if (isBossAlive(game) && game.x + PLAYER_WIDTH > BARRIER_X) game.x = BARRIER_X - PLAYER_WIDTH
-  if (!blocked) return
+  if (isBossAlive(game) && game.x + PLAYER_WIDTH > BARRIER_X) {
+    game.x = BARRIER_X - PLAYER_WIDTH
+  }
+  if (!blocked) {
+    return
+  }
   const column = Math.floor(side / TILE)
   game.x = direction > 0 ? column * TILE - PLAYER_WIDTH - 0.01 : (column + 1) * TILE + 0.01
 }
@@ -396,12 +420,16 @@ function moveVertically(game: Game) {
       game.y = Math.floor(feet / TILE) * TILE - height
       game.verticalSpeed = 0
       game.onGround = true
-      if (!wasOnGround) game.landFrame = game.frame
+      if (!wasOnGround) {
+        game.landFrame = game.frame
+      }
     }
   } else if (game.verticalSpeed < 0) {
     for (const offset of [6, PLAYER_WIDTH / 2, PLAYER_WIDTH - 6]) {
       const tile = tileAt(game, game.x + offset, game.y)
-      if (!tile) continue
+      if (!tile) {
+        continue
+      }
       game.y = (tile.row + 1) * TILE
       game.verticalSpeed = 0
       tile.bumpFrame = game.frame
@@ -423,16 +451,22 @@ function moveVertically(game: Game) {
 function touchEnemies(game: Game) {
   const enemyTop = GROUND_Y - ENEMY_HEIGHT
   for (const enemy of game.enemies) {
-    if (enemy.squashFrame !== undefined) continue
+    if (enemy.squashFrame !== undefined) {
+      continue
+    }
     const feet = game.y + playerHeight(game)
     const touching =
       game.x + PLAYER_WIDTH > enemy.x + 6 &&
       game.x < enemy.x + ENEMY_WIDTH - 6 &&
       feet > enemyTop + 4 &&
       game.y < GROUND_Y
-    if (!touching) continue
+    if (!touching) {
+      continue
+    }
     if (game.verticalSpeed <= 0 || feet - enemyTop >= 34) {
-      if (isHurtBlinking(game)) continue
+      if (isHurtBlinking(game)) {
+        continue
+      }
       if (game.power === 'small') {
         loseGame(game)
         return
@@ -450,7 +484,9 @@ function touchEnemies(game: Game) {
 }
 
 function losePower(game: Game) {
-  if (game.power === 'big') game.y += BIG_PLAYER_HEIGHT - PLAYER_HEIGHT
+  if (game.power === 'big') {
+    game.y += BIG_PLAYER_HEIGHT - PLAYER_HEIGHT
+  }
   game.power = game.power === 'flower' ? 'big' : 'small'
   game.hurtFrame = game.frame
   addEvent(game, 'hurt')
@@ -459,12 +495,21 @@ function losePower(game: Game) {
 function eatItems(game: Game) {
   game.items = game.items.filter((item) => {
     const height = playerHeight(game)
-    if (Math.abs(item.x - (game.x + PLAYER_WIDTH / 2)) >= 50) return true
-    if (Math.abs(item.y - ITEM_SIZE / 2 - (game.y + height / 2)) >= height / 2 + ITEM_SIZE / 2) return true
+    if (Math.abs(item.x - (game.x + PLAYER_WIDTH / 2)) >= 50) {
+      return true
+    }
+    if (Math.abs(item.y - ITEM_SIZE / 2 - (game.y + height / 2)) >= height / 2 + ITEM_SIZE / 2) {
+      return true
+    }
     // shortcut: growing under a low ceiling can push the robot's head into a tile; no level has one yet.
-    if (game.power === 'small') game.y -= BIG_PLAYER_HEIGHT - PLAYER_HEIGHT
-    if (item.kind === 'flower') game.power = 'flower'
-    else if (game.power === 'small') game.power = 'big'
+    if (game.power === 'small') {
+      game.y -= BIG_PLAYER_HEIGHT - PLAYER_HEIGHT
+    }
+    if (item.kind === 'flower') {
+      game.power = 'flower'
+    } else if (game.power === 'small') {
+      game.power = 'big'
+    }
     game.score += 500
     addEvent(game, item.kind === 'flower' ? 'flower' : 'grow', item.x, item.y - ITEM_SIZE)
     return false
@@ -488,18 +533,24 @@ function bossBulletIsComing(game: Game) {
 /** The boss paces, jumps now and then and fires at the robot; touching it from any side hurts. */
 function moveBoss(game: Game) {
   const boss = game.boss
-  if (!boss) return
+  if (!boss) {
+    return
+  }
   if (boss.defeatedFrame !== undefined) {
     boss.verticalSpeed = Math.min(boss.verticalSpeed + GRAVITY, MAX_FALL_SPEED)
     boss.y += boss.verticalSpeed
     return
   }
   boss.x += boss.speed
-  if (boss.x < boss.minX || boss.x > boss.maxX) boss.speed *= -1
+  if (boss.x < boss.minX || boss.x > boss.maxX) {
+    boss.speed *= -1
+  }
   boss.verticalSpeed = Math.min(boss.verticalSpeed + GRAVITY, MAX_FALL_SPEED)
   boss.y = Math.min(boss.y + boss.verticalSpeed, GROUND_Y)
   const onGround = boss.y === GROUND_Y
-  if (onGround) boss.verticalSpeed = 0
+  if (onGround) {
+    boss.verticalSpeed = 0
+  }
   if (onGround && game.frame - boss.jumpFrame >= BOSS_JUMP_WAIT_FRAMES) {
     boss.verticalSpeed = BOSS_JUMP_SPEED
     boss.jumpFrame = game.frame
@@ -517,7 +568,9 @@ function moveBoss(game: Game) {
 function moveBossBullets(game: Game) {
   game.bossBullets = game.bossBullets.filter((bullet) => {
     bullet.x -= BULLET_SPEED
-    if (game.frame - bullet.bornFrame > BULLET_LIFE_FRAMES) return false
+    if (game.frame - bullet.bornFrame > BULLET_LIFE_FRAMES) {
+      return false
+    }
     return bullet.x > 0 && !tileAt(game, bullet.x - BOSS_BULLET_RADIUS, bullet.y)
   })
 }
@@ -529,7 +582,9 @@ function clashBullets(game: Game) {
     const index = game.bossBullets.findIndex(
       (bossBullet) => Math.hypot(bossBullet.x - bullet.x, bossBullet.y - bullet.y) < BULLET_RADIUS + BOSS_BULLET_RADIUS,
     )
-    if (index < 0) return true
+    if (index < 0) {
+      return true
+    }
     const [bossBullet] = game.bossBullets.splice(index, 1)
     addEvent(game, 'clash', (bullet.x + bossBullet.x) / 2, (bullet.y + bossBullet.y) / 2)
     return false
@@ -537,9 +592,14 @@ function clashBullets(game: Game) {
 }
 
 function hurtRobot(game: Game) {
-  if (isHurtBlinking(game)) return
-  if (game.power === 'small') loseGame(game)
-  else losePower(game)
+  if (isHurtBlinking(game)) {
+    return
+  }
+  if (game.power === 'small') {
+    loseGame(game)
+  } else {
+    losePower(game)
+  }
 }
 
 /** The boss cannot be stomped: touching it or its shots hurts like an enemy's side. */
@@ -549,9 +609,13 @@ function touchBoss(game: Game) {
   const boss = game.boss
   if (boss && isBossAlive(game)) {
     const touching = game.x + PLAYER_WIDTH > boss.x + 10 && game.x < boss.x + BOSS_WIDTH - 10 && bottom > boss.y - BOSS_HEIGHT + 10 && top < boss.y
-    if (touching) hurtRobot(game)
+    if (touching) {
+      hurtRobot(game)
+    }
   }
-  if (game.phase !== 'run') return
+  if (game.phase !== 'run') {
+    return
+  }
   const hit = game.bossBullets.findIndex(
     (bullet) =>
       bullet.x + BOSS_BULLET_RADIUS > game.x &&
@@ -559,7 +623,9 @@ function touchBoss(game: Game) {
       bullet.y + BOSS_BULLET_RADIUS > top &&
       bullet.y - BOSS_BULLET_RADIUS < bottom,
   )
-  if (hit < 0 || isHurtBlinking(game)) return
+  if (hit < 0 || isHurtBlinking(game)) {
+    return
+  }
   game.bossBullets.splice(hit, 1)
   hurtRobot(game)
 }
@@ -567,17 +633,23 @@ function touchBoss(game: Game) {
 /** True when a robot bullet hits the boss; the bullet is used up. */
 function hitBoss(game: Game, bullet: Bullet) {
   const boss = game.boss
-  if (!boss || !isBossAlive(game)) return false
+  if (!boss || !isBossAlive(game)) {
+    return false
+  }
   const touching =
     bullet.x + BULLET_RADIUS > boss.x &&
     bullet.x - BULLET_RADIUS < boss.x + BOSS_WIDTH &&
     bullet.y + BULLET_RADIUS > boss.y - BOSS_HEIGHT &&
     bullet.y - BULLET_RADIUS < boss.y
-  if (!touching) return false
+  if (!touching) {
+    return false
+  }
   boss.health -= 1
   boss.hitFrame = game.frame
   addEvent(game, 'bossHit', boss.x + BOSS_WIDTH / 2, boss.y - BOSS_HEIGHT)
-  if (boss.health > 0) return true
+  if (boss.health > 0) {
+    return true
+  }
   boss.defeatedFrame = game.frame
   boss.verticalSpeed = BOSS_JUMP_SPEED
   game.bossBullets = []
@@ -587,7 +659,9 @@ function hitBoss(game: Game, bullet: Bullet) {
 }
 
 function shoot(game: Game) {
-  if (game.power !== 'flower' || game.frame - game.shootFrame < SHOOT_WAIT_FRAMES || game.bullets.length >= MAX_BULLETS) return
+  if (game.power !== 'flower' || game.frame - game.shootFrame < SHOOT_WAIT_FRAMES || game.bullets.length >= MAX_BULLETS) {
+    return
+  }
   const direction = game.facingLeft ? -1 : 1
   game.bullets.push({
     x: game.facingLeft ? game.x - BULLET_RADIUS : game.x + PLAYER_WIDTH + BULLET_RADIUS,
@@ -603,7 +677,9 @@ function shoot(game: Game) {
 function moveItems(game: Game) {
   for (const item of game.items) {
     // shortcut: items fly through walls; levels leave open ground where they land, add a wall check if one does not.
-    if (item.landed) continue
+    if (item.landed) {
+      continue
+    }
     item.verticalSpeed = Math.min(item.verticalSpeed + GRAVITY, MAX_FALL_SPEED)
     item.x += ITEM_SPEED
     item.y += item.verticalSpeed
@@ -627,9 +703,15 @@ function moveBullets(game: Game) {
       bullet.y = Math.floor((bullet.y + BULLET_RADIUS) / TILE) * TILE - BULLET_RADIUS
       bullet.verticalSpeed = BULLET_BOUNCE_SPEED
     }
-    if (tileAt(game, bullet.x + Math.sign(bullet.horizontalSpeed) * BULLET_RADIUS, bullet.y)) return false
-    if (game.frame - bullet.bornFrame > BULLET_LIFE_FRAMES || bullet.y > ROWS * TILE) return false
-    if (hitBoss(game, bullet)) return false
+    if (tileAt(game, bullet.x + Math.sign(bullet.horizontalSpeed) * BULLET_RADIUS, bullet.y)) {
+      return false
+    }
+    if (game.frame - bullet.bornFrame > BULLET_LIFE_FRAMES || bullet.y > ROWS * TILE) {
+      return false
+    }
+    if (hitBoss(game, bullet)) {
+      return false
+    }
     const target = game.enemies.find(
       (enemy) =>
         enemy.squashFrame === undefined &&
@@ -637,7 +719,9 @@ function moveBullets(game: Game) {
         bullet.x - BULLET_RADIUS < enemy.x + ENEMY_WIDTH &&
         bullet.y + BULLET_RADIUS > enemyTop,
     )
-    if (!target) return true
+    if (!target) {
+      return true
+    }
     target.squashFrame = game.frame
     game.score += 100
     game.stompCount += 1
@@ -648,9 +732,15 @@ function moveBullets(game: Game) {
 
 function collectCoins(game: Game) {
   for (const coin of game.coins) {
-    if (coin.taken) continue
-    if (Math.abs(coin.x - (game.x + PLAYER_WIDTH / 2)) >= 50) continue
-    if (Math.abs(coin.y - (game.y + playerHeight(game) / 2)) >= playerHeight(game) / 2 + 24) continue
+    if (coin.taken) {
+      continue
+    }
+    if (Math.abs(coin.x - (game.x + PLAYER_WIDTH / 2)) >= 50) {
+      continue
+    }
+    if (Math.abs(coin.y - (game.y + playerHeight(game) / 2)) >= playerHeight(game) / 2 + 24) {
+      continue
+    }
     coin.taken = true
     game.score += 50
     game.coinCount += 1
@@ -664,7 +754,9 @@ function stepRun(game: Game, controls: Controls) {
   let direction: number
   if (controls === 'bot') {
     const sense = game.onGround ? senseObstacle(game) : undefined
-    if (sense) game.senses.push({ frame: game.frame, ...sense })
+    if (sense) {
+      game.senses.push({ frame: game.frame, ...sense })
+    }
     wantsJump = sense !== undefined || (game.onGround && bossBulletIsComing(game))
     wantsShot = wantsBotShot(game)
     // Keeps its distance from a living boss and shoots from there.
@@ -682,10 +774,16 @@ function stepRun(game: Game, controls: Controls) {
   }
   moveHorizontally(game, direction)
   moveVertically(game)
-  if (wantsShot) shoot(game)
+  if (wantsShot) {
+    shoot(game)
+  }
   touchEnemies(game)
-  if (game.phase === 'run') touchBoss(game)
-  if (game.phase === 'lost') return
+  if (game.phase === 'run') {
+    touchBoss(game)
+  }
+  if (game.phase === 'lost') {
+    return
+  }
   collectCoins(game)
   eatItems(game)
 
@@ -729,8 +827,12 @@ export function stepGame(game: Game, controls: Controls) {
   moveBullets(game)
   clashBullets(game)
   for (const enemy of game.enemies) {
-    if (enemy.squashFrame !== undefined) continue
+    if (enemy.squashFrame !== undefined) {
+      continue
+    }
     enemy.x += enemy.speed
-    if (enemy.x < enemy.minX || enemy.x > enemy.maxX) enemy.speed *= -1
+    if (enemy.x < enemy.minX || enemy.x > enemy.maxX) {
+      enemy.speed *= -1
+    }
   }
 }

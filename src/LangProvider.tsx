@@ -7,7 +7,9 @@ const STORAGE_KEY = 'lang'
 function storedLang(): Lang {
   try {
     const value = localStorage.getItem(STORAGE_KEY)
-    if (value === 'vi' || value === 'en') return value
+    if (value === 'vi' || value === 'en') {
+      return value
+    }
   } catch {
     // ignore
   }
