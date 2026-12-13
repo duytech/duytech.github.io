@@ -1,15 +1,8 @@
 import { useId, useState } from 'react'
 import { MoneyField } from '../components/MoneyField.tsx'
-import { ResultRow } from '../components/ResultRow.tsx'
-import { TaxBracketTable } from './TaxBracketTable.tsx'
 import { useText } from '../i18n.ts'
-import {
-  EFFECTIVE_FROM,
-  EMPLOYEE_RATES,
-  EMPLOYER_RATES,
-  calculateNetSalary,
-  type Region,
-} from './salary.ts'
+import { EFFECTIVE_FROM, type Region } from './salary.ts'
+import { SalaryBreakdown } from './SalaryBreakdown.tsx'
 
 const REGIONS: Region[] = [1, 2, 3, 4]
 const MAX_DEPENDENTS = 20
@@ -24,14 +17,9 @@ export function SalaryPage() {
   const [dependents, setDependents] = useState(0)
   const [allInclusive, setAllInclusive] = useState(false)
 
-  const money = new Intl.NumberFormat(text.locale, { style: 'currency', currency: 'VND' })
-  const percent = new Intl.NumberFormat(text.locale, { style: 'percent', maximumFractionDigits: 1 })
   const date = new Intl.DateTimeFormat(text.locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
     new Date(`${EFFECTIVE_FROM}T00:00:00`),
   )
-  // All-inclusive: employer insurance is already inside gross, so it is not added on top.
-  const plus = allInclusive ? '' : '+'
-  const result = gross ? calculateNetSalary({ gross, insuranceBase, region, dependents, allInclusive }) : undefined
 
   return (
     <>
@@ -85,46 +73,13 @@ export function SalaryPage() {
         </div>
       </form>
 
-      {result ? (
-        <div className="salary-results" aria-live="polite">
-          <section>
-            <h2>{text.employeeHeading}</h2>
-            <table>
-              <tbody>
-                <ResultRow label={text.gross} value={money.format(result.gross)} />
-                <ResultRow label={`${text.bhxh} (${percent.format(EMPLOYEE_RATES.bhxh)})`} value={`−${money.format(result.employee.bhxh)}`} />
-                <ResultRow label={`${text.bhyt} (${percent.format(EMPLOYEE_RATES.bhyt)})`} value={`−${money.format(result.employee.bhyt)}`} />
-                <ResultRow label={`${text.bhtn} (${percent.format(EMPLOYEE_RATES.bhtn)})`} value={`−${money.format(result.employee.bhtn)}`} />
-                {allInclusive && (
-                  <ResultRow
-                    label={`${text.employerInsurance} (${percent.format(EMPLOYER_RATES.bhxh + EMPLOYER_RATES.bhyt + EMPLOYER_RATES.bhtn)})`}
-                    value={`−${money.format(result.employer.total)}`}
-                  />
-                )}
-                <ResultRow label={text.deduction}value={money.format(result.deduction)} muted />
-                <ResultRow label={text.taxableIncome} value={money.format(result.taxableIncome)} muted />
-                <ResultRow label={text.tax} value={`−${money.format(result.tax)}`} />
-                <ResultRow label={text.net} value={money.format(result.net)} total />
-              </tbody>
-            </table>
-          </section>
-          <TaxBracketTable brackets={result.taxBrackets} money={money} percent={percent} />
-          <section>
-            <h2>{text.employerHeading}</h2>
-            <table>
-              <tbody>
-                <ResultRow label={text.gross} value={money.format(result.gross)} />
-                <ResultRow label={`${text.bhxh} (${percent.format(EMPLOYER_RATES.bhxh)})`} value={`${plus}${money.format(result.employer.bhxh)}`} />
-                <ResultRow label={`${text.bhyt} (${percent.format(EMPLOYER_RATES.bhyt)})`} value={`${plus}${money.format(result.employer.bhyt)}`} />
-                <ResultRow label={`${text.bhtn} (${percent.format(EMPLOYER_RATES.bhtn)})`} value={`${plus}${money.format(result.employer.bhtn)}`} />
-                <ResultRow label={text.employerCost} value={money.format(result.employerCost)} total />
-              </tbody>
-            </table>
-          </section>
-        </div>
-      ) : (
-        <p className="hint">{text.enterGross}</p>
-      )}
+      <SalaryBreakdown
+        gross={gross}
+        insuranceBase={insuranceBase}
+        region={region}
+        dependents={dependents}
+        allInclusive={allInclusive}
+      />
     </>
   )
 }
