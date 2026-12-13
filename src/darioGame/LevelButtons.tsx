@@ -1,4 +1,4 @@
-import type { Level } from '../darioGame.ts'
+import type { Level } from './darioGame.ts'
 import { useText } from '../i18n.ts'
 
 const LEVEL_CHOICES: Level[] = [1, 2, 3]

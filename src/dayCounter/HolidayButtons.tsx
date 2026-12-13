@@ -1,4 +1,4 @@
-import { nextHolidayDate, type Holiday } from '../dayCounter.ts'
+import { nextHolidayDate, type Holiday } from './dayCounter.ts'
 import { useText } from '../i18n.ts'
 
 const HOLIDAYS: Holiday[] = ['newYear', 'lunarNewYear', 'hungKingsDay', 'reunificationDay', 'nationalDay', 'christmas']

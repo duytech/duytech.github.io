@@ -1,5 +1,5 @@
 import { useText } from '../i18n.ts'
-import type { TaxBracketRow } from '../salary.ts'
+import type { TaxBracketRow } from './salary.ts'
 
 interface TaxBracketTableProps {
   brackets: TaxBracketRow[]

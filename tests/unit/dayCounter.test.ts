@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { countDays, nextHolidayDate, todayIsoDate } from '../../src/dayCounter'
+import { countDays, nextHolidayDate, todayIsoDate } from '../../src/dayCounter/dayCounter'
 
 describe('countDays', () => {
   test('same day is 0, or 1 when the end day counts', () => {

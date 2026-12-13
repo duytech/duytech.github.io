@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
-import { DayCountResult } from '../components/DayCountResult.tsx'
-import { HolidayButtons } from '../components/HolidayButtons.tsx'
-import { countDays, todayIsoDate } from '../dayCounter.ts'
+import { DayCountResult } from './DayCountResult.tsx'
+import { HolidayButtons } from './HolidayButtons.tsx'
+import { countDays, todayIsoDate } from './dayCounter.ts'
 import { useText } from '../i18n.ts'
 
 export function DayCounterPage() {

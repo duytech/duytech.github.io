@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { MoneyField } from '../components/MoneyField.tsx'
 import { ResultRow } from '../components/ResultRow.tsx'
-import { TaxBracketTable } from '../components/TaxBracketTable.tsx'
+import { TaxBracketTable } from './TaxBracketTable.tsx'
 import { useText } from '../i18n.ts'
 import {
   EFFECTIVE_FROM,
@@ -9,7 +9,7 @@ import {
   EMPLOYER_RATES,
   calculateNetSalary,
   type Region,
-} from '../salary.ts'
+} from './salary.ts'
 
 const REGIONS: Region[] = [1, 2, 3, 4]
 const MAX_DEPENDENTS = 20

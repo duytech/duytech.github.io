@@ -1,12 +1,12 @@
 import { Routes, Route } from 'react-router'
-import { CagrPage } from './pages/CagrPage.tsx'
-import { DayCounterPage } from './pages/DayCounterPage.tsx'
-import { DarioGamePage } from './pages/DarioGamePage.tsx'
+import { CagrPage } from './cagr/CagrPage.tsx'
+import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
+import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
-import { HomePage } from './pages/HomePage.tsx'
-import { LoanPage } from './pages/LoanPage.tsx'
-import { NotFoundPage } from './pages/NotFoundPage.tsx'
-import { SalaryPage } from './pages/SalaryPage.tsx'
+import { HomePage } from './home/HomePage.tsx'
+import { LoanPage } from './loan/LoanPage.tsx'
+import { NotFoundPage } from './notFound/NotFoundPage.tsx'
+import { SalaryPage } from './salary/SalaryPage.tsx'
 
 function App() {
   return (
