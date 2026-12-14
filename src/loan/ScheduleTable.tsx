@@ -18,7 +18,7 @@ export function ScheduleTable({ rows, moneyFormatter }: ScheduleTableProps) {
             <tr>
               <th scope="col">{text.colMonth}</th>
               <th scope="col">{text.colInterest}</th>
-              <th scope="col">{text.colPrincipal}</th>
+              <th scope="col">{text.colLoanRepaid}</th>
               <th scope="col">{text.colPayment}</th>
               <th scope="col">{text.colBalance}</th>
             </tr>
@@ -28,7 +28,7 @@ export function ScheduleTable({ rows, moneyFormatter }: ScheduleTableProps) {
               <tr key={row.month}>
                 <th scope="row">{row.month}</th>
                 <td>{moneyFormatter.format(row.interest)}</td>
-                <td>{moneyFormatter.format(row.principal)}</td>
+                <td>{moneyFormatter.format(row.loanRepaid)}</td>
                 <td>{moneyFormatter.format(row.payment)}</td>
                 <td>{moneyFormatter.format(row.balance)}</td>
               </tr>
