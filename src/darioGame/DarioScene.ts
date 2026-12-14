@@ -5,7 +5,7 @@ import {
   BOSS_SHOOT_DISTANCE, BOSS_SPEED, BOSS_WIDTH, BULLET_BOUNCE_SPEED, BULLET_LIFE_FRAMES, BULLET_RADIUS, BULLET_SPEED, CASTLE_X, COLUMNS,
   ENEMY_HEIGHT, GRAVITY, ENEMY_WIDTH, FINISH_SCREEN_FRAMES, FLAG_X, FRAMES_PER_SECOND, GROUND_Y, HURT_FRAMES, ITEM_POP_SPEED,
   ITEM_SIZE, ITEM_SPEED, JUMP_SPEED, LOST_SCREEN_FRAMES, MAX_BULLETS, MAX_FALL_SPEED, PLAYER_HEIGHT, PLAYER_WIDTH, ROWS,
-  RUN_SPEED, SHOOT_WAIT_FRAMES, STOMP_BOUNCE_SPEED, TILE, type GameEvent, type ItemKind, type Level, type Power, type SenseKind,
+  RUN_SPEED, SHOOT_WAIT_FRAMES, STOMP_BOUNCE_SPEED, TILE, type GameEventKind, type ItemKind, type Level, type Power, type SenseKind,
 } from './darioGame.ts'
 import {
   CANVAS_WIDTH, CLOUDS_WIDTH, GAME_HEIGHT, GAME_TOP, GLOW, NAVY, POINTS, SKY_CROP, VIEW_WIDTH, WORLD_HEIGHT, ZOOM,
@@ -39,6 +39,14 @@ const SQUASHED_MILLISECONDS = stepsToMilliseconds(18)
 const SENSE_MILLISECONDS = stepsToMilliseconds(14)
 // Longer pauses, such as a hidden tab, would make bodies jump through walls.
 const MAX_DELTA_MILLISECONDS = 100
+/** The camera keeps the robot's left side this far from the left edge of the view. */
+const ROBOT_VIEW_X = 260
+/** The zoomed camera turns around its middle, so the left edge of the view is this far right of a still object's x. */
+const VIEW_INSET = (CANVAS_WIDTH - VIEW_WIDTH) / 2
+/** How fast the background layers move with the camera; 1 is the speed of the world. */
+const CLOUDS_SCROLL = 0.15
+const FAR_HILLS_SCROLL = 0.3
+const NEAR_HILLS_SCROLL = 0.5
 
 const LEVELS: Level[] = [1, 2, 3]
 const runAnimationKey = (power: Power) => `robot-${power}-run`
@@ -48,6 +56,16 @@ function objectNumber(object: Phaser.Types.Tilemaps.TiledObject, name: string) {
   const properties = object.properties as { name: string; value: number }[]
   const property = properties.find((entry) => entry.name === name)
   return property!.value
+}
+
+/** Keeps a body's left side between the object's minX and maxX: it turns around at either end. */
+function patrol(body: Phaser.Physics.Arcade.Body, object: Phaser.Types.Tilemaps.TiledObject) {
+  const minX = objectNumber(object, 'minX')
+  const maxX = objectNumber(object, 'maxX')
+  const patrolArea = new Phaser.Geom.Rectangle(minX, 0, maxX - minX + body.width, ROWS * TILE)
+  body.setBoundsRectangle(patrolArea)
+  // The world has no top or bottom edge, so only the sides turn it around.
+  body.setCollideWorldBounds(true, 1, 0)
 }
 
 const asSprite = (object: unknown) => object as Sprite
@@ -71,10 +89,7 @@ export class DarioScene extends Phaser.Scene {
   private bossHealthBar!: Phaser.GameObjects.Graphics
   private barrier?: Phaser.GameObjects.Rectangle
   private flagCloth!: Phaser.GameObjects.Image
-  private sky!: Phaser.GameObjects.Image
   private clouds!: Phaser.GameObjects.TileSprite
-  private farHills!: Phaser.GameObjects.Image
-  private nearHills!: Phaser.GameObjects.Image
   private scanLine!: Phaser.GameObjects.Graphics
   private power: Power = 'small'
   private hurtTime = -Infinity
@@ -152,9 +167,9 @@ export class DarioScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, COLUMNS * TILE, ROWS * TILE, true, true, false, false)
     const camera = this.cameras.main
     camera.setViewport(0, GAME_TOP, CANVAS_WIDTH, GAME_HEIGHT)
-    camera.setOrigin(0, 0)
     camera.setZoom(ZOOM)
-    camera.setScroll(0, SKY_CROP)
+    // Exactly as high as the view, so the camera only moves sideways.
+    camera.setBounds(0, SKY_CROP, COLUMNS * TILE, GAME_HEIGHT / ZOOM)
 
     this.createBackground(level)
     this.add.image(CASTLE_X - 1, CASTLE_TOP, 'castle').setOrigin(0, 0)
@@ -166,6 +181,9 @@ export class DarioScene extends Phaser.Scene {
     this.bullets = this.physics.add.group()
     this.bossBullets = this.physics.add.group({ allowGravity: false })
     this.createRobot()
+    // The camera follows the middle of the view, which is half a view right of the robot's place in it.
+    camera.startFollow(this.robot)
+    camera.setFollowOffset(-(ROBOT_PADDING_X + VIEW_WIDTH / 2 - ROBOT_VIEW_X), 0)
     this.createBoss()
     this.scanLine = this.add.graphics()
     this.addColliders()
@@ -174,11 +192,23 @@ export class DarioScene extends Phaser.Scene {
   // ---------- building the level ----------
 
   private createBackground(level: Level) {
-    this.sky = this.add.image(0, 0, skyKey(level)).setOrigin(0, 0)
-    this.clouds = this.add.tileSprite(0, 0, VIEW_WIDTH, CLOUDS_HEIGHT, cloudsKey(level)).setOrigin(0, 0)
     const hillsTop = WORLD_HEIGHT - HILLS_HEIGHT
-    this.farHills = this.add.image(0, hillsTop, farHillsKey(level)).setOrigin(0, 0)
-    this.nearHills = this.add.image(0, hillsTop, nearHillsKey(level)).setOrigin(0, 0)
+    const sky = this.add.image(0, 0, skyKey(level))
+    // Drifts by itself too, so it moves through its own picture instead of with the camera.
+    this.clouds = this.add.tileSprite(0, 0, VIEW_WIDTH, CLOUDS_HEIGHT, cloudsKey(level))
+    const farHills = this.add.image(0, hillsTop, farHillsKey(level))
+    const nearHills = this.add.image(0, hillsTop, nearHillsKey(level))
+    this.placeBackgroundLayer(sky, 0)
+    this.placeBackgroundLayer(this.clouds, 0)
+    this.placeBackgroundLayer(farHills, FAR_HILLS_SCROLL)
+    this.placeBackgroundLayer(nearHills, NEAR_HILLS_SCROLL)
+  }
+
+  /** Starts the layer at the left edge of the view and moves it slower than the world, so it looks farther away. */
+  private placeBackgroundLayer(layer: Phaser.GameObjects.Image | Phaser.GameObjects.TileSprite, scrollFactor: number) {
+    layer.setOrigin(0, 0)
+    layer.setScrollFactor(scrollFactor, 1)
+    layer.x = VIEW_INSET * (1 - scrollFactor)
   }
 
   private createTiles(level: Level) {
@@ -220,8 +250,7 @@ export class DarioScene extends Phaser.Scene {
       body.setSize(ENEMY_WIDTH, ENEMY_HEIGHT, false)
       body.setOffset(0, ENEMY_PADDING_TOP)
       sprite.setVelocityX(perSecond(objectNumber(object, 'speed')))
-      sprite.setData('minX', objectNumber(object, 'minX'))
-      sprite.setData('maxX', objectNumber(object, 'maxX'))
+      patrol(body, object)
       sprite.setData('squashed', false)
       sprite.play('enemy-walk')
     }
@@ -251,8 +280,7 @@ export class DarioScene extends Phaser.Scene {
     body.setSize(BOSS_WIDTH, BOSS_HEIGHT, false)
     body.setOffset((BOSS_FRAME_WIDTH - BOSS_WIDTH) / 2, BOSS_PADDING_TOP)
     this.boss.setVelocityX(-perSecond(BOSS_SPEED))
-    this.boss.setData('minX', objectNumber(object, 'minX'))
-    this.boss.setData('maxX', objectNumber(object, 'maxX'))
+    patrol(body, object)
     this.boss.play('boss-walk')
 
     this.barrier = this.add.rectangle(BARRIER_X - 6, 6 * TILE, 12, GROUND_Y - 6 * TILE, 0xff5a8c).setOrigin(0, 0)
@@ -307,7 +335,7 @@ export class DarioScene extends Phaser.Scene {
     return this.runTime - this.hurtTime < stepsToMilliseconds(HURT_FRAMES)
   }
 
-  private playSound(kind: GameEvent['kind']) {
+  private playSound(kind: GameEventKind) {
     this.link.callbacks.onSound(kind)
   }
 
@@ -316,7 +344,7 @@ export class DarioScene extends Phaser.Scene {
   }
 
   /** Shows the points of an event, rising and fading above it. */
-  private showPoints(kind: GameEvent['kind'], x: number, y: number) {
+  private showPoints(kind: GameEventKind, x: number, y: number) {
     const points = POINTS[kind]
     if (!points) {
       return
@@ -435,7 +463,7 @@ export class DarioScene extends Phaser.Scene {
     const frameMiddle = ITEM_FRAME_SIZE / 2
     bodyOf(bullet).setCircle(BULLET_RADIUS, frameMiddle - BULLET_RADIUS, frameMiddle - BULLET_RADIUS)
     bullet.setVelocity(direction * perSecond(BULLET_SPEED), perSecond(6))
-    bullet.setData('bornTime', this.runTime)
+    this.expireBullet(bullet)
     this.shootTime = this.runTime
     this.playSound('shoot')
   }
@@ -561,6 +589,11 @@ export class DarioScene extends Phaser.Scene {
     this.showPoints(eventKind, x, y - ITEM_SIZE / 2)
   }
 
+  /** A bullet that hits nothing disappears after a while; destroying a bullet that already hit is harmless. */
+  private expireBullet(bullet: Sprite) {
+    this.time.delayedCall(stepsToMilliseconds(BULLET_LIFE_FRAMES), () => bullet.destroy())
+  }
+
   private bounceBullet(bullet: Sprite) {
     const body = bodyOf(bullet)
     if (body.blocked.left || body.blocked.right) {
@@ -643,9 +676,9 @@ export class DarioScene extends Phaser.Scene {
       this.updateRobot()
     }
     this.updateEnemies()
-    this.updateItemsAndBullets()
+    this.updateItems()
     this.updateBoss()
-    this.updateCamera()
+    this.updateClouds()
   }
 
   private playMusic() {
@@ -778,37 +811,19 @@ export class DarioScene extends Phaser.Scene {
   private updateEnemies() {
     for (const enemy of this.livingEnemies()) {
       const body = bodyOf(enemy)
-      const minX = enemy.getData('minX') as number
-      const maxX = enemy.getData('maxX') as number
-      const speed = Math.abs(body.velocity.x)
-      if (body.left < minX) {
-        enemy.setVelocityX(speed)
-      } else if (body.left > maxX) {
-        enemy.setVelocityX(-speed)
-      }
       enemy.setFlipX(body.velocity.x > 0)
     }
   }
 
-  private updateItemsAndBullets() {
+  private updateItems() {
     for (const item of this.items.getChildren() as Sprite[]) {
       const body = bodyOf(item)
-      // A landed power-up stays where it is, like in darioGame.ts.
+      // A landed power-up stays where it is.
       if (body.blocked.down) {
         item.setVelocityX(0)
       }
       if (body.top > ROWS * TILE) {
         item.destroy()
-      }
-    }
-    const lifeMilliseconds = stepsToMilliseconds(BULLET_LIFE_FRAMES)
-    for (const group of [this.bullets, this.bossBullets]) {
-      for (const bullet of group.getChildren() as Sprite[]) {
-        const bornTime = bullet.getData('bornTime') as number
-        const isOld = this.runTime - bornTime > lifeMilliseconds
-        if (isOld || bullet.y > ROWS * TILE) {
-          bullet.destroy()
-        }
       }
     }
   }
@@ -827,15 +842,6 @@ export class DarioScene extends Phaser.Scene {
       }
       return
     }
-    const minX = boss.getData('minX') as number
-    const maxX = boss.getData('maxX') as number
-    const speed = perSecond(BOSS_SPEED)
-    if (body.left < minX) {
-      boss.setVelocityX(speed)
-    } else if (body.left > maxX) {
-      boss.setVelocityX(-speed)
-    }
-
     const waitedToJump = this.runTime - this.bossJumpTime >= stepsToMilliseconds(BOSS_JUMP_WAIT_FRAMES)
     if (body.blocked.down && waitedToJump) {
       boss.setVelocityY(perSecond(BOSS_JUMP_SPEED))
@@ -852,7 +858,7 @@ export class DarioScene extends Phaser.Scene {
       const frameMiddle = ITEM_FRAME_SIZE / 2
       bodyOf(bullet).setCircle(BOSS_BULLET_RADIUS, frameMiddle - BOSS_BULLET_RADIUS, frameMiddle - BOSS_BULLET_RADIUS)
       bullet.setVelocityX(-perSecond(BULLET_SPEED))
-      bullet.setData('bornTime', this.runTime)
+      this.expireBullet(bullet)
       this.bossShootTime = this.runTime
       this.playSound('bossShoot')
     }
@@ -874,17 +880,9 @@ export class DarioScene extends Phaser.Scene {
     }
   }
 
-  private updateCamera() {
-    const camera = this.cameras.main
-    const robotLeft = this.robot.x + ROBOT_PADDING_X
-    const maxScroll = COLUMNS * TILE - VIEW_WIDTH
-    const scrollX = Math.max(0, Math.min(robotLeft - 260, maxScroll))
-    camera.setScroll(scrollX, SKY_CROP)
-    this.sky.x = scrollX
-    this.clouds.x = scrollX
-    const cloudOffset = (scrollX * 0.15 + (this.time.now / MILLISECONDS_PER_STEP) * 0.5) % CLOUDS_WIDTH
-    this.clouds.tilePositionX = cloudOffset
-    this.farHills.x = scrollX * 0.7
-    this.nearHills.x = scrollX * 0.5
+  private updateClouds() {
+    const viewLeft = this.cameras.main.worldView.x
+    const drift = (this.time.now / MILLISECONDS_PER_STEP) * 0.5
+    this.clouds.tilePositionX = (viewLeft * CLOUDS_SCROLL + drift) % CLOUDS_WIDTH
   }
 }

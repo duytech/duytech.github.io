@@ -1,4 +1,4 @@
-import { FRAMES_PER_SECOND, type GameEvent } from './darioGame.ts'
+import { FRAMES_PER_SECOND, type GameEventKind } from './darioGame.ts'
 
 // Original chiptune loop: C - Am - F - G at 150 bpm, one eighth note every 6 frames.
 const FRAMES_PER_NOTE = 6
@@ -98,7 +98,7 @@ export function createGameAudio() {
     playTone({ wave: pulseWave, frequency: noteFrequency(chord[ARPEGGIO[beat]] + octave), duration, volume: 0.06, envelope: 'decay' })
   }
 
-  function playEffect(kind: GameEvent['kind']) {
+  function playEffect(kind: GameEventKind) {
     if (kind === 'jump') {
       playTone({ wave: 'square', frequency: 300, endFrequency: 1200, duration: 0.14, volume: 0.05, envelope: 'fade' })
     } else if (kind === 'coin' || kind === 'box') {

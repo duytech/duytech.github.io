@@ -1,5 +1,5 @@
 // Sizes and colors of the 1080 × 1920 game screen, shared by the scenes and the asset drawings in scripts/darioAssets.
-import { ROWS, TILE, type GameEvent } from './darioGame.ts'
+import { ROWS, TILE, type GameEventKind } from './darioGame.ts'
 
 export const CANVAS_WIDTH = 1080
 export const CANVAS_HEIGHT = 1920
@@ -18,4 +18,4 @@ export const CLOUDS_WIDTH = 3000
 export const NAVY = 'rgb(20, 20, 43)'
 export const GLOW = 'rgb(140, 255, 240)'
 
-export const POINTS: Partial<Record<GameEvent['kind'], string>> = { stomp: '+100', shot: '+100', box: '+200', grow: '+500', flower: '+500', bossDown: '+1000' }
+export const POINTS: Partial<Record<GameEventKind, string>> = { stomp: '+100', shot: '+100', box: '+200', grow: '+500', flower: '+500', bossDown: '+1000' }
