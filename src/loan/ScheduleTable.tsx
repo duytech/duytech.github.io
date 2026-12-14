@@ -1,13 +1,14 @@
 import { useText } from '../i18n.ts'
+import { createMoneyFormatter } from '../utils.ts'
 import type { LoanRow } from './loan.ts'
 
 interface ScheduleTableProps {
   rows: LoanRow[]
-  moneyFormatter: Intl.NumberFormat
 }
 
-export function ScheduleTable({ rows, moneyFormatter }: ScheduleTableProps) {
+export function ScheduleTable({ rows }: ScheduleTableProps) {
   const text = useText()
+  const moneyFormatter = createMoneyFormatter(text.locale)
 
   return (
     <section>

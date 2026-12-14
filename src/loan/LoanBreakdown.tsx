@@ -2,7 +2,6 @@ import { useText } from '../i18n.ts'
 import { calculateLoan, type LoanMethod } from './loan.ts'
 import { LoanSummaryTable } from './LoanSummaryTable.tsx'
 import { ScheduleTable } from './ScheduleTable.tsx'
-import { createMoneyFormatter } from '../utils.ts'
 
 interface LoanBreakdownProps {
   /** Undefined while the amount field is empty. */
@@ -25,12 +24,11 @@ export function LoanBreakdown({ loanAmount, interestRateText, months, method }: 
 
   const annualRate = interestRatePercent / 100
   const result = calculateLoan({ loanAmount, annualRate, months: term, method })
-  const moneyFormatter = createMoneyFormatter(text.locale)
 
   return (
     <div className="salary-results" aria-live="polite">
-      <LoanSummaryTable result={result} moneyFormatter={moneyFormatter} />
-      <ScheduleTable rows={result.rows} moneyFormatter={moneyFormatter} />
+      <LoanSummaryTable result={result} />
+      <ScheduleTable rows={result.rows} />
       <p className="hint">{text.loanDisclaimer}</p>
     </div>
   )

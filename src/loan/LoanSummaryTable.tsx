@@ -1,14 +1,15 @@
 import { ResultRow } from '../components/ResultRow.tsx'
 import { useText } from '../i18n.ts'
+import { createMoneyFormatter } from '../utils.ts'
 import type { LoanResult } from './loan.ts'
 
 interface LoanSummaryTableProps {
   result: LoanResult
-  moneyFormatter: Intl.NumberFormat
 }
 
-export function LoanSummaryTable({ result, moneyFormatter }: LoanSummaryTableProps) {
+export function LoanSummaryTable({ result }: LoanSummaryTableProps) {
   const text = useText()
+  const moneyFormatter = createMoneyFormatter(text.locale)
 
   return (
     <section>
