@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { MoneyField } from '../components/MoneyField.tsx'
 import { useText } from '../i18n.ts'
 import { DependentsField } from './DependentsField.tsx'
+import { EffectiveFromNote } from './EffectiveFromNote.tsx'
 import { RegionSelect } from './RegionSelect.tsx'
-import { EFFECTIVE_FROM, type Region } from './salary.ts'
+import type { Region } from './salary.ts'
 import { SalaryBreakdown } from './SalaryBreakdown.tsx'
-import { createLongDateFormatter } from '../utils.ts'
 
 export function SalaryPage() {
   const text = useText()
@@ -15,16 +15,10 @@ export function SalaryPage() {
   const [dependents, setDependents] = useState(0)
   const [allInclusive, setAllInclusive] = useState(false)
 
-  const effectiveFromDate = new Date(`${EFFECTIVE_FROM}T00:00:00`)
-  const longDateFormatter = createLongDateFormatter(text.locale)
-  const effectiveFromText = longDateFormatter.format(effectiveFromDate)
-
   return (
     <>
       <h1>{text.salaryTitle}</h1>
-      <p className="hint">
-        {text.effectiveFrom} {effectiveFromText}
-      </p>
+      <EffectiveFromNote />
 
       <form className="salary-form" onSubmit={(event) => event.preventDefault()}>
         <MoneyField label={text.grossLabel} value={gross} onChange={setGross} locale={text.locale} />
