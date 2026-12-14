@@ -1,10 +1,11 @@
 // Bank loan repayment schedule. Monthly rate = annual rate / 12, interest on the remaining balance.
 
-/** reducing: fixed principal, declining interest. annuity: equal total payment every month. */
+/** reducing: fixed loan repaid each month, declining interest. annuity: equal total payment every month. */
 export type LoanMethod = 'reducing' | 'annuity'
 
 export interface LoanInput {
-  principal: number
+  /** Total amount borrowed. */
+  loanAmount: number
   /** Annual rate as a fraction, e.g. 0.12 for 12%. */
   annualRate: number
   months: number
@@ -14,7 +15,8 @@ export interface LoanInput {
 export interface LoanRow {
   month: number
   interest: number
-  principal: number
+  /** Part of the loan paid back this month (excludes interest). */
+  loanRepaid: number
   payment: number
   balance: number
 }
@@ -26,41 +28,41 @@ export interface LoanResult {
   totalPayment: number
 }
 
-export function calculateLoan({ principal, annualRate, months, method }: LoanInput): LoanResult {
+export function calculateLoan({ loanAmount, annualRate, months, method }: LoanInput): LoanResult {
   const monthlyRate = annualRate / 12
-  const fixedPrincipal = Math.round(principal / months)
+  const fixedLoanRepaid = Math.round(loanAmount / months)
 
   // Annuity: the equal monthly payment that pays off the loan in `months` months.
-  let annuityPayment = fixedPrincipal
+  let annuityPayment = fixedLoanRepaid
   if (monthlyRate !== 0) {
     const discountOverTerm = (1 + monthlyRate) ** -months
     const annuityDivisor = 1 - discountOverTerm
-    const firstMonthInterest = principal * monthlyRate
+    const firstMonthInterest = loanAmount * monthlyRate
     annuityPayment = Math.round(firstMonthInterest / annuityDivisor)
   }
 
   const rows: LoanRow[] = []
-  let balance = principal
+  let balance = loanAmount
   for (let month = 1; month <= months; month++) {
     const interest = Math.round(balance * monthlyRate)
 
-    let plannedPrincipal = fixedPrincipal
+    let plannedLoanRepaid = fixedLoanRepaid
     if (method === 'annuity') {
-      plannedPrincipal = annuityPayment - interest
+      plannedLoanRepaid = annuityPayment - interest
     }
-    let principalPaid = Math.min(balance, plannedPrincipal)
+    let loanRepaid = Math.min(balance, plannedLoanRepaid)
     // Last month clears whatever rounding left over, so the balance ends at exactly 0.
     if (month === months) {
-      principalPaid = balance
+      loanRepaid = balance
     }
 
-    balance -= principalPaid
-    const payment = principalPaid + interest
-    rows.push({ month, interest, principal: principalPaid, payment, balance })
+    balance -= loanRepaid
+    const payment = loanRepaid + interest
+    rows.push({ month, interest, loanRepaid, payment, balance })
   }
 
   const totalInterest = rows.reduce((sum, row) => sum + row.interest, 0)
   const firstPayment = rows[0].payment
-  const totalPayment = principal + totalInterest
+  const totalPayment = loanAmount + totalInterest
   return { rows, firstPayment, totalInterest, totalPayment }
 }
