@@ -12,6 +12,15 @@ export function DependentsField({ value, onChange }: DependentsFieldProps) {
   const text = useText()
   const id = useId()
 
+  // Keeps the count a whole number between 0 and MAX_DEPENDENTS.
+  function changeDependents(typedDependents: string) {
+    const typedNumber = Number(typedDependents) || 0
+    const wholeDependents = Math.floor(typedNumber)
+    const atLeastZero = Math.max(0, wholeDependents)
+    const allowedDependents = Math.min(MAX_DEPENDENTS, atLeastZero)
+    onChange(allowedDependents)
+  }
+
   return (
     <div className="field">
       <label htmlFor={id}>{text.dependentsLabel}</label>
@@ -22,9 +31,7 @@ export function DependentsField({ value, onChange }: DependentsFieldProps) {
         max={MAX_DEPENDENTS}
         step={1}
         value={value}
-        onChange={(event) =>
-          onChange(Math.min(MAX_DEPENDENTS, Math.max(0, Math.floor(Number(event.target.value) || 0))))
-        }
+        onChange={(event) => changeDependents(event.target.value)}
       />
     </div>
   )

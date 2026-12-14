@@ -16,10 +16,15 @@ export function HolidayButtons({ today, selectedDate, onChoose }: HolidayButtons
   return (
     <div className="date-shortcuts" role="group" aria-label={text.holidayShortcutsLabel}>
       {HOLIDAYS.map((holiday) => {
-        const date = nextHolidayDate(holiday, today)
+        const holidayDate = nextHolidayDate(holiday, today)
         return (
-          date && (
-            <button key={holiday} type="button" aria-pressed={date === selectedDate} onClick={() => onChoose(date)}>
+          holidayDate && (
+            <button
+              key={holiday}
+              type="button"
+              aria-pressed={holidayDate === selectedDate}
+              onClick={() => onChoose(holidayDate)}
+            >
               {text.holidays[holiday]}
             </button>
           )

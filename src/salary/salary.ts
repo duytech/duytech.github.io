@@ -72,7 +72,9 @@ export function calculatePersonalIncomeTax(taxableIncome: number): number {
     if (taxableIncome <= lower) {
       break
     }
-    tax += (Math.min(taxableIncome, upper) - lower) * rate
+    const incomeUpToUpper = Math.min(taxableIncome, upper)
+    const taxedAmount = incomeUpToUpper - lower
+    tax += taxedAmount * rate
     lower = upper
   }
   return Math.round(tax)
@@ -97,35 +99,53 @@ export function calculateTaxBrackets(taxableIncome: number): TaxBracketRow[] {
     if (taxableIncome <= lower) {
       break
     }
-    const taxedAmount = Math.min(taxableIncome, upper) - lower
-    rows.push({ level: rows.length + 1, lower, upper, rate, taxedAmount, tax: Math.round(taxedAmount * rate) })
+    const incomeUpToUpper = Math.min(taxableIncome, upper)
+    const taxedAmount = incomeUpToUpper - lower
+    const level = rows.length + 1
+    const tax = Math.round(taxedAmount * rate)
+    rows.push({ level, lower, upper, rate, taxedAmount, tax })
     lower = upper
   }
   return rows
 }
 
-function insurance(base: number, region: Region, rates: typeof EMPLOYEE_RATES): Insurance {
-  const socialBase = Math.min(base, INSURANCE_CAP_MULTIPLIER * BASE_SALARY)
-  const unemploymentBase = Math.min(base, INSURANCE_CAP_MULTIPLIER * REGION_MIN_WAGE[region])
+function calculateInsurance(insuranceSalary: number, region: Region, rates: typeof EMPLOYEE_RATES): Insurance {
+  const socialInsuranceCap = INSURANCE_CAP_MULTIPLIER * BASE_SALARY
+  const unemploymentInsuranceCap = INSURANCE_CAP_MULTIPLIER * REGION_MIN_WAGE[region]
+  const socialBase = Math.min(insuranceSalary, socialInsuranceCap)
+  const unemploymentBase = Math.min(insuranceSalary, unemploymentInsuranceCap)
   const bhxh = Math.round(socialBase * rates.bhxh)
   const bhyt = Math.round(socialBase * rates.bhyt)
   const bhtn = Math.round(unemploymentBase * rates.bhtn)
-  return { bhxh, bhyt, bhtn, total: bhxh + bhyt + bhtn }
+  const total = bhxh + bhyt + bhtn
+  return { bhxh, bhyt, bhtn, total }
 }
 
 export function calculateNetSalary({ gross, insuranceBase, region, dependents, allInclusive }: SalaryInput): SalaryResult {
   // Inputs come from a form: treat negatives as 0 and dependents as a whole number.
   gross = Math.max(0, gross)
-  const base = Math.max(0, insuranceBase ?? gross)
-  const deps = Math.max(0, Math.floor(dependents))
+  const insuranceSalary = Math.max(0, insuranceBase ?? gross)
+  const wholeDependents = Math.floor(dependents)
+  const dependentCount = Math.max(0, wholeDependents)
 
-  const employee = insurance(base, region, EMPLOYEE_RATES)
-  const employer = insurance(base, region, EMPLOYER_RATES)
+  const employee = calculateInsurance(insuranceSalary, region, EMPLOYEE_RATES)
+  const employer = calculateInsurance(insuranceSalary, region, EMPLOYER_RATES)
+
   // Employer insurance paid out of an all-inclusive package is not income, so it is not taxed.
-  const income = allInclusive ? gross - employer.total : gross
-  const deduction = SELF_DEDUCTION + deps * DEPENDENT_DEDUCTION
-  const taxableIncome = Math.max(0, income - employee.total - deduction)
+  let income = gross
+  let employerCost = gross + employer.total
+  if (allInclusive) {
+    income = gross - employer.total
+    employerCost = gross
+  }
+
+  const dependentsDeduction = dependentCount * DEPENDENT_DEDUCTION
+  const deduction = SELF_DEDUCTION + dependentsDeduction
+  const incomeAfterInsurance = income - employee.total
+  const taxableIncome = Math.max(0, incomeAfterInsurance - deduction)
   const tax = calculatePersonalIncomeTax(taxableIncome)
+  const taxBrackets = calculateTaxBrackets(taxableIncome)
+  const net = incomeAfterInsurance - tax
 
   return {
     gross,
@@ -133,9 +153,9 @@ export function calculateNetSalary({ gross, insuranceBase, region, dependents, a
     deduction,
     taxableIncome,
     tax,
-    taxBrackets: calculateTaxBrackets(taxableIncome),
-    net: income - employee.total - tax,
+    taxBrackets,
+    net,
     employer,
-    employerCost: allInclusive ? gross : gross + employer.total,
+    employerCost,
   }
 }

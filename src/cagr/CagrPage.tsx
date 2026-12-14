@@ -3,6 +3,7 @@ import { MoneyField } from '../components/MoneyField.tsx'
 import { ResultRow } from '../components/ResultRow.tsx'
 import { calculateCagr } from './cagr.ts'
 import { useText } from '../i18n.ts'
+import { createPercentFormatter } from '../utils.ts'
 
 export function CagrPage() {
   const text = useText()
@@ -11,7 +12,7 @@ export function CagrPage() {
   const [endValue, setEndValue] = useState<number | undefined>()
   const [periods, setPeriods] = useState('')
 
-  const percent = new Intl.NumberFormat(text.locale, { style: 'percent', maximumFractionDigits: 2 })
+  const percentFormatter = createPercentFormatter(text.locale, 2)
   const periodCount = Number(periods)
   const valid = startValue && endValue !== undefined && periods !== '' && periodCount > 0
   const result = valid ? calculateCagr(startValue, endValue, periodCount) : undefined
@@ -20,7 +21,7 @@ export function CagrPage() {
     <>
       <h1>{text.cagrTitle}</h1>
 
-      <form className="salary-form" onSubmit={(e) => e.preventDefault()}>
+      <form className="salary-form" onSubmit={(event) => event.preventDefault()}>
         <MoneyField label={text.startValueLabel} value={startValue} onChange={setStartValue} locale={text.locale} />
         <MoneyField label={text.endValueLabel} value={endValue} onChange={setEndValue} locale={text.locale} />
         <div className="field">
@@ -32,7 +33,7 @@ export function CagrPage() {
             min={0.1}
             step="any"
             value={periods}
-            onChange={(e) => setPeriods(e.target.value)}
+            onChange={(event) => setPeriods(event.target.value)}
             aria-describedby={`${periodsId}-hint`}
           />
           <small id={`${periodsId}-hint`} className="hint">
@@ -46,8 +47,8 @@ export function CagrPage() {
           <section>
             <table>
               <tbody>
-                <ResultRow label={text.totalGrowth} value={percent.format(result.totalGrowth)} />
-                <ResultRow label={text.cagrResult} value={percent.format(result.cagr)} total />
+                <ResultRow label={text.totalGrowth} value={percentFormatter.format(result.totalGrowth)} />
+                <ResultRow label={text.cagrResult} value={percentFormatter.format(result.cagr)} total />
               </tbody>
             </table>
           </section>

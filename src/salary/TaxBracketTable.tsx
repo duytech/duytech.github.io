@@ -3,14 +3,27 @@ import type { TaxBracketRow } from './salary.ts'
 
 interface TaxBracketTableProps {
   brackets: TaxBracketRow[]
-  money: Intl.NumberFormat
-  percent: Intl.NumberFormat
+  moneyFormatter: Intl.NumberFormat
+  percentFormatter: Intl.NumberFormat
 }
 
-export function TaxBracketTable({ brackets, money, percent }: TaxBracketTableProps) {
+export function TaxBracketTable({ brackets, moneyFormatter, percentFormatter }: TaxBracketTableProps) {
   const text = useText()
   if (brackets.length === 0) {
     return null
+  }
+
+  /** e.g. "Đến 10.000.000 ₫", "10.000.000 ₫ – 30.000.000 ₫", "Trên 100.000.000 ₫". */
+  function describeBracketRange(bracket: TaxBracketRow) {
+    const lowerText = moneyFormatter.format(bracket.lower)
+    const upperText = moneyFormatter.format(bracket.upper)
+    if (bracket.lower === 0) {
+      return `${text.upTo} ${upperText}`
+    }
+    if (bracket.upper === Infinity) {
+      return `${text.above} ${lowerText}`
+    }
+    return `${lowerText} – ${upperText}`
   }
 
   return (
@@ -31,16 +44,10 @@ export function TaxBracketTable({ brackets, money, percent }: TaxBracketTablePro
             {brackets.map((bracket) => (
               <tr key={bracket.level}>
                 <th scope="row">{bracket.level}</th>
-                <td>
-                  {bracket.lower === 0
-                    ? `${text.upTo} ${money.format(bracket.upper)}`
-                    : bracket.upper === Infinity
-                      ? `${text.above} ${money.format(bracket.lower)}`
-                      : `${money.format(bracket.lower)} – ${money.format(bracket.upper)}`}
-                </td>
-                <td>{percent.format(bracket.rate)}</td>
-                <td>{money.format(bracket.taxedAmount)}</td>
-                <td>{money.format(bracket.tax)}</td>
+                <td>{describeBracketRange(bracket)}</td>
+                <td>{percentFormatter.format(bracket.rate)}</td>
+                <td>{moneyFormatter.format(bracket.taxedAmount)}</td>
+                <td>{moneyFormatter.format(bracket.tax)}</td>
               </tr>
             ))}
           </tbody>
