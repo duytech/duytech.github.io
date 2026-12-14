@@ -70,7 +70,7 @@ test.describe('loan calculator', () => {
     await page.getByLabel('Thời gian vay (tháng)').fill(months)
   }
 
-  test('reducing balance: 120M, 12%, 12 months', async ({ page }) => {
+  test('equal loan repaid: 120M, 12%, 12 months', async ({ page }) => {
     await fillLoan(page, '120000000', '12', '12')
     await expectMoney(resultValue(page, 'Số tiền trả tháng đầu'), 11_200_000)
     await expectMoney(resultValue(page, 'Tổng lãi phải trả'), 7_800_000)

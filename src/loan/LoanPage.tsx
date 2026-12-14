@@ -12,7 +12,7 @@ export function LoanPage() {
   const [loanAmount, setLoanAmount] = useState<number | undefined>()
   const [interestRateText, setInterestRateText] = useState('')
   const [months, setMonths] = useState('')
-  const [method, setMethod] = useState<LoanMethod>('reducing')
+  const [method, setMethod] = useState<LoanMethod>('equalLoanRepaid')
 
   return (
     <>
