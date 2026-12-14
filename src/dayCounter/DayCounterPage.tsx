@@ -1,13 +1,13 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
+import { DateField } from './DateField.tsx'
 import { DayCountResult } from './DayCountResult.tsx'
 import { HolidayButtons } from './HolidayButtons.tsx'
+import { IncludeEndDayField } from './IncludeEndDayField.tsx'
 import { countDays, todayIsoDate } from './dayCounter.ts'
 import { useText } from '../i18n.ts'
 
 export function DayCounterPage() {
   const text = useText()
-  const startDateId = useId()
-  const endDateId = useId()
   const [startDate, setStartDate] = useState(todayIsoDate)
   const [endDate, setEndDate] = useState(todayIsoDate)
   const [includeEndDay, setIncludeEndDay] = useState(true)
@@ -28,28 +28,14 @@ export function DayCounterPage() {
       <h1>{text.dayCounterTitle}</h1>
 
       <form className="salary-form" onSubmit={(event) => event.preventDefault()}>
-        <div className="field">
-          <label htmlFor={startDateId}>{text.startDateLabel}</label>
-          <input id={startDateId} type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor={endDateId}>{text.endDateLabel}</label>
-          <input id={endDateId} type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
+        <DateField label={text.startDateLabel} value={startDate} onChange={setStartDate} />
+        <DateField label={text.endDateLabel} value={endDate} onChange={setEndDate}>
           <HolidayButtons today={today} selectedDate={endDate} onChoose={chooseHoliday} />
-        </div>
-        <div className="field checkbox-field">
-          <label>
-            <input type="checkbox" checked={includeEndDay} onChange={(event) => setIncludeEndDay(event.target.checked)} />
-            {text.includeEndDayLabel}
-          </label>
-        </div>
+        </DateField>
+        <IncludeEndDayField value={includeEndDay} onChange={setIncludeEndDay} />
       </form>
 
-      {days !== undefined ? (
-        <DayCountResult days={days} />
-      ) : (
-        <p className="hint">{text.enterDayCounter}</p>
-      )}
+      <DayCountResult days={days} />
     </>
   )
 }

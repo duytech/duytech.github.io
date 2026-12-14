@@ -3,12 +3,16 @@ import { ResultRow } from '../components/ResultRow.tsx'
 import { createNumberFormatter } from '../utils.ts'
 
 interface DayCountResultProps {
-  /** Signed: negative when the end date is before the start date. */
-  days: number
+  /** Signed: negative when the end date is before the start date. Undefined while a date is empty. */
+  days: number | undefined
 }
 
 export function DayCountResult({ days }: DayCountResultProps) {
   const text = useText()
+  if (days === undefined) {
+    return <p className="hint">{text.enterDayCounter}</p>
+  }
+
   const numberFormatter = createNumberFormatter(text.locale)
   const absoluteDays = Math.abs(days)
   const wholeWeeks = Math.floor(absoluteDays / 7)
