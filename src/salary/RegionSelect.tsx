@@ -13,10 +13,15 @@ export function RegionSelect({ value, onChange }: RegionSelectProps) {
   const text = useText()
   const id = useId()
 
+  function changeRegion(selectedValue: string) {
+    const region = Number(selectedValue) as Region
+    onChange(region)
+  }
+
   return (
     <div className="field">
       <label htmlFor={id}>{text.regionLabel}</label>
-      <select id={id} value={value} onChange={(event) => onChange(Number(event.target.value) as Region)}>
+      <select id={id} value={value} onChange={(event) => changeRegion(event.target.value)}>
         {REGIONS.map((region) => (
           <option key={region} value={region}>
             {text.regionNames[region - 1]}

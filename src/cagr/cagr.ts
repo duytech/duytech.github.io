@@ -8,6 +8,8 @@ export interface CagrResult {
 }
 
 export function calculateCagr(startValue: number, endValue: number, periods: number): CagrResult {
-  const ratio = endValue / startValue
-  return { cagr: ratio ** (1 / periods) - 1, totalGrowth: ratio - 1 }
+  const growthRatio = endValue / startValue
+  const cagr = growthRatio ** (1 / periods) - 1
+  const totalGrowth = growthRatio - 1
+  return { cagr, totalGrowth }
 }

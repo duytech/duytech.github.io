@@ -11,6 +11,14 @@ interface MoneyFieldProps {
 
 export function MoneyField({ label, hint, value, onChange, locale }: MoneyFieldProps) {
   const id = useId()
+  const hintId = `${id}-hint`
+  const valueText = formatMoneyInput(value, locale)
+
+  function changeAmount(typedText: string) {
+    const amount = parseMoney(typedText)
+    onChange(amount)
+  }
+
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -19,12 +27,12 @@ export function MoneyField({ label, hint, value, onChange, locale }: MoneyFieldP
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        value={formatMoneyInput(value, locale)}
-        onChange={(e) => onChange(parseMoney(e.target.value))}
-        aria-describedby={hint ? `${id}-hint` : undefined}
+        value={valueText}
+        onChange={(event) => changeAmount(event.target.value)}
+        aria-describedby={hint ? hintId : undefined}
       />
       {hint && (
-        <small id={`${id}-hint`} className="hint">
+        <small id={hintId} className="hint">
           {hint}
         </small>
       )}

@@ -27,19 +27,19 @@ export function DayCounterPage() {
     <>
       <h1>{text.dayCounterTitle}</h1>
 
-      <form className="salary-form" onSubmit={(e) => e.preventDefault()}>
+      <form className="salary-form" onSubmit={(event) => event.preventDefault()}>
         <div className="field">
           <label htmlFor={startDateId}>{text.startDateLabel}</label>
-          <input id={startDateId} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+          <input id={startDateId} type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
         </div>
         <div className="field">
           <label htmlFor={endDateId}>{text.endDateLabel}</label>
-          <input id={endDateId} type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <input id={endDateId} type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
           <HolidayButtons today={today} selectedDate={endDate} onChoose={chooseHoliday} />
         </div>
         <div className="field checkbox-field">
           <label>
-            <input type="checkbox" checked={includeEndDay} onChange={(e) => setIncludeEndDay(e.target.checked)} />
+            <input type="checkbox" checked={includeEndDay} onChange={(event) => setIncludeEndDay(event.target.checked)} />
             {text.includeEndDayLabel}
           </label>
         </div>

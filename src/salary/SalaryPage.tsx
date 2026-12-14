@@ -5,6 +5,7 @@ import { DependentsField } from './DependentsField.tsx'
 import { RegionSelect } from './RegionSelect.tsx'
 import { EFFECTIVE_FROM, type Region } from './salary.ts'
 import { SalaryBreakdown } from './SalaryBreakdown.tsx'
+import { createLongDateFormatter } from '../utils.ts'
 
 export function SalaryPage() {
   const text = useText()
@@ -14,15 +15,15 @@ export function SalaryPage() {
   const [dependents, setDependents] = useState(0)
   const [allInclusive, setAllInclusive] = useState(false)
 
-  const date = new Intl.DateTimeFormat(text.locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
-    new Date(`${EFFECTIVE_FROM}T00:00:00`),
-  )
+  const effectiveFromDate = new Date(`${EFFECTIVE_FROM}T00:00:00`)
+  const longDateFormatter = createLongDateFormatter(text.locale)
+  const effectiveFromText = longDateFormatter.format(effectiveFromDate)
 
   return (
     <>
       <h1>{text.salaryTitle}</h1>
       <p className="hint">
-        {text.effectiveFrom} {date}
+        {text.effectiveFrom} {effectiveFromText}
       </p>
 
       <form className="salary-form" onSubmit={(event) => event.preventDefault()}>

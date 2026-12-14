@@ -29,19 +29,38 @@ export interface LoanResult {
 export function calculateLoan({ principal, annualRate, months, method }: LoanInput): LoanResult {
   const monthlyRate = annualRate / 12
   const fixedPrincipal = Math.round(principal / months)
-  const annuity = monthlyRate === 0 ? fixedPrincipal : Math.round((principal * monthlyRate) / (1 - (1 + monthlyRate) ** -months))
+
+  // Annuity: the equal monthly payment that pays off the loan in `months` months.
+  let annuityPayment = fixedPrincipal
+  if (monthlyRate !== 0) {
+    const discountOverTerm = (1 + monthlyRate) ** -months
+    const annuityDivisor = 1 - discountOverTerm
+    const firstMonthInterest = principal * monthlyRate
+    annuityPayment = Math.round(firstMonthInterest / annuityDivisor)
+  }
 
   const rows: LoanRow[] = []
   let balance = principal
   for (let month = 1; month <= months; month++) {
     const interest = Math.round(balance * monthlyRate)
+
+    let plannedPrincipal = fixedPrincipal
+    if (method === 'annuity') {
+      plannedPrincipal = annuityPayment - interest
+    }
+    let principalPaid = Math.min(balance, plannedPrincipal)
     // Last month clears whatever rounding left over, so the balance ends at exactly 0.
-    const paid =
-      month === months ? balance : Math.min(balance, method === 'reducing' ? fixedPrincipal : annuity - interest)
-    balance -= paid
-    rows.push({ month, interest, principal: paid, payment: paid + interest, balance })
+    if (month === months) {
+      principalPaid = balance
+    }
+
+    balance -= principalPaid
+    const payment = principalPaid + interest
+    rows.push({ month, interest, principal: principalPaid, payment, balance })
   }
 
   const totalInterest = rows.reduce((sum, row) => sum + row.interest, 0)
-  return { rows, firstPayment: rows[0].payment, totalInterest, totalPayment: principal + totalInterest }
+  const firstPayment = rows[0].payment
+  const totalPayment = principal + totalInterest
+  return { rows, firstPayment, totalInterest, totalPayment }
 }

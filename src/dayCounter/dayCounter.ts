@@ -4,13 +4,17 @@ const MILLISECONDS_PER_DAY = 86_400_000
 
 // UTC midnight, so daylight saving and the local time zone never shift the count.
 function toUtcTime(isoDate: string): number {
-  const [year, month, day] = isoDate.split('-').map(Number)
+  const dateParts = isoDate.split('-')
+  const [year, month, day] = dateParts.map(Number)
   return Date.UTC(year, month - 1, day)
 }
 
 /** Signed: negative when endDate is before startDate. includeEndDay counts one more day, away from zero. */
 export function countDays(startDate: string, endDate: string, includeEndDay: boolean): number {
-  const days = Math.round((toUtcTime(endDate) - toUtcTime(startDate)) / MILLISECONDS_PER_DAY)
+  const startTime = toUtcTime(startDate)
+  const endTime = toUtcTime(endDate)
+  const milliseconds = endTime - startTime
+  const days = Math.round(milliseconds / MILLISECONDS_PER_DAY)
   if (!includeEndDay) {
     return days
   }
@@ -20,9 +24,12 @@ export function countDays(startDate: string, endDate: string, includeEndDay: boo
 /** Today in the local time zone, as YYYY-MM-DD. */
 export function todayIsoDate(): string {
   const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const year = now.getFullYear()
+  // getMonth() counts from 0 (January = 0).
+  const monthNumber = now.getMonth() + 1
+  const month = String(monthNumber).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
+  return `${year}-${month}-${day}`
 }
 
 // shortcut: lunar holiday dates are listed by hand up to 2035 (from the Vietnamese lunar calendar, UTC+7), extend before then.
@@ -67,10 +74,15 @@ export type Holiday = keyof typeof LUNAR_HOLIDAYS | keyof typeof FIXED_HOLIDAYS
 /** The next date of the holiday on or after today (YYYY-MM-DD strings compare in date order). Undefined past the lunar list. */
 export function nextHolidayDate(holiday: Holiday, today: string): string | undefined {
   if (holiday in LUNAR_HOLIDAYS) {
-    return LUNAR_HOLIDAYS[holiday as keyof typeof LUNAR_HOLIDAYS].find((date) => date >= today)
+    const lunarHolidayDates = LUNAR_HOLIDAYS[holiday as keyof typeof LUNAR_HOLIDAYS]
+    return lunarHolidayDates.find((holidayDate) => holidayDate >= today)
   }
   const monthAndDay = FIXED_HOLIDAYS[holiday as keyof typeof FIXED_HOLIDAYS]
-  const year = Number(today.slice(0, 4))
-  const thisYear = `${year}-${monthAndDay}`
-  return thisYear >= today ? thisYear : `${year + 1}-${monthAndDay}`
+  const thisYear = Number(today.slice(0, 4))
+  const thisYearDate = `${thisYear}-${monthAndDay}`
+  if (thisYearDate >= today) {
+    return thisYearDate
+  }
+  const nextYear = thisYear + 1
+  return `${nextYear}-${monthAndDay}`
 }

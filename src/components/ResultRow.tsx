@@ -6,8 +6,15 @@ interface ResultRowProps {
 }
 
 export function ResultRow({ label, value, total, muted }: ResultRowProps) {
+  let rowClassName: string | undefined
+  if (total) {
+    rowClassName = 'total'
+  } else if (muted) {
+    rowClassName = 'muted'
+  }
+
   return (
-    <tr className={total ? 'total' : muted ? 'muted' : undefined}>
+    <tr className={rowClassName}>
       <th scope="row">{label}</th>
       <td>{value}</td>
     </tr>
