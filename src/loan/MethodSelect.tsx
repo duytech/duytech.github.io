@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { useText } from '../i18n.ts'
 import type { LoanMethod } from './loan.ts'
 
-const METHODS: LoanMethod[] = ['reducing', 'annuity']
+const METHODS: LoanMethod[] = ['equalLoanRepaid', 'equalPayment']
 
 interface MethodSelectProps {
   value: LoanMethod
