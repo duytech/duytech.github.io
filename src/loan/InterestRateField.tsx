@@ -1,12 +1,12 @@
 import { useId } from 'react'
 import { useText } from '../i18n.ts'
 
-interface RateFieldProps {
+interface InterestRateFieldProps {
   value: string
-  onChange: (rate: string) => void
+  onChange: (interestRateText: string) => void
 }
 
-export function RateField({ value, onChange }: RateFieldProps) {
+export function InterestRateField({ value, onChange }: InterestRateFieldProps) {
   const text = useText()
   const id = useId()
 

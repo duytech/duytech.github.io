@@ -63,10 +63,10 @@ test.describe('salary calculator', () => {
 })
 
 test.describe('loan calculator', () => {
-  async function fillLoan(page: Page, loanAmount: string, rate: string, months: string) {
+  async function fillLoan(page: Page, loanAmount: string, interestRateText: string, months: string) {
     await page.goto('/loan-calculator')
     await page.getByLabel('Số tiền vay (VNĐ)').fill(loanAmount)
-    await page.getByLabel('Lãi suất (%/năm)').fill(rate)
+    await page.getByLabel('Lãi suất (%/năm)').fill(interestRateText)
     await page.getByLabel('Thời gian vay (tháng)').fill(months)
   }
 
