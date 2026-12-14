@@ -1,6 +1,6 @@
 // Loaded on demand by the page, so Phaser stays out of the main bundle.
 import Phaser from 'phaser'
-import { CANVAS_HEIGHT, CANVAS_WIDTH, NAVY } from '../darioGame/darioGameRenderer.ts'
+import { CANVAS_HEIGHT, CANVAS_WIDTH, NAVY } from './darioLayout.ts'
 import { DarioScene, GRAVITY_PER_SECOND } from './DarioScene.ts'
 import type { DarioLink } from './darioPhaserLink.ts'
 import { HudScene } from './HudScene.ts'

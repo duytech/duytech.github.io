@@ -1,7 +1,7 @@
 // Everything drawn around and over the game area: heading, status bar, caption and finish banner.
 import Phaser from 'phaser'
 import { FRAMES_PER_SECOND } from '../darioGame/darioGame.ts'
-import { CANVAS_WIDTH, GAME_BOTTOM, GAME_HEIGHT, GAME_TOP } from '../darioGame/darioGameRenderer.ts'
+import { CANVAS_WIDTH, GAME_BOTTOM, GAME_HEIGHT, GAME_TOP } from './darioLayout.ts'
 import type { Dictionary } from '../i18n.ts'
 import type { DarioLink } from './darioPhaserLink.ts'
 

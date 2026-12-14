@@ -1,5 +1,5 @@
 import type { GameEvent, Level } from '../darioGame/darioGame.ts'
-import type { GameMode } from '../darioGame/darioGameRenderer.ts'
+import type { GameMode } from './darioLayout.ts'
 import type { HeldActions } from '../darioGame/gameControls.ts'
 import type { Dictionary } from '../i18n.ts'
 

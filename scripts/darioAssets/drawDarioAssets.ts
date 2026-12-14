@@ -1,13 +1,14 @@
-// Runs in the browser for scripts/exportDarioAssets.ts: draws the Phaser version's images with the shapes of the Canvas
-// version, and turns the levels into Tiled maps. Nothing here ships with the site.
+// Runs in the browser for scripts/exportDarioAssets.ts: draws the Phaser version's images with the shapes in
+// darioDrawings.ts, and turns the levels into Tiled maps. Nothing here ships with the site.
 import {
   BIG_PLAYER_HEIGHT, CASTLE_X, COLUMNS, createGame, ENEMY_HEIGHT, GROUND_Y, LEVELS, PLAYER_HEIGHT,
   ROWS, TILE, type Level, type Power,
 } from '../../src/darioGame/darioGame.ts'
 import {
-  clouds, CLOUDS_WIDTH, CREAM, drawBoss, drawBossBullet, drawBullet, drawCastle, drawCoin, drawEnemy, drawItem, drawPlayer,
-  drawTileShape, ellipse, farHills, nearHills, ORANGE, polygon, rectangle, SCENERY, TEAL, VIEW_WIDTH, WORLD_HEIGHT,
-} from '../../src/darioGame/darioGameRenderer.ts'
+  clouds, CREAM, drawBoss, drawBossBullet, drawBullet, drawCastle, drawCoin, drawEnemy, drawItem, drawPlayer,
+  drawTileShape, ellipse, farHills, nearHills, ORANGE, polygon, rectangle, SCENERY, TEAL,
+} from './darioDrawings.ts'
+import { CLOUDS_WIDTH, VIEW_WIDTH, WORLD_HEIGHT } from '../../src/darioPhaser/darioLayout.ts'
 import {
   BOSS_FRAME_HEIGHT, BOSS_FRAME_WIDTH, BOSS_PADDING_X, CASTLE_TOP, CLOUDS_HEIGHT, cloudsKey, ENEMY_FRAME_HEIGHT,
   ENEMY_FRAME_WIDTH, ENEMY_PADDING_TOP, FLAG_CLOTH_HEIGHT, FLAG_CLOTH_WIDTH, farHillsKey, HILLS_HEIGHT, ITEM_FRAME_SIZE, ITEM_FRAMES,

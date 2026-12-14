@@ -1,4 +1,4 @@
-import { FRAMES_PER_SECOND, type Game, type GameEvent } from './darioGame.ts'
+import { FRAMES_PER_SECOND, type GameEvent } from './darioGame.ts'
 
 // Original chiptune loop: C - Am - F - G at 150 bpm, one eighth note every 6 frames.
 const FRAMES_PER_NOTE = 6
@@ -145,16 +145,5 @@ export function createGameAudio() {
     /** Plays one music note; the loop is timed by step frames, 30 a second. */
     playMusic,
     playEffect,
-    /** Plays the music note and sound effects of the step the game just finished. */
-    playStep(game: Game) {
-      if (game.endFrame === undefined) {
-        playMusic(game.frame)
-      }
-      for (const event of game.events) {
-        if (event.frame === game.frame) {
-          playEffect(event.kind)
-        }
-      }
-    },
   }
 }

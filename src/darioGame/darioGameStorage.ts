@@ -5,7 +5,6 @@ import { FRAMES_PER_SECOND, type Level } from './darioGame.ts'
 export const MAX_CLIP_FRAMES = 140 * FRAMES_PER_SECOND
 
 export const SHOW_CAPTION_KEY = 'dario-game-show-caption'
-export const UNLOCKED_LEVEL_KEY = 'dario-game-unlocked-level'
 export const PLAYER_NAME_KEY = 'dario-game-player-name'
 
 export function storedUnlockedLevel(storageKey: string): Level {
