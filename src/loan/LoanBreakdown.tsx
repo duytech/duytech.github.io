@@ -18,8 +18,8 @@ export function LoanBreakdown({ loanAmount, interestRateText, months, method }: 
   const text = useText()
   const interestRatePercent = Number(interestRateText)
   const term = Number(months)
-  const valid = loanAmount && interestRateText !== '' && interestRatePercent >= 0 && Number.isInteger(term) && term >= 1
-  if (!valid) {
+  const isInputValid = loanAmount && interestRateText !== '' && interestRatePercent >= 0 && Number.isInteger(term) && term >= 1
+  if (!isInputValid) {
     return <p className="hint">{text.enterLoan}</p>
   }
 
