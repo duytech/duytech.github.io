@@ -1,4 +1,4 @@
-// Runs in the browser for scripts/exportDarioAssets.ts: draws the Phaser version's images with the shapes in
+// Runs in the browser for scripts/exportDarioAssets.ts: draws the game's images with the shapes in
 // darioDrawings.ts, and turns the levels into Tiled maps. Nothing here ships with the site.
 import {
   BIG_PLAYER_HEIGHT, CASTLE_X, COLUMNS, createGame, ENEMY_HEIGHT, GROUND_Y, LEVELS, PLAYER_HEIGHT,
@@ -8,13 +8,13 @@ import {
   clouds, CREAM, drawBoss, drawBossBullet, drawBullet, drawCastle, drawCoin, drawEnemy, drawItem, drawPlayer,
   drawTileShape, ellipse, farHills, nearHills, ORANGE, polygon, rectangle, SCENERY, TEAL,
 } from './darioDrawings.ts'
-import { CLOUDS_WIDTH, VIEW_WIDTH, WORLD_HEIGHT } from '../../src/darioPhaser/darioLayout.ts'
+import { CLOUDS_WIDTH, VIEW_WIDTH, WORLD_HEIGHT } from '../../src/darioGame/darioLayout.ts'
 import {
   BOSS_FRAME_HEIGHT, BOSS_FRAME_WIDTH, BOSS_PADDING_X, CASTLE_TOP, CLOUDS_HEIGHT, cloudsKey, ENEMY_FRAME_HEIGHT,
   ENEMY_FRAME_WIDTH, ENEMY_PADDING_TOP, FLAG_CLOTH_HEIGHT, FLAG_CLOTH_WIDTH, farHillsKey, HILLS_HEIGHT, ITEM_FRAME_SIZE, ITEM_FRAMES,
   levelMapKey, nearHillsKey, OBJECT_LAYER_NAME, POWERS, ROBOT_FEET_Y, ROBOT_FRAME_HEIGHT, ROBOT_FRAME_WIDTH, ROBOT_PADDING_X,
   ROBOT_POSES, skyKey, TILE_LAYER_NAME, TILESET, TILESET_NAME, type RobotPose,
-} from '../../src/darioPhaser/darioAssets.ts'
+} from '../../src/darioGame/darioAssets.ts'
 
 type Context = CanvasRenderingContext2D
 

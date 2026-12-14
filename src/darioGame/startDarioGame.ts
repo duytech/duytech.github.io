@@ -2,10 +2,10 @@
 import Phaser from 'phaser'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, NAVY } from './darioLayout.ts'
 import { DarioScene, GRAVITY_PER_SECOND } from './DarioScene.ts'
-import type { DarioLink } from './darioPhaserLink.ts'
+import type { DarioLink } from './darioGameLink.ts'
 import { HudScene } from './HudScene.ts'
 
-export interface DarioPhaserController {
+export interface DarioGameController {
   canvas: HTMLCanvasElement
   /** Starts the run in link.run again. */
   restart: () => void
@@ -14,9 +14,9 @@ export interface DarioPhaserController {
 }
 
 /** Creates the game inside parent; calls onReady once its canvas exists. */
-export function startDarioPhaser(parent: HTMLElement, link: DarioLink, onReady: (controller: DarioPhaserController) => void) {
+export function startDarioGame(parent: HTMLElement, link: DarioLink, onReady: (controller: DarioGameController) => void) {
   const game = new Phaser.Game({
-    // The Canvas renderer lets the page read pixels and record the canvas like the Canvas version.
+    // The Canvas renderer lets the page read pixels and record the canvas.
     type: Phaser.CANVAS,
     width: CANVAS_WIDTH,
     height: CANVAS_HEIGHT,
@@ -32,7 +32,7 @@ export function startDarioPhaser(parent: HTMLElement, link: DarioLink, onReady: 
   })
 
   const scenes = ['world', 'hud']
-  const controller: DarioPhaserController = {
+  const controller: DarioGameController = {
     canvas: game.canvas,
     restart() {
       const world = game.scene.getScene('world')

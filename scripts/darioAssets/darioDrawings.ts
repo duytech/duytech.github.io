@@ -3,7 +3,7 @@ import {
   BOSS_BULLET_RADIUS, BOSS_HEALTH, BOSS_HEIGHT, BOSS_WIDTH, BULLET_RADIUS, CASTLE_X, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y, isHurtBlinking,
   ITEM_SIZE, PLAYER_WIDTH, playerHeight, TILE, type Boss, type Bullet, type Enemy, type Game, type Item, type Level, type Tile,
 } from '../../src/darioGame/darioGame.ts'
-import { GLOW, NAVY, WORLD_HEIGHT } from '../../src/darioPhaser/darioLayout.ts'
+import { GLOW, NAVY, WORLD_HEIGHT } from '../../src/darioGame/darioLayout.ts'
 
 type Context = CanvasRenderingContext2D
 

@@ -1,4 +1,4 @@
-// The world of the Phaser version: Arcade Physics moves the robot, enemies, items, bullets and boss.
+// The game world: Arcade Physics moves the robot, enemies, items, bullets and boss.
 import Phaser from 'phaser'
 import {
   BARRIER_X, BIG_PLAYER_HEIGHT, BOSS_BULLET_RADIUS, BOSS_BULLET_Y, BOSS_HEALTH, BOSS_HEIGHT, BOSS_JUMP_SPEED, BOSS_JUMP_WAIT_FRAMES,
@@ -6,12 +6,12 @@ import {
   ENEMY_HEIGHT, GRAVITY, ENEMY_WIDTH, FINISH_SCREEN_FRAMES, FLAG_X, FRAMES_PER_SECOND, GROUND_Y, HURT_FRAMES, ITEM_POP_SPEED,
   ITEM_SIZE, ITEM_SPEED, JUMP_SPEED, LOST_SCREEN_FRAMES, MAX_BULLETS, MAX_FALL_SPEED, PLAYER_HEIGHT, PLAYER_WIDTH, ROWS,
   RUN_SPEED, SHOOT_WAIT_FRAMES, STOMP_BOUNCE_SPEED, TILE, type GameEvent, type ItemKind, type Level, type Power, type SenseKind,
-} from '../darioGame/darioGame.ts'
+} from './darioGame.ts'
 import {
   CANVAS_WIDTH, CLOUDS_WIDTH, GAME_HEIGHT, GAME_TOP, GLOW, NAVY, POINTS, SKY_CROP, VIEW_WIDTH, WORLD_HEIGHT, ZOOM,
 } from './darioLayout.ts'
 import { decideBotMove, type BotSense } from './darioBot.ts'
-import type { DarioLink, RunPhase } from './darioPhaserLink.ts'
+import type { DarioLink, RunPhase } from './darioGameLink.ts'
 import {
   ASSET_FOLDER, BOSS_FRAME_HEIGHT, BOSS_FRAME_WIDTH, BOSS_PADDING_TOP, CASTLE_TOP, CLOUDS_HEIGHT, cloudsKey, ENEMY_FRAME_HEIGHT,
   ENEMY_FRAME_WIDTH, ENEMY_PADDING_TOP, ENEMY_SQUASHED_FRAME, FLAG_CLOTH_WIDTH, farHillsKey, HILLS_HEIGHT, ITEM_FRAME_SIZE,
@@ -22,7 +22,7 @@ import {
 type Sprite = Phaser.Physics.Arcade.Sprite
 type Body = Phaser.Physics.Arcade.Body
 
-/** The Canvas version counts in steps of 1/30 second; Arcade Physics counts in seconds. */
+/** darioGame.ts counts in steps of 1/30 second; Arcade Physics counts in seconds. */
 const MILLISECONDS_PER_STEP = 1000 / FRAMES_PER_SECOND
 const perSecond = (perStep: number) => perStep * FRAMES_PER_SECOND
 const stepsToMilliseconds = (steps: number) => steps * MILLISECONDS_PER_STEP
@@ -793,7 +793,7 @@ export class DarioScene extends Phaser.Scene {
   private updateItemsAndBullets() {
     for (const item of this.items.getChildren() as Sprite[]) {
       const body = bodyOf(item)
-      // A landed power-up stays where it is, like in the Canvas version.
+      // A landed power-up stays where it is, like in darioGame.ts.
       if (body.blocked.down) {
         item.setVelocityX(0)
       }

@@ -1,9 +1,9 @@
 // Everything drawn around and over the game area: heading, status bar, caption and finish banner.
 import Phaser from 'phaser'
-import { FRAMES_PER_SECOND } from '../darioGame/darioGame.ts'
+import { FRAMES_PER_SECOND } from './darioGame.ts'
 import { CANVAS_WIDTH, GAME_BOTTOM, GAME_HEIGHT, GAME_TOP } from './darioLayout.ts'
 import type { Dictionary } from '../i18n.ts'
-import type { DarioLink } from './darioPhaserLink.ts'
+import type { DarioLink } from './darioGameLink.ts'
 
 const FONT_FAMILY = 'Inter, system-ui, sans-serif'
 const NAVY = 0x14142b
@@ -113,7 +113,7 @@ export class HudScene extends Phaser.Scene {
     if (phase !== 'run') {
       return text.finishedCaption
     }
-    // shortcut: the bot's timing differs from the Canvas version, so it keeps the level's first caption; time them to events if wanted.
+    // shortcut: the bot's timing differs from the step-based bot in darioGame.ts, so it keeps the level's first caption; time them to events if wanted.
     return mode === 'bot' ? text.captions[level][0] : text.playerCaption
   }
 

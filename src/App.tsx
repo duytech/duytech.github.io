@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router'
 import { CagrPage } from './cagr/CagrPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
-import { DarioPhaserPage } from './darioPhaser/DarioPhaserPage.tsx'
+import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
 import { HomePage } from './home/HomePage.tsx'
 import { LoanPage } from './loan/LoanPage.tsx'
@@ -19,7 +19,7 @@ function App() {
           <Route path="/loan-calculator" element={<LoanPage />} />
           <Route path="/cagr-calculator" element={<CagrPage />} />
           <Route path="/day-counter" element={<DayCounterPage />} />
-          <Route path="/dario-game" element={<DarioPhaserPage />} />
+          <Route path="/dario-game" element={<DarioGamePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

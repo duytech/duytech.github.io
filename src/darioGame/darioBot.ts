@@ -1,7 +1,7 @@
-// The bot of the Phaser version: the same rules as the bot in src/darioGame/darioGame.ts, read from plain numbers.
+// The bot: the same rules as the bot in darioGame.ts, read from plain numbers.
 import {
   BOT_BOSS_DISTANCE, BOT_DODGE_DISTANCE, BOT_SHOOT_DISTANCE, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y, ROWS, TILE, type SenseKind,
-} from '../darioGame/darioGame.ts'
+} from './darioGame.ts'
 
 export interface BotView {
   /** Left side of the robot's body. */
