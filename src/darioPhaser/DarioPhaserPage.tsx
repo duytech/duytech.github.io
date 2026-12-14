@@ -3,7 +3,7 @@ import { readStorage, writeStorage } from '../browserStorage.ts'
 import { MAX_CLIP_FRAMES, PLAYER_NAME_KEY, SHOW_CAPTION_KEY, storedUnlockedLevel } from '../darioGame/darioGameStorage.ts'
 import type { Level } from '../darioGame/darioGame.ts'
 import { createGameAudio, type GameAudio } from '../darioGame/darioGameAudio.ts'
-import type { GameMode } from '../darioGame/darioGameRenderer.ts'
+import type { GameMode } from './darioLayout.ts'
 import { keyAction, type Action } from '../darioGame/gameControls.ts'
 import { GameSettings } from '../darioGame/GameSettings.tsx'
 import { LevelButtons } from '../darioGame/LevelButtons.tsx'
@@ -188,8 +188,8 @@ export function DarioPhaserPage() {
 
   return (
     <>
-      <h1>{text.darioPhaserTitle}</h1>
-      <p>{text.darioPhaserIntro}</p>
+      <h1>{text.darioGameTitle}</h1>
+      <p>{text.darioGameIntro}</p>
       <div className="dario-game">
         <div className="game-buttons">
           <button type="button" onClick={toggleMode} disabled={recording || !ready}>

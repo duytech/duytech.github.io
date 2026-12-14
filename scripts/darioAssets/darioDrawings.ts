@@ -1,40 +1,17 @@
+// The shapes the asset export draws into the PNG files in public/dario. Nothing here ships with the site.
 import {
-  BARRIER_X, BOSS_BULLET_RADIUS, BOSS_HEALTH, BOSS_HEIGHT, BOSS_WIDTH, BULLET_RADIUS, CASTLE_X, COLUMNS, ENEMY_HEIGHT, ENEMY_WIDTH, FLAG_X, FRAMES_PER_SECOND, GROUND_Y, isHurtBlinking, ITEM_SIZE,
-  PLAYER_WIDTH, playerHeight, ROWS, TILE, tileAt, type Boss, type Bullet, type Enemy, type Game, type GameEvent, type Item, type Level,
-  type Tile,
-} from './darioGame.ts'
-import type { Dictionary } from '../i18n.ts'
+  BOSS_BULLET_RADIUS, BOSS_HEALTH, BOSS_HEIGHT, BOSS_WIDTH, BULLET_RADIUS, CASTLE_X, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y, isHurtBlinking,
+  ITEM_SIZE, PLAYER_WIDTH, playerHeight, TILE, type Boss, type Bullet, type Enemy, type Game, type Item, type Level, type Tile,
+} from '../../src/darioGame/darioGame.ts'
+import { GLOW, NAVY, WORLD_HEIGHT } from '../../src/darioPhaser/darioLayout.ts'
 
-export const CANVAS_WIDTH = 1080
-export const CANVAS_HEIGHT = 1920
-
-export type GameMode = 'bot' | 'player'
 type Context = CanvasRenderingContext2D
 
-export const GAME_TOP = 330
-export const VIEW_WIDTH = 800
-export const SKY_CROP = 4 * TILE
-export const ZOOM = CANVAS_WIDTH / VIEW_WIDTH
-export const WORLD_HEIGHT = ROWS * TILE
-export const GAME_HEIGHT = Math.floor((WORLD_HEIGHT - SKY_CROP) * ZOOM)
-export const GAME_BOTTOM = GAME_TOP + GAME_HEIGHT
-
-export const NAVY = 'rgb(20, 20, 43)'
 export const ORANGE = 'rgb(255, 140, 66)'
 export const TEAL = 'rgb(46, 196, 182)'
 export const CREAM = 'rgb(255, 244, 230)'
 const VISOR = 'rgb(27, 31, 59)'
-export const GLOW = 'rgb(140, 255, 240)'
 const FULL_CIRCLE = Math.PI * 2
-
-// The bot always plays the same way, so its captions (text.darioGame.captions) start at fixed frames.
-export const CAPTION_FRAMES: Record<Level, number[]> = {
-  1: [0, 43, 108, 150, 166, 292, 366, 410, 444, 480],
-  2: [0, 25, 89, 150, 181, 242, 296, 368, 402, 490],
-  3: [0, 31, 64, 92, 124, 166, 200, 252, 299, 353, 409, 424, 923, 994],
-}
-
-export const POINTS: Partial<Record<GameEvent['kind'], string>> = { stomp: '+100', shot: '+100', box: '+200', grow: '+500', flower: '+500', bossDown: '+1000' }
 
 export const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGlow: string; innerGlow: string; clouds: string; farHills: string; nearHills: string }> = {
   1: {
@@ -65,8 +42,6 @@ export const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGl
     nearHills: 'rgb(52, 16, 20)',
   },
 }
-
-export const font = (weight: number, size: number) => `${weight} ${size}px Inter, system-ui, sans-serif`
 
 // ---------- shape helpers: all take left, top, right, bottom like the original drawing code ----------
 
@@ -120,30 +95,6 @@ export function line(context: Context, [left, top, right, bottom]: Box, color: s
   context.stroke()
 }
 
-function label(context: Context, text: string, x: number, y: number, fontValue: string, color: string, align: CanvasTextAlign = 'center') {
-  context.font = fontValue
-  context.textAlign = align
-  context.textBaseline = 'middle'
-  context.fillStyle = color
-  context.fillText(text, x, y, CANVAS_WIDTH - 80)
-}
-
-export function outlinedLabel(context: Context, text: string, x: number, y: number, fontValue: string, color: string, outline: string, outlineWidth: number) {
-  context.font = fontValue
-  context.textAlign = 'center'
-  context.textBaseline = 'middle'
-  context.lineJoin = 'round'
-  context.lineWidth = outlineWidth * 2
-  context.strokeStyle = outline
-  context.strokeText(text, x, y, CANVAS_WIDTH - 80)
-  label(context, text, x, y, fontValue, color)
-}
-
-export function easeOutBack(progress: number) {
-  const overshoot = 1.70158
-  return 1 + (overshoot + 1) * (progress - 1) ** 3 + overshoot * (progress - 1) ** 2
-}
-
 // ---------- background ----------
 
 function createHills(phases: number[], base: number, amplitude: number, period: number, width: number) {
@@ -165,7 +116,6 @@ function createHills(phases: number[], base: number, amplitude: number, period: 
 export const farHills = createHills([0.8438, 5.3219, 4.7965], 760, 90, 260, 3000)
 export const nearHills = createHills([6.0039, 5.9524, 0.3551], 880, 70, 180, 3600)
 
-export const CLOUDS_WIDTH = 3000
 const CLOUDS = [
   [1326, 157, 0.937], [197, 117, 1.193], [385, 267, 1.05], [2078, 189, 0.722], [1776, 294, 0.742],
   [371, 362, 0.955], [2316, 143, 1.268], [2583, 401, 1.05], [253, 375, 1.051], [203, 193, 0.728],
@@ -179,33 +129,6 @@ for (const [cloudX, cloudY, scale] of CLOUDS) {
     clouds.moveTo(x + radius * scale, y)
     clouds.arc(x, y, radius * scale, 0, FULL_CIRCLE)
   }
-}
-
-function fillShifted(context: Context, path: Path2D, offset: number, color: string) {
-  context.save()
-  context.translate(-offset, 0)
-  context.fillStyle = color
-  context.fill(path)
-  context.restore()
-}
-
-function drawBackground(context: Context, frame: number, camera: number, level: Level) {
-  const scenery = SCENERY[level]
-  const sky = context.createLinearGradient(0, 0, 0, WORLD_HEIGHT)
-  sky.addColorStop(0, scenery.skyTop)
-  sky.addColorStop(1, scenery.skyBottom)
-  context.fillStyle = sky
-  context.fillRect(0, 0, VIEW_WIDTH, WORLD_HEIGHT)
-  // Levels 1 and 3 have a low sun, level 2 a moon high up.
-  const glowTop = level === 2 ? 330 : 520
-  ellipse(context, [500, glowTop, 700, glowTop + 200], scenery.outerGlow)
-  ellipse(context, [525, glowTop + 25, 675, glowTop + 175], scenery.innerGlow)
-
-  const cloudOffset = Math.max(0, camera * 0.15 + frame * 0.5) % CLOUDS_WIDTH
-  fillShifted(context, clouds, cloudOffset, scenery.clouds)
-  fillShifted(context, clouds, cloudOffset - CLOUDS_WIDTH, scenery.clouds)
-  fillShifted(context, farHills, camera * 0.3, scenery.farHills)
-  fillShifted(context, nearHills, camera * 0.5, scenery.nearHills)
 }
 
 // ---------- world ----------
@@ -264,32 +187,6 @@ export function drawTileShape(context: Context, kind: Tile['kind'], isTop: boole
       line(context, [x, y, x, y + 24], mortar, 3)
     }
   }
-}
-
-function drawTiles(context: Context, game: Game, camera: number) {
-  for (const tile of game.tiles.values()) {
-    const x = tile.column * TILE
-    if (x + TILE < camera || x > camera + VIEW_WIDTH) {
-      continue
-    }
-    const bumpAge = game.frame - (tile.bumpFrame ?? -99)
-    const bump = bumpAge < 8 ? 14 * Math.sin((Math.PI * bumpAge) / 8) : 0
-    context.save()
-    context.translate(x, tile.row * TILE - bump)
-    drawTileShape(context, tile.kind, !tileAt(game, x, (tile.row - 1) * TILE))
-    context.restore()
-  }
-}
-
-function drawFlag(context: Context, game: Game) {
-  rectangle(context, [FLAG_X - 5, 4 * TILE, FLAG_X + 5, GROUND_Y], 0, 'rgb(230, 230, 240)')
-  ellipse(context, [FLAG_X - 14, 4 * TILE - 26, FLAG_X + 14, 4 * TILE + 2], ORANGE)
-  const top = 4 * TILE + 10
-  const finished = game.endFrame !== undefined && game.phase !== 'lost'
-  const y = finished ? Math.min(top + (game.frame - game.endFrame!) * 9, 13 * TILE - 60) : top
-  const wave = 6 * Math.sin(game.frame / 4)
-  polygon(context, [[FLAG_X - 5, y], [FLAG_X - 100, y + 30 + wave], [FLAG_X - 5, y + 64]], TEAL)
-  ellipse(context, [FLAG_X - 52, y + 20, FLAG_X - 30, y + 42], CREAM)
 }
 
 export function drawCoin(context: Context, x: number, y: number, frame: number) {
@@ -408,12 +305,6 @@ export function drawBossBullet(context: Context, x: number, y: number, frame: nu
   ellipse(context, [x - BOSS_BULLET_RADIUS, y - BOSS_BULLET_RADIUS, x + BOSS_BULLET_RADIUS, y + BOSS_BULLET_RADIUS], 'rgb(170, 60, 230)', 'rgb(240, 200, 255)', 3)
 }
 
-function drawBarrier(context: Context, frame: number) {
-  const flicker = 0.55 + 0.25 * Math.sin(frame / 3)
-  rectangle(context, [BARRIER_X - 6, 6 * TILE, BARRIER_X + 6, GROUND_Y], 6, `rgba(255, 90, 140, ${flicker})`)
-  line(context, [BARRIER_X, 6 * TILE, BARRIER_X, GROUND_Y], 'rgb(255, 220, 235)', 2)
-}
-
 export function drawBullet(context: Context, bullet: Bullet) {
   const { x, y } = bullet
   const back = -Math.sign(bullet.horizontalSpeed)
@@ -474,200 +365,4 @@ export function drawPlayer(context: Context, game: Game) {
   }
   ellipse(context, [-7, -26, 7, -12], Math.floor(frame / 8) % 2 ? ORANGE : 'rgb(255, 200, 150)')
   context.restore()
-}
-
-function drawBotSenses(context: Context, game: Game, text: Dictionary) {
-  if (game.phase === 'run') {
-    const y = game.y + playerHeight(game) * 0.35
-    for (let i = 0; i < 6; i++) {
-      const x = game.x + PLAYER_WIDTH + 4 + i * 22
-      line(context, [x, y, x + 10, y], GLOW, 3)
-    }
-  }
-  for (const { frame, kind, x, y } of game.senses) {
-    const age = game.frame - frame
-    if (age >= 14) {
-      continue
-    }
-    const radius = 50 - age * 1.2
-    for (const [sideX, sideY] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-      const cornerX = x + sideX * radius
-      const cornerY = y + sideY * radius
-      line(context, [cornerX, cornerY, cornerX - sideX * 18, cornerY], 'rgb(255, 80, 80)', 6)
-      line(context, [cornerX, cornerY, cornerX, cornerY - sideY * 18], 'rgb(255, 80, 80)', 6)
-    }
-    const name = text.darioGame.senses[kind]
-    outlinedLabel(context, name, x, y - radius - 26, font(800, 28), 'rgb(255, 230, 230)', 'rgb(120, 0, 0)', 4)
-  }
-}
-
-function drawWorld(context: Context, game: Game, text: Dictionary, mode: GameMode) {
-  const { frame } = game
-  const camera = Math.max(0, Math.min(game.x - 260, COLUMNS * TILE - VIEW_WIDTH))
-  context.save()
-  context.beginPath()
-  context.rect(0, GAME_TOP, CANVAS_WIDTH, GAME_HEIGHT)
-  context.clip()
-  context.translate(0, GAME_TOP)
-  context.scale(ZOOM, ZOOM)
-  context.translate(0, -SKY_CROP)
-  drawBackground(context, frame, camera, game.level)
-
-  context.translate(-camera, 0)
-  drawCastle(context)
-  drawTiles(context, game, camera)
-  drawFlag(context, game)
-  if (game.boss && game.boss.defeatedFrame === undefined) {
-    drawBarrier(context, frame)
-  }
-  for (const coin of game.coins) {
-    if (!coin.taken) {
-      drawCoin(context, coin.x, coin.y, frame)
-    }
-  }
-  for (const event of game.events) {
-    const age = frame - event.frame
-    if (event.kind === 'box' && age < 22) {
-      drawCoin(context, event.x, event.y - 30 - age * 7 + 0.3 * age * age, frame * 3)
-    }
-    if (event.kind === 'clash' && age < 8) {
-      const radius = 10 + age * 4
-      ellipse(context, [event.x - radius, event.y - radius, event.x + radius, event.y + radius], `rgba(255, 240, 220, ${1 - age / 8})`)
-    }
-  }
-  for (const item of game.items) {
-    drawItem(context, item, frame)
-  }
-  for (const enemy of game.enemies) {
-    drawEnemy(context, enemy, frame)
-  }
-  for (const bullet of game.bullets) {
-    drawBullet(context, bullet)
-  }
-  if (game.boss) {
-    drawBoss(context, game.boss, frame)
-  }
-  for (const bullet of game.bossBullets) {
-    drawBossBullet(context, bullet.x, bullet.y, frame)
-  }
-  if (mode === 'bot') {
-    drawBotSenses(context, game, text)
-  }
-  if (game.phase !== 'done') {
-    drawPlayer(context, game)
-  }
-  for (const event of game.events) {
-    const age = frame - event.frame
-    const points = POINTS[event.kind]
-    if (!points || age >= 24) {
-      continue
-    }
-    outlinedLabel(context, points, event.x, event.y - 40 - age * 3, font(900, 36), 'white', NAVY, 5)
-  }
-  context.restore()
-}
-
-// ---------- overlays ----------
-
-const seconds = (frame: number) => `${(Math.max(0, frame) / FRAMES_PER_SECOND).toFixed(1)}s`
-
-function drawStatusBar(context: Context, game: Game, text: Dictionary) {
-  const middle = GAME_TOP + 52
-  rectangle(context, [24, GAME_TOP + 18, CANVAS_WIDTH - 24, GAME_TOP + 86], 34, 'rgba(20, 20, 43, 0.67)')
-  label(context, `${text.darioGame.score} ${String(game.score).padStart(5, '0')}`, 60, middle, font(800, 34), 'white', 'left')
-  ellipse(context, [448, middle - 16, 480, middle + 16], 'rgb(255, 204, 0)', 'rgb(200, 140, 0)', 3)
-  label(context, `× ${game.coinCount}`, 492, middle, font(800, 34), 'white', 'left')
-  label(context, seconds(game.endFrame ?? game.frame), CANVAS_WIDTH - 60, middle, font(800, 34), GLOW, 'right')
-}
-
-function drawFinishBanner(context: Context, game: Game, text: Dictionary) {
-  if (game.endFrame === undefined || game.phase === 'lost') {
-    return
-  }
-  const age = game.frame - game.endFrame
-  if (age < 20) {
-    return
-  }
-  const progress = Math.min(1, (age - 19) / 12)
-  context.fillStyle = `rgba(20, 20, 43, ${0.43 * progress})`
-  context.fillRect(0, GAME_TOP, CANVAS_WIDTH, GAME_HEIGHT)
-  const size = Math.max(10, 110 * easeOutBack(progress))
-  outlinedLabel(context, text.darioGame.completed, CANVAS_WIDTH / 2, GAME_TOP + 330, font(900, size), 'rgb(255, 214, 120)', NAVY, 10)
-
-  if (age < 36) {
-    return
-  }
-  const cardProgress = Math.min(1, (age - 36) / 10)
-  const cardTop = GAME_TOP + 440 + 30 * (1 - cardProgress)
-  const statistics = [
-    [seconds(game.endFrame), text.darioGame.time],
-    [String(game.coinCount), text.darioGame.coins],
-    [String(game.stompCount), text.darioGame.enemies],
-  ]
-  context.save()
-  context.globalAlpha = cardProgress
-  rectangle(context, [140, cardTop, CANVAS_WIDTH - 140, cardTop + 240], 36, 'rgba(255, 244, 230, 0.92)')
-  for (const [i, [value, name]] of statistics.entries()) {
-    const x = 140 + ((CANVAS_WIDTH - 280) * (i + 0.5)) / statistics.length
-    label(context, value, x, cardTop + 95, font(900, 72), NAVY)
-    label(context, name, x, cardTop + 170, font(700, 40), 'rgb(110, 90, 120)')
-  }
-  context.restore()
-}
-
-function currentCaption(game: Game, text: Dictionary, mode: GameMode): { caption: string; startFrame: number } {
-  if (mode === 'bot') {
-    const captionFrames = CAPTION_FRAMES[game.level]
-    const index = Math.max(0, captionFrames.findLastIndex((frame) => frame <= game.frame))
-    return { caption: text.darioGame.captions[game.level][index], startFrame: captionFrames[index] }
-  }
-  if (game.endFrame === undefined) {
-    return { caption: text.darioGame.playerCaption, startFrame: 0 }
-  }
-  const caption = game.phase === 'lost' ? text.darioGame.lostCaption : text.darioGame.finishedCaption
-  return { caption, startFrame: game.endFrame }
-}
-
-function drawCaption(context: Context, game: Game, text: Dictionary, mode: GameMode) {
-  const { caption, startFrame } = currentCaption(game, text, mode)
-  const progress = Math.max(0, Math.min(1, (game.frame - startFrame) / 8))
-  const scale = 0.8 + 0.2 * easeOutBack(progress)
-  context.save()
-  context.translate(CANVAS_WIDTH / 2, 1690)
-  context.scale(scale, scale)
-  context.font = font(900, 58)
-  const halfWidth = Math.min(context.measureText(caption).width, CANVAS_WIDTH - 80) / 2
-  const left = -halfWidth - 36
-  rectangle(context, [left, -70, -left, 70], 40, CREAM)
-  rectangle(context, [left, -40, left + 12, 40], 6, ORANGE)
-  label(context, caption, 0, 0, font(900, 58), NAVY)
-  context.restore()
-}
-
-export interface DrawSettings {
-  showCaption: boolean
-  /** Shown in the heading while the visitor plays; empty for no name. */
-  playerName: string
-}
-
-export function drawGame(context: Context, game: Game, text: Dictionary, mode: GameMode, { showCaption, playerName }: DrawSettings) {
-  context.fillStyle = NAVY
-  context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
-  drawWorld(context, game, text, mode)
-  drawStatusBar(context, game, text)
-  drawFinishBanner(context, game, text)
-
-  let title = text.darioGame.botHeading
-  if (mode === 'player') {
-    const name = playerName.trim().toLocaleUpperCase(text.locale)
-    title = name ? text.darioGame.namedPlayerHeading.replace('{name}', name) : text.darioGame.playerHeading
-  }
-  label(context, title, CANVAS_WIDTH / 2, 130, font(900, 74), 'white')
-  label(context, text.darioGame.levels[game.level], CANVAS_WIDTH / 2, 218, font(700, 38), ORANGE)
-  context.fillStyle = ORANGE
-  context.fillRect(0, GAME_TOP - 6, CANVAS_WIDTH, 6)
-  context.fillRect(0, GAME_BOTTOM, CANVAS_WIDTH, 6)
-  if (showCaption) {
-    drawCaption(context, game, text, mode)
-  }
 }

@@ -1,5 +1,5 @@
 // Draws the Phaser version's images and level maps in a headless browser and saves them to public/dario.
-// Run with `npm run export:dario` after changing a drawing in src/darioGame/darioGameRenderer.ts or a level.
+// Run with `npm run export:dario` after changing a drawing in scripts/darioAssets/darioDrawings.ts or a level.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'

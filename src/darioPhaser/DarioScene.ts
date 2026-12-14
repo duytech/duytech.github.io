@@ -9,7 +9,7 @@ import {
 } from '../darioGame/darioGame.ts'
 import {
   CANVAS_WIDTH, CLOUDS_WIDTH, GAME_HEIGHT, GAME_TOP, GLOW, NAVY, POINTS, SKY_CROP, VIEW_WIDTH, WORLD_HEIGHT, ZOOM,
-} from '../darioGame/darioGameRenderer.ts'
+} from './darioLayout.ts'
 import { decideBotMove, type BotSense } from './darioBot.ts'
 import type { DarioLink, RunPhase } from './darioPhaserLink.ts'
 import {

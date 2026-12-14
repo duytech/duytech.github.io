@@ -21,7 +21,7 @@ const robotIsAtStart = (page: Page) => pixelIs(page, 220, 1285, [46, 196, 182])
 const captionIsShown = (page: Page) => pixelIs(page, 540, 1640, [255, 244, 230])
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/dario-phaser')
+  await page.goto('/dario-game')
   await expect(canvas(page)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tự chơi' })).toBeEnabled()
 })
