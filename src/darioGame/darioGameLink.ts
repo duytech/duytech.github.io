@@ -1,4 +1,4 @@
-import type { GameEvent, Level } from './darioGame.ts'
+import type { GameEventKind, Level } from './darioGame.ts'
 import type { GameMode } from './darioLayout.ts'
 import type { HeldActions } from './gameControls.ts'
 import type { Dictionary } from '../i18n.ts'
@@ -26,7 +26,7 @@ export interface DarioLink {
   controls: { held: HeldActions; jumpTapped: boolean; fireTapped: boolean }
   callbacks: {
     onLevelFinished: (level: Level) => void
-    onSound: (kind: GameEvent['kind']) => void
+    onSound: (kind: GameEventKind) => void
     /** Called 30 times a second while the run plays; frame counts from 0 at the start. */
     onMusicStep: (frame: number) => void
     onRunOver: () => void

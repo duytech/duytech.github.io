@@ -1,7 +1,7 @@
 // Runs in the browser for scripts/exportDarioAssets.ts: draws the game's images with the shapes in
 // darioDrawings.ts, and turns the levels into Tiled maps. Nothing here ships with the site.
 import {
-  BIG_PLAYER_HEIGHT, CASTLE_X, COLUMNS, createGame, ENEMY_HEIGHT, GROUND_Y, LEVELS, PLAYER_HEIGHT,
+  CASTLE_X, COLUMNS, createLevelTiles, ENEMY_HEIGHT, GROUND_Y, LEVELS,
   ROWS, TILE, type Level, type Power,
 } from '../../src/darioGame/darioGame.ts'
 import {
@@ -47,16 +47,11 @@ function drawFrames(context: Context, frameWidth: number, frameHeight: number, c
 }
 
 function drawRobotPose(context: Context, power: Power, pose: RobotPose) {
-  const game = createGame()
-  const height = power === 'small' ? PLAYER_HEIGHT : BIG_PLAYER_HEIGHT
-  game.power = power
-  game.x = ROBOT_PADDING_X
-  game.y = ROBOT_FEET_Y - height
   // Frames 10 and 13 have open eyes; while running, frame 13 lifts the left foot and frame 10 the right one.
-  game.frame = pose === 'leftStep' ? 13 : 10
-  game.moving = pose === 'leftStep' || pose === 'rightStep'
-  game.onGround = pose !== 'jump'
-  drawPlayer(context, game)
+  const frame = pose === 'leftStep' ? 13 : 10
+  const running = pose === 'leftStep' || pose === 'rightStep'
+  const jumping = pose === 'jump'
+  drawPlayer(context, { power, x: ROBOT_PADDING_X, feet: ROBOT_FEET_Y, frame, running, jumping })
 }
 
 function drawCharacters() {
@@ -69,7 +64,7 @@ function drawCharacters() {
   const drawWalkingEnemy = (step: number) => (context: Context) => {
     context.translate(0, -enemyTop)
     // Frames 0 and 5 put the feet apart and together.
-    drawEnemy(context, { x: 0, speed: -1, minX: 0, maxX: 0 }, step * 5)
+    drawEnemy(context, 0, -1, step * 5)
   }
   const drawSquashedEnemy = (context: Context) => {
     ellipse(context, [0, ENEMY_FRAME_HEIGHT - 16, ENEMY_FRAME_WIDTH, ENEMY_FRAME_HEIGHT], 'rgb(123, 44, 191)')
@@ -81,8 +76,7 @@ function drawCharacters() {
   const drawBossStep = (step: number) => (context: Context) => {
     // The health bar above the boss is left out and drawn by the scene.
     context.translate(BOSS_PADDING_X, BOSS_FRAME_HEIGHT - 4)
-    const boss = { x: 0, y: 0, speed: 0, verticalSpeed: 0, minX: 0, maxX: 0, health: 0, jumpFrame: 0, shootFrame: 0 }
-    drawBoss(context, boss, step * 6)
+    drawBoss(context, 0, step * 6)
   }
   drawImage('boss', BOSS_FRAME_WIDTH * 2, BOSS_FRAME_HEIGHT, (context) => {
     drawFrames(context, BOSS_FRAME_WIDTH, BOSS_FRAME_HEIGHT, 2, [drawBossStep(0), drawBossStep(1)])
@@ -94,10 +88,10 @@ function drawPickups() {
   // At this frame the coin faces the front: cos(frame / 6 + 32 / 100) is -1.
   const coinFacingFrame = (Math.PI - 0.32) * 6
   const draws: Record<keyof typeof ITEM_FRAMES, (context: Context) => void> = {
-    mushroom: (context) => drawItem(context, { kind: 'mushroom', x: middle, y: 60, verticalSpeed: 0, landed: true }, 0),
-    flower: (context) => drawItem(context, { kind: 'flower', x: middle, y: 60, verticalSpeed: 0, landed: true }, 0),
+    mushroom: (context) => drawItem(context, 'mushroom', middle, 60, 0),
+    flower: (context) => drawItem(context, 'flower', middle, 60, 0),
     coin: (context) => drawCoin(context, middle, middle, coinFacingFrame),
-    bullet: (context) => drawBullet(context, { x: middle, y: middle, horizontalSpeed: 0, verticalSpeed: 0, bornFrame: 0 }),
+    bullet: (context) => drawBullet(context, middle, middle, 0),
     bossBullet: (context) => drawBossBullet(context, middle, middle, 0),
   }
   const ordered = Object.entries(ITEM_FRAMES).sort(([, first], [, second]) => first - second)
@@ -194,7 +188,7 @@ function createTiledTileset() {
 /** A Tiled map of one level: a tile layer and an object layer with coins, enemies and the boss. */
 function createLevelMap(level: Level) {
   const layout = LEVELS[level]
-  const levelTiles = createGame(level).tiles
+  const levelTiles = createLevelTiles(level)
   const data: number[] = new Array(COLUMNS * ROWS).fill(0)
   for (const tile of levelTiles.values()) {
     const isTop = !levelTiles.has(`${tile.column},${tile.row - 1}`)

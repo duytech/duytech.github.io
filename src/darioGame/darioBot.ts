@@ -1,4 +1,4 @@
-// The bot: the same rules as the bot in darioGame.ts, read from plain numbers.
+// The bot: decides from plain numbers when to run, jump and shoot, so it can be tested without Phaser.
 import {
   BOT_BOSS_DISTANCE, BOT_DODGE_DISTANCE, BOT_SHOOT_DISTANCE, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y, ROWS, TILE, type SenseKind,
 } from './darioGame.ts'

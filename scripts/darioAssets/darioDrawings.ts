@@ -1,9 +1,9 @@
 // The shapes the asset export draws into the PNG files in public/dario. Nothing here ships with the site.
 import {
-  BOSS_BULLET_RADIUS, BOSS_HEALTH, BOSS_HEIGHT, BOSS_WIDTH, BULLET_RADIUS, CASTLE_X, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y, isHurtBlinking,
-  ITEM_SIZE, PLAYER_WIDTH, playerHeight, TILE, type Boss, type Bullet, type Enemy, type Game, type Item, type Level, type Tile,
+  BIG_PLAYER_HEIGHT, BOSS_BULLET_RADIUS, BOSS_HEIGHT, BOSS_WIDTH, BULLET_RADIUS, CASTLE_X, ENEMY_HEIGHT, ENEMY_WIDTH, GROUND_Y,
+  ITEM_SIZE, PLAYER_HEIGHT, PLAYER_WIDTH, TILE, type ItemKind, type Level, type Power, type Tile,
 } from '../../src/darioGame/darioGame.ts'
-import { GLOW, NAVY, WORLD_HEIGHT } from '../../src/darioGame/darioLayout.ts'
+import { GLOW, WORLD_HEIGHT } from '../../src/darioGame/darioLayout.ts'
 
 type Context = CanvasRenderingContext2D
 
@@ -197,22 +197,16 @@ export function drawCoin(context: Context, x: number, y: number, frame: number) 
   }
 }
 
-export function drawEnemy(context: Context, enemy: Enemy, frame: number) {
-  const { x } = enemy
+/** Draws a walking enemy with its left side at x, looking left when speed is below 0. */
+export function drawEnemy(context: Context, x: number, speed: number, frame: number) {
   const body = 'rgb(123, 44, 191)'
-  if (enemy.squashFrame !== undefined) {
-    if (frame - enemy.squashFrame <= 18) {
-      ellipse(context, [x, GROUND_Y - 16, x + ENEMY_WIDTH, GROUND_Y], body)
-    }
-    return
-  }
   const top = GROUND_Y - ENEMY_HEIGHT + 3 * Math.sin(frame / 3)
   for (let i = 0; i < 5; i++) {
     const spikeX = x + 8 + i * 11
     polygon(context, [[spikeX, top + 14], [spikeX + 6, top - 4], [spikeX + 12, top + 14]], 'rgb(90, 24, 154)')
   }
   rectangle(context, [x, top, x + ENEMY_WIDTH, GROUND_Y - 6], 23, body)
-  const look = enemy.speed < 0 ? -3 : 3
+  const look = speed < 0 ? -3 : 3
   for (const eyeX of [x + 20, x + 40]) {
     ellipse(context, [eyeX - 8, top + 18, eyeX + 8, top + 34], 'white')
     ellipse(context, [eyeX - 3 + look, top + 23, eyeX + 5 + look, top + 31], 'rgb(20, 20, 30)')
@@ -224,10 +218,10 @@ export function drawEnemy(context: Context, enemy: Enemy, frame: number) {
   ellipse(context, [x + 36 - step, GROUND_Y - 12, x + 56 - step, GROUND_Y], 'rgb(60, 16, 100)')
 }
 
-export function drawItem(context: Context, item: Item, frame: number) {
-  const { x, y } = item
+/** Draws a power-up with x at its middle and y at its bottom. */
+export function drawItem(context: Context, kind: ItemKind, x: number, y: number, frame: number) {
   const half = ITEM_SIZE / 2
-  if (item.kind === 'mushroom') {
+  if (kind === 'mushroom') {
     rectangle(context, [x - 12, y - 26, x + 12, y], 6, CREAM, 'rgb(180, 160, 140)', 3)
     context.beginPath()
     context.ellipse(x, y - 24, half, half - 4, 0, Math.PI, FULL_CIRCLE)
@@ -254,49 +248,26 @@ export function drawItem(context: Context, item: Item, frame: number) {
 const BOSS_BODY = 'rgb(140, 28, 40)'
 const BOSS_ARMOR = 'rgb(60, 20, 30)'
 
-export function drawBoss(context: Context, boss: Boss, frame: number) {
-  const { x } = boss
-  const bottom = boss.y
+/** Draws the boss with its left side at x and its bottom at 0; the scene draws the health bar. */
+export function drawBoss(context: Context, x: number, frame: number) {
+  const bottom = 0
   const top = bottom - BOSS_HEIGHT
-  const defeated = boss.defeatedFrame !== undefined
-  const flashing = boss.hitFrame !== undefined && frame - boss.hitFrame < 6
-  const body = flashing ? 'white' : BOSS_BODY
-  context.save()
-  if (defeated) {
-    // Spins away as it falls off the screen.
-    context.translate(x + BOSS_WIDTH / 2, bottom - BOSS_HEIGHT / 2)
-    context.rotate((frame - boss.defeatedFrame!) * 0.15)
-    context.translate(-(x + BOSS_WIDTH / 2), -(bottom - BOSS_HEIGHT / 2))
-  }
   for (const side of [0, 1]) {
     const hornX = side ? x + BOSS_WIDTH - 22 : x + 22
     const tipX = side ? x + BOSS_WIDTH + 6 : x - 6
     polygon(context, [[hornX - 12, top + 20], [tipX, top - 24], [hornX + 12, top + 16]], 'rgb(240, 220, 200)', BOSS_ARMOR, 3)
   }
-  rectangle(context, [x, top + 8, x + BOSS_WIDTH, bottom - 10], 40, body, BOSS_ARMOR, 6)
+  rectangle(context, [x, top + 8, x + BOSS_WIDTH, bottom - 10], 40, BOSS_BODY, BOSS_ARMOR, 6)
   rectangle(context, [x + 16, top + 70, x + BOSS_WIDTH - 16, bottom - 18], 16, BOSS_ARMOR)
   for (const teethX of [x + 30, x + 50, x + 70, x + 90]) {
     polygon(context, [[teethX - 8, top + 70], [teethX, top + 84], [teethX + 8, top + 70]], 'white')
   }
-  const glow = defeated ? 'rgb(90, 90, 90)' : 'rgb(255, 230, 80)'
   for (const eyeX of [x + 38, x + 82]) {
-    ellipse(context, [eyeX - 12, top + 32, eyeX + 12, top + 54], glow, BOSS_ARMOR, 3)
+    ellipse(context, [eyeX - 12, top + 32, eyeX + 12, top + 54], 'rgb(255, 230, 80)', BOSS_ARMOR, 3)
   }
   const step = (Math.floor(frame / 6) % 2) * 6
   ellipse(context, [x + 6 + step, bottom - 18, x + 46 + step, bottom + 2], BOSS_ARMOR)
   ellipse(context, [x + BOSS_WIDTH - 46 - step, bottom - 18, x + BOSS_WIDTH - 6 - step, bottom + 2], BOSS_ARMOR)
-  context.restore()
-  if (defeated) {
-    return
-  }
-
-  const barTop = top - 44
-  const segment = (BOSS_WIDTH - 8) / BOSS_HEALTH
-  rectangle(context, [x - 4, barTop - 4, x + BOSS_WIDTH + 4, barTop + 18], 6, NAVY)
-  for (let i = 0; i < BOSS_HEALTH; i++) {
-    const left = x + 4 + i * segment
-    rectangle(context, [left, barTop, left + segment - 4, barTop + 14], 3, i < boss.health ? 'rgb(255, 80, 80)' : 'rgb(70, 50, 60)')
-  }
 }
 
 export function drawBossBullet(context: Context, x: number, y: number, frame: number) {
@@ -305,9 +276,9 @@ export function drawBossBullet(context: Context, x: number, y: number, frame: nu
   ellipse(context, [x - BOSS_BULLET_RADIUS, y - BOSS_BULLET_RADIUS, x + BOSS_BULLET_RADIUS, y + BOSS_BULLET_RADIUS], 'rgb(170, 60, 230)', 'rgb(240, 200, 255)', 3)
 }
 
-export function drawBullet(context: Context, bullet: Bullet) {
-  const { x, y } = bullet
-  const back = -Math.sign(bullet.horizontalSpeed)
+/** Draws the robot's bullet around x, y, with a trail behind it when it moves. */
+export function drawBullet(context: Context, x: number, y: number, horizontalSpeed: number) {
+  const back = -Math.sign(horizontalSpeed)
   for (const [i, alpha] of [0.35, 0.15].entries()) {
     const trailX = x + back * (i + 1) * 12
     ellipse(context, [trailX - 8, y - 8, trailX + 8, y + 8], `rgba(255, 160, 80, ${alpha})`)
@@ -315,41 +286,37 @@ export function drawBullet(context: Context, bullet: Bullet) {
   ellipse(context, [x - BULLET_RADIUS, y - BULLET_RADIUS, x + BULLET_RADIUS, y + BULLET_RADIUS], ORANGE, 'rgb(255, 230, 160)', 4)
 }
 
-export function drawPlayer(context: Context, game: Game) {
-  const { frame } = game
-  if (isHurtBlinking(game) && Math.floor(frame / 3) % 2 === 0) {
-    return
-  }
-  let scaleX = 1
-  let scaleY = 1
-  if (!game.onGround && game.phase === 'run') {
-    scaleX = 0.9
-    scaleY = 1.1
-  }
-  const landAge = frame - game.landFrame
-  if (landAge < 5) {
-    const squash = 0.18 * (1 - landAge / 5)
-    scaleX = 1 + squash
-    scaleY = 1 - squash
-  }
-  const height = playerHeight(game) * scaleY
+export interface RobotLook {
+  power: Power
+  /** Left side of the body. */
+  x: number
+  /** Feet line. */
+  feet: number
+  /** Animation frame: picks the blink, the stepping foot and the antenna light. */
+  frame: number
+  running: boolean
+  jumping: boolean
+}
+
+export function drawPlayer(context: Context, { power, x, feet, frame, running, jumping }: RobotLook) {
+  // Stretched while in the air.
+  const scaleX = jumping ? 0.9 : 1
+  const scaleY = jumping ? 1.1 : 1
+  const bodyHeight = power === 'small' ? PLAYER_HEIGHT : BIG_PLAYER_HEIGHT
+  const height = bodyHeight * scaleY
   const left = (-PLAYER_WIDTH * scaleX) / 2
   const right = -left
   const top = -height
-  const running = game.onGround && game.moving
 
-  // Drawn around the middle of the feet, so facing left is a simple mirror.
+  // Drawn around the middle of the feet.
   context.save()
-  context.translate(game.x + PLAYER_WIDTH / 2, game.y + playerHeight(game))
-  if (game.facingLeft) {
-    context.scale(-1, 1)
-  }
+  context.translate(x + PLAYER_WIDTH / 2, feet)
   for (const [i, footX] of [-15, 15].entries()) {
     const lift = running && Math.floor(frame / 3) % 2 === i ? 6 : 0
     ellipse(context, [footX - 13, -12 - lift, footX + 13, 2 - lift], VISOR)
   }
   // With the flower the body turns orange, so the player sees it can shoot.
-  const hasFlower = game.power === 'flower'
+  const hasFlower = power === 'flower'
   rectangle(context, [left, top + 6, right, -6], 20, hasFlower ? ORANGE : TEAL, hasFlower ? 'rgb(170, 80, 30)' : 'rgb(20, 120, 112)', 4)
   line(context, [0, top + 6, 6, top - 14], VISOR, 4)
   ellipse(context, [-2, top - 22, 14, top - 6], hasFlower ? TEAL : ORANGE)

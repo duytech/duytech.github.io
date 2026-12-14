@@ -113,7 +113,7 @@ export class HudScene extends Phaser.Scene {
     if (phase !== 'run') {
       return text.finishedCaption
     }
-    // shortcut: the bot's timing differs from the step-based bot in darioGame.ts, so it keeps the level's first caption; time them to events if wanted.
+    // shortcut: the captions were timed for an older bot, so the bot keeps the level's first caption; time them to events if wanted.
     return mode === 'bot' ? text.captions[level][0] : text.playerCaption
   }
 
