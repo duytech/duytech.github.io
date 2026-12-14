@@ -102,6 +102,10 @@ const vi = {
   darioGameToolDesc: 'Xem bot tự chơi game đi cảnh, tự chơi thử và quay clip ngay trên trình duyệt.',
   darioGameTitle: 'Dario game: bot tự chơi',
   darioGameIntro: 'Xem bot tự chơi theo thời gian thực, hoặc bấm "Tự chơi" để điều khiển robot.',
+  navDarioPhaser: 'Dario Phaser',
+  darioPhaserToolDesc: 'Dario game làm lại bằng Phaser và vật lý Arcade: chạy, nhảy, va chạm do engine tính.',
+  darioPhaserTitle: 'Dario game: bản Phaser',
+  darioPhaserIntro: 'Cùng game nhưng làm bằng Phaser, vật lý và va chạm do Arcade Physics tính. Bấm "Tự chơi" để điều khiển robot.',
   darioGame: {
     canvasLabel: 'Game đi cảnh: robot chạy, nhảy qua hố, dẫm quái và chạm cờ',
     botHeading: 'BOT TỰ CHƠI GAME',
@@ -283,6 +287,10 @@ const en: typeof vi = {
   darioGameToolDesc: 'Watch a bot play a platformer, play it yourself and record a clip in your browser.',
   darioGameTitle: 'Dario game: the bot plays itself',
   darioGameIntro: 'Watch the bot play in real time, or press "Play" to control the robot.',
+  navDarioPhaser: 'Dario Phaser',
+  darioPhaserToolDesc: 'Dario game rebuilt with Phaser and Arcade Physics: the engine handles running, jumping and collisions.',
+  darioPhaserTitle: 'Dario game: Phaser version',
+  darioPhaserIntro: 'The same game built with Phaser, with movement and collisions from Arcade Physics. Press "Play" to control the robot.',
   darioGame: {
     canvasLabel: 'Platformer game: a robot runs, jumps over gaps, stomps enemies and reaches the flag',
     botHeading: 'BOT PLAYS THE GAME',

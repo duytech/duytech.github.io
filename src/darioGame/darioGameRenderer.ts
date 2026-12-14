@@ -11,32 +11,32 @@ export const CANVAS_HEIGHT = 1920
 export type GameMode = 'bot' | 'player'
 type Context = CanvasRenderingContext2D
 
-const GAME_TOP = 330
-const VIEW_WIDTH = 800
-const SKY_CROP = 4 * TILE
-const ZOOM = CANVAS_WIDTH / VIEW_WIDTH
-const WORLD_HEIGHT = ROWS * TILE
-const GAME_HEIGHT = Math.floor((WORLD_HEIGHT - SKY_CROP) * ZOOM)
-const GAME_BOTTOM = GAME_TOP + GAME_HEIGHT
+export const GAME_TOP = 330
+export const VIEW_WIDTH = 800
+export const SKY_CROP = 4 * TILE
+export const ZOOM = CANVAS_WIDTH / VIEW_WIDTH
+export const WORLD_HEIGHT = ROWS * TILE
+export const GAME_HEIGHT = Math.floor((WORLD_HEIGHT - SKY_CROP) * ZOOM)
+export const GAME_BOTTOM = GAME_TOP + GAME_HEIGHT
 
-const NAVY = 'rgb(20, 20, 43)'
-const ORANGE = 'rgb(255, 140, 66)'
-const TEAL = 'rgb(46, 196, 182)'
-const CREAM = 'rgb(255, 244, 230)'
+export const NAVY = 'rgb(20, 20, 43)'
+export const ORANGE = 'rgb(255, 140, 66)'
+export const TEAL = 'rgb(46, 196, 182)'
+export const CREAM = 'rgb(255, 244, 230)'
 const VISOR = 'rgb(27, 31, 59)'
-const GLOW = 'rgb(140, 255, 240)'
+export const GLOW = 'rgb(140, 255, 240)'
 const FULL_CIRCLE = Math.PI * 2
 
 // The bot always plays the same way, so its captions (text.darioGame.captions) start at fixed frames.
-const CAPTION_FRAMES: Record<Level, number[]> = {
+export const CAPTION_FRAMES: Record<Level, number[]> = {
   1: [0, 43, 108, 150, 166, 292, 366, 410, 444, 480],
   2: [0, 25, 89, 150, 181, 242, 296, 368, 402, 490],
   3: [0, 31, 64, 92, 124, 166, 200, 252, 299, 353, 409, 424, 923, 994],
 }
 
-const POINTS: Partial<Record<GameEvent['kind'], string>> = { stomp: '+100', shot: '+100', box: '+200', grow: '+500', flower: '+500', bossDown: '+1000' }
+export const POINTS: Partial<Record<GameEvent['kind'], string>> = { stomp: '+100', shot: '+100', box: '+200', grow: '+500', flower: '+500', bossDown: '+1000' }
 
-const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGlow: string; innerGlow: string; clouds: string; farHills: string; nearHills: string }> = {
+export const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGlow: string; innerGlow: string; clouds: string; farHills: string; nearHills: string }> = {
   1: {
     skyTop: 'rgb(88, 62, 140)',
     skyBottom: 'rgb(255, 176, 120)',
@@ -66,7 +66,7 @@ const SCENERY: Record<Level, { skyTop: string; skyBottom: string; outerGlow: str
   },
 }
 
-const font = (weight: number, size: number) => `${weight} ${size}px Inter, system-ui, sans-serif`
+export const font = (weight: number, size: number) => `${weight} ${size}px Inter, system-ui, sans-serif`
 
 // ---------- shape helpers: all take left, top, right, bottom like the original drawing code ----------
 
@@ -84,7 +84,7 @@ function paint(context: Context, fill: string, outline?: string, lineWidth = 0) 
   context.stroke()
 }
 
-function ellipse(context: Context, [left, top, right, bottom]: Box, fill: string, outline?: string, lineWidth = 0) {
+export function ellipse(context: Context, [left, top, right, bottom]: Box, fill: string, outline?: string, lineWidth = 0) {
   const inset = lineWidth / 2
   context.beginPath()
   context.ellipse(
@@ -95,14 +95,14 @@ function ellipse(context: Context, [left, top, right, bottom]: Box, fill: string
   paint(context, fill, outline, lineWidth)
 }
 
-function rectangle(context: Context, [left, top, right, bottom]: Box, radius: number, fill: string, outline?: string, lineWidth = 0) {
+export function rectangle(context: Context, [left, top, right, bottom]: Box, radius: number, fill: string, outline?: string, lineWidth = 0) {
   const inset = lineWidth / 2
   context.beginPath()
   context.roundRect(left + inset, top + inset, right - left - lineWidth, bottom - top - lineWidth, radius)
   paint(context, fill, outline, lineWidth)
 }
 
-function polygon(context: Context, points: [number, number][], fill: string, outline?: string, lineWidth = 0) {
+export function polygon(context: Context, points: [number, number][], fill: string, outline?: string, lineWidth = 0) {
   context.beginPath()
   for (const [x, y] of points) {
     context.lineTo(x, y)
@@ -111,7 +111,7 @@ function polygon(context: Context, points: [number, number][], fill: string, out
   paint(context, fill, outline, lineWidth)
 }
 
-function line(context: Context, [left, top, right, bottom]: Box, color: string, lineWidth: number) {
+export function line(context: Context, [left, top, right, bottom]: Box, color: string, lineWidth: number) {
   context.beginPath()
   context.moveTo(left, top)
   context.lineTo(right, bottom)
@@ -128,7 +128,7 @@ function label(context: Context, text: string, x: number, y: number, fontValue: 
   context.fillText(text, x, y, CANVAS_WIDTH - 80)
 }
 
-function outlinedLabel(context: Context, text: string, x: number, y: number, fontValue: string, color: string, outline: string, outlineWidth: number) {
+export function outlinedLabel(context: Context, text: string, x: number, y: number, fontValue: string, color: string, outline: string, outlineWidth: number) {
   context.font = fontValue
   context.textAlign = 'center'
   context.textBaseline = 'middle'
@@ -139,7 +139,7 @@ function outlinedLabel(context: Context, text: string, x: number, y: number, fon
   label(context, text, x, y, fontValue, color)
 }
 
-function easeOutBack(progress: number) {
+export function easeOutBack(progress: number) {
   const overshoot = 1.70158
   return 1 + (overshoot + 1) * (progress - 1) ** 3 + overshoot * (progress - 1) ** 2
 }
@@ -162,16 +162,16 @@ function createHills(phases: number[], base: number, amplitude: number, period: 
 }
 
 // The numbers below were produced by the original's seeded random generator, to keep the same scenery.
-const farHills = createHills([0.8438, 5.3219, 4.7965], 760, 90, 260, 3000)
-const nearHills = createHills([6.0039, 5.9524, 0.3551], 880, 70, 180, 3600)
+export const farHills = createHills([0.8438, 5.3219, 4.7965], 760, 90, 260, 3000)
+export const nearHills = createHills([6.0039, 5.9524, 0.3551], 880, 70, 180, 3600)
 
-const CLOUDS_WIDTH = 3000
+export const CLOUDS_WIDTH = 3000
 const CLOUDS = [
   [1326, 157, 0.937], [197, 117, 1.193], [385, 267, 1.05], [2078, 189, 0.722], [1776, 294, 0.742],
   [371, 362, 0.955], [2316, 143, 1.268], [2583, 401, 1.05], [253, 375, 1.051], [203, 193, 0.728],
   [545, 228, 0.951], [2214, 140, 1.043], [2294, 172, 0.762], [2339, 407, 0.813],
 ]
-const clouds = new Path2D()
+export const clouds = new Path2D()
 for (const [cloudX, cloudY, scale] of CLOUDS) {
   for (const [offsetX, offsetY, radius] of [[0, 0, 46], [50, -18, 56], [105, 0, 44], [52, 14, 50]]) {
     const x = cloudX + offsetX * scale
@@ -210,7 +210,7 @@ function drawBackground(context: Context, frame: number, camera: number, level: 
 
 // ---------- world ----------
 
-function drawCastle(context: Context) {
+export function drawCastle(context: Context) {
   const wall = 'rgb(200, 160, 120)'
   const outline = 'rgb(120, 90, 60)'
   const opening = 'rgb(50, 30, 30)'
@@ -226,7 +226,7 @@ function drawCastle(context: Context) {
 }
 
 /** Draws one tile with its top left corner at 0, 0. */
-function drawTileShape(context: Context, kind: Tile['kind'], isTop: boolean) {
+export function drawTileShape(context: Context, kind: Tile['kind'], isTop: boolean) {
   // Ground and bricks are one pixel larger than a tile, so no seams show while the camera moves.
   const filled: Box = [0, 0, TILE + 1, TILE + 1]
   if (kind === 'ground') {
@@ -292,7 +292,7 @@ function drawFlag(context: Context, game: Game) {
   ellipse(context, [FLAG_X - 52, y + 20, FLAG_X - 30, y + 42], CREAM)
 }
 
-function drawCoin(context: Context, x: number, y: number, frame: number) {
+export function drawCoin(context: Context, x: number, y: number, frame: number) {
   const halfWidth = Math.max(4, 22 * Math.abs(Math.cos(frame / 6 + x / 100)))
   ellipse(context, [x - halfWidth, y - 24, x + halfWidth, y + 24], 'rgb(255, 204, 0)', 'rgb(200, 140, 0)', 4)
   if (halfWidth > 10) {
@@ -300,7 +300,7 @@ function drawCoin(context: Context, x: number, y: number, frame: number) {
   }
 }
 
-function drawEnemy(context: Context, enemy: Enemy, frame: number) {
+export function drawEnemy(context: Context, enemy: Enemy, frame: number) {
   const { x } = enemy
   const body = 'rgb(123, 44, 191)'
   if (enemy.squashFrame !== undefined) {
@@ -327,7 +327,7 @@ function drawEnemy(context: Context, enemy: Enemy, frame: number) {
   ellipse(context, [x + 36 - step, GROUND_Y - 12, x + 56 - step, GROUND_Y], 'rgb(60, 16, 100)')
 }
 
-function drawItem(context: Context, item: Item, frame: number) {
+export function drawItem(context: Context, item: Item, frame: number) {
   const { x, y } = item
   const half = ITEM_SIZE / 2
   if (item.kind === 'mushroom') {
@@ -357,7 +357,7 @@ function drawItem(context: Context, item: Item, frame: number) {
 const BOSS_BODY = 'rgb(140, 28, 40)'
 const BOSS_ARMOR = 'rgb(60, 20, 30)'
 
-function drawBoss(context: Context, boss: Boss, frame: number) {
+export function drawBoss(context: Context, boss: Boss, frame: number) {
   const { x } = boss
   const bottom = boss.y
   const top = bottom - BOSS_HEIGHT
@@ -402,7 +402,7 @@ function drawBoss(context: Context, boss: Boss, frame: number) {
   }
 }
 
-function drawBossBullet(context: Context, x: number, y: number, frame: number) {
+export function drawBossBullet(context: Context, x: number, y: number, frame: number) {
   const pulse = 3 * Math.sin(frame / 2)
   ellipse(context, [x - BOSS_BULLET_RADIUS - pulse, y - BOSS_BULLET_RADIUS - pulse, x + BOSS_BULLET_RADIUS + pulse, y + BOSS_BULLET_RADIUS + pulse], 'rgba(200, 80, 255, 0.4)')
   ellipse(context, [x - BOSS_BULLET_RADIUS, y - BOSS_BULLET_RADIUS, x + BOSS_BULLET_RADIUS, y + BOSS_BULLET_RADIUS], 'rgb(170, 60, 230)', 'rgb(240, 200, 255)', 3)
@@ -414,7 +414,7 @@ function drawBarrier(context: Context, frame: number) {
   line(context, [BARRIER_X, 6 * TILE, BARRIER_X, GROUND_Y], 'rgb(255, 220, 235)', 2)
 }
 
-function drawBullet(context: Context, bullet: Bullet) {
+export function drawBullet(context: Context, bullet: Bullet) {
   const { x, y } = bullet
   const back = -Math.sign(bullet.horizontalSpeed)
   for (const [i, alpha] of [0.35, 0.15].entries()) {
@@ -424,7 +424,7 @@ function drawBullet(context: Context, bullet: Bullet) {
   ellipse(context, [x - BULLET_RADIUS, y - BULLET_RADIUS, x + BULLET_RADIUS, y + BULLET_RADIUS], ORANGE, 'rgb(255, 230, 160)', 4)
 }
 
-function drawPlayer(context: Context, game: Game) {
+export function drawPlayer(context: Context, game: Game) {
   const { frame } = game
   if (isHurtBlinking(game) && Math.floor(frame / 3) % 2 === 0) {
     return

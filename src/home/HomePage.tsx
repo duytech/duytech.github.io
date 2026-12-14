@@ -24,6 +24,9 @@ export function HomePage() {
         <li>
           <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
         </li>
+        <li>
+          <Link to="/dario-phaser">{text.navDarioPhaser}</Link>: {text.darioPhaserToolDesc}
+        </li>
       </ul>
     </>
   )

@@ -222,6 +222,16 @@ main {
   border-radius: 12px;
 }
 
+/* Phaser sizes its canvas to fit this box. */
+.phaser-host {
+  width: min(100%, 75dvh * 9 / 16);
+  aspect-ratio: 9 / 16;
+}
+
+.phaser-host canvas {
+  display: block;
+}
+
 .game-buttons,
 .touch-buttons {
   display: flex;

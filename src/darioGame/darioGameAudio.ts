@@ -1,4 +1,4 @@
-import { FRAMES_PER_SECOND, type Game } from './darioGame.ts'
+import { FRAMES_PER_SECOND, type Game, type GameEvent } from './darioGame.ts'
 
 // Original chiptune loop: C - Am - F - G at 150 bpm, one eighth note every 6 frames.
 const FRAMES_PER_NOTE = 6
@@ -98,6 +98,43 @@ export function createGameAudio() {
     playTone({ wave: pulseWave, frequency: noteFrequency(chord[ARPEGGIO[beat]] + octave), duration, volume: 0.06, envelope: 'decay' })
   }
 
+  function playEffect(kind: GameEvent['kind']) {
+    if (kind === 'jump') {
+      playTone({ wave: 'square', frequency: 300, endFrequency: 1200, duration: 0.14, volume: 0.05, envelope: 'fade' })
+    } else if (kind === 'coin' || kind === 'box') {
+      playTone({ wave: 'square', frequency: noteFrequency(88), duration: 0.07, volume: 0.06, envelope: 'decay' })
+      playTone({ wave: 'square', frequency: noteFrequency(95), delay: 0.07, duration: 0.25, volume: 0.06, envelope: 'decay' })
+    } else if (kind === 'grow' || kind === 'flower') {
+      for (const [i, note] of [67, 71, 74, 79, 83].entries()) {
+        playTone({ wave: pulseWave, frequency: noteFrequency(note), delay: i * 0.06, duration: 0.08, volume: 0.07, envelope: 'hold' })
+      }
+    } else if (kind === 'bossShoot') {
+      playTone({ wave: 'square', frequency: 180, endFrequency: 90, duration: 0.2, volume: 0.08, envelope: 'fade' })
+    } else if (kind === 'clash') {
+      playTone({ wave: 'square', frequency: 900, endFrequency: 300, duration: 0.06, volume: 0.05, envelope: 'fade' })
+    } else if (kind === 'bossHit') {
+      playTone({ wave: 'square', frequency: 320, endFrequency: 160, duration: 0.1, volume: 0.08, envelope: 'fade' })
+    } else if (kind === 'bossDown') {
+      for (const [i, note] of [72, 67, 64, 60, 55, 48].entries()) {
+        playTone({ wave: 'square', frequency: noteFrequency(note), delay: i * 0.08, duration: 0.12, volume: 0.08, envelope: 'decay' })
+      }
+    } else if (kind === 'shoot') {
+      playTone({ wave: 'square', frequency: 1400, endFrequency: 500, duration: 0.08, volume: 0.04, envelope: 'fade' })
+    } else if (kind === 'hurt') {
+      playTone({ wave: 'square', frequency: 600, endFrequency: 200, duration: 0.25, volume: 0.07, envelope: 'fade' })
+    } else if (kind === 'stomp' || kind === 'shot') {
+      playTone({ wave: 'square', frequency: 220, endFrequency: 25, duration: 0.18, volume: 0.12, envelope: 'fade' })
+    } else if (kind === 'lost') {
+      playTone({ wave: 'square', frequency: 440, endFrequency: 110, duration: 0.5, volume: 0.08, envelope: 'fade' })
+    } else if (kind === 'flag') {
+      for (const [i, note] of FINISH_MELODY.entries()) {
+        const delay = 0.35 + i * 0.13
+        playTone({ wave: 'square', frequency: noteFrequency(note), delay, duration: 0.22, volume: 0.08, envelope: 'decay' })
+        playTone({ wave: 'triangle', frequency: noteFrequency(note - 24), delay, duration: 0.2, volume: 0.1, envelope: 'hold' })
+      }
+    }
+  }
+
   return {
     recordingStream: recording.stream,
     setSpeakerOn(on: boolean) {
@@ -105,48 +142,17 @@ export function createGameAudio() {
     },
     resume: () => context.resume(),
     close: () => context.close(),
+    /** Plays one music note; the loop is timed by step frames, 30 a second. */
+    playMusic,
+    playEffect,
     /** Plays the music note and sound effects of the step the game just finished. */
     playStep(game: Game) {
       if (game.endFrame === undefined) {
         playMusic(game.frame)
       }
       for (const event of game.events) {
-        if (event.frame !== game.frame) {
-          continue
-        }
-        if (event.kind === 'jump') {
-          playTone({ wave: 'square', frequency: 300, endFrequency: 1200, duration: 0.14, volume: 0.05, envelope: 'fade' })
-        } else if (event.kind === 'coin' || event.kind === 'box') {
-          playTone({ wave: 'square', frequency: noteFrequency(88), duration: 0.07, volume: 0.06, envelope: 'decay' })
-          playTone({ wave: 'square', frequency: noteFrequency(95), delay: 0.07, duration: 0.25, volume: 0.06, envelope: 'decay' })
-        } else if (event.kind === 'grow' || event.kind === 'flower') {
-          for (const [i, note] of [67, 71, 74, 79, 83].entries()) {
-            playTone({ wave: pulseWave, frequency: noteFrequency(note), delay: i * 0.06, duration: 0.08, volume: 0.07, envelope: 'hold' })
-          }
-        } else if (event.kind === 'bossShoot') {
-          playTone({ wave: 'square', frequency: 180, endFrequency: 90, duration: 0.2, volume: 0.08, envelope: 'fade' })
-        } else if (event.kind === 'clash') {
-          playTone({ wave: 'square', frequency: 900, endFrequency: 300, duration: 0.06, volume: 0.05, envelope: 'fade' })
-        } else if (event.kind === 'bossHit') {
-          playTone({ wave: 'square', frequency: 320, endFrequency: 160, duration: 0.1, volume: 0.08, envelope: 'fade' })
-        } else if (event.kind === 'bossDown') {
-          for (const [i, note] of [72, 67, 64, 60, 55, 48].entries()) {
-            playTone({ wave: 'square', frequency: noteFrequency(note), delay: i * 0.08, duration: 0.12, volume: 0.08, envelope: 'decay' })
-          }
-        } else if (event.kind === 'shoot') {
-          playTone({ wave: 'square', frequency: 1400, endFrequency: 500, duration: 0.08, volume: 0.04, envelope: 'fade' })
-        } else if (event.kind === 'hurt') {
-          playTone({ wave: 'square', frequency: 600, endFrequency: 200, duration: 0.25, volume: 0.07, envelope: 'fade' })
-        } else if (event.kind === 'stomp' || event.kind === 'shot') {
-          playTone({ wave: 'square', frequency: 220, endFrequency: 25, duration: 0.18, volume: 0.12, envelope: 'fade' })
-        } else if (event.kind === 'lost') {
-          playTone({ wave: 'square', frequency: 440, endFrequency: 110, duration: 0.5, volume: 0.08, envelope: 'fade' })
-        } else if (event.kind === 'flag') {
-          for (const [i, note] of FINISH_MELODY.entries()) {
-            const delay = 0.35 + i * 0.13
-            playTone({ wave: 'square', frequency: noteFrequency(note), delay, duration: 0.22, volume: 0.08, envelope: 'decay' })
-            playTone({ wave: 'triangle', frequency: noteFrequency(note - 24), delay, duration: 0.2, volume: 0.1, envelope: 'hold' })
-          }
+        if (event.frame === game.frame) {
+          playEffect(event.kind)
         }
       }
     },
