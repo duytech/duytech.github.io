@@ -1,27 +1,26 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { readStorage, writeStorage } from '../browserStorage.ts'
-import { MAX_CLIP_FRAMES, PLAYER_NAME_KEY, SHOW_CAPTION_KEY, storedUnlockedLevel } from '../darioGame/darioGameStorage.ts'
-import type { Level } from '../darioGame/darioGame.ts'
-import { createGameAudio, type GameAudio } from '../darioGame/darioGameAudio.ts'
+import { MAX_CLIP_FRAMES, PLAYER_NAME_KEY, SHOW_CAPTION_KEY, storedUnlockedLevel } from './darioGameStorage.ts'
+import type { Level } from './darioGame.ts'
+import { createGameAudio, type GameAudio } from './darioGameAudio.ts'
 import type { GameMode } from './darioLayout.ts'
-import { keyAction, type Action } from '../darioGame/gameControls.ts'
-import { GameSettings } from '../darioGame/GameSettings.tsx'
-import { LevelButtons } from '../darioGame/LevelButtons.tsx'
-import { RecordingStatus } from '../darioGame/RecordingStatus.tsx'
-import { TouchButtons } from '../darioGame/TouchButtons.tsx'
-import { canRecord, useClipRecorder } from '../darioGame/useClipRecorder.ts'
+import { keyAction, type Action } from './gameControls.ts'
+import { GameSettings } from './GameSettings.tsx'
+import { LevelButtons } from './LevelButtons.tsx'
+import { RecordingStatus } from './RecordingStatus.tsx'
+import { TouchButtons } from './TouchButtons.tsx'
+import { canRecord, useClipRecorder } from './useClipRecorder.ts'
 import { useText } from '../i18n.ts'
-import { createLink } from './darioPhaserLink.ts'
-import type { DarioPhaserController } from './startDarioPhaser.ts'
+import { createLink } from './darioGameLink.ts'
+import type { DarioGameController } from './startDarioGame.ts'
 
-// The physics differ from the Canvas version, so finishing a level there does not unlock it here.
-const UNLOCKED_LEVEL_KEY = 'dario-phaser-unlocked-level'
+const UNLOCKED_LEVEL_KEY = 'dario-game-unlocked-level'
 
-export function DarioPhaserPage() {
+export function DarioGamePage() {
   const text = useText()
   const hostRef = useRef<HTMLDivElement>(null)
   const linkRef = useRef(createLink(text))
-  const controllerRef = useRef<DarioPhaserController | null>(null)
+  const controllerRef = useRef<DarioGameController | null>(null)
   const audioRef = useRef<GameAudio | null>(null)
   const { recording, clip, message, isRecording, startRecording: startClip, stopRecording } = useClipRecorder()
 
@@ -36,12 +35,12 @@ export function DarioPhaserPage() {
 
   useEffect(() => {
     let cancelled = false
-    let controller: DarioPhaserController | undefined
-    void import('./startDarioPhaser.ts').then(({ startDarioPhaser }) => {
+    let controller: DarioGameController | undefined
+    void import('./startDarioGame.ts').then(({ startDarioGame }) => {
       if (cancelled) {
         return
       }
-      controller = startDarioPhaser(hostRef.current!, linkRef.current, (readyController) => {
+      controller = startDarioGame(hostRef.current!, linkRef.current, (readyController) => {
         controllerRef.current = readyController
         setReady(true)
       })

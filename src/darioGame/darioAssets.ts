@@ -3,7 +3,7 @@
 import {
   BIG_PLAYER_HEIGHT, BOSS_HEIGHT, BOSS_WIDTH, ENEMY_HEIGHT, ENEMY_WIDTH, PLAYER_WIDTH, TILE, type ItemKind, type Level, type Power,
   type TileKind,
-} from '../darioGame/darioGame.ts'
+} from './darioGame.ts'
 
 export const ASSET_FOLDER = 'dario/'
 

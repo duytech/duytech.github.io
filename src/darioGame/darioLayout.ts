@@ -1,5 +1,5 @@
 // Sizes and colors of the 1080 × 1920 game screen, shared by the scenes and the asset drawings in scripts/darioAssets.
-import { ROWS, TILE, type GameEvent } from '../darioGame/darioGame.ts'
+import { ROWS, TILE, type GameEvent } from './darioGame.ts'
 
 export const CANVAS_WIDTH = 1080
 export const CANVAS_HEIGHT = 1920

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { GROUND_Y, PLAYER_WIDTH, TILE } from '../../src/darioGame/darioGame'
-import { decideBotMove, type BotView } from '../../src/darioPhaser/darioBot'
+import { decideBotMove, type BotView } from '../../src/darioGame/darioBot'
 
 /** A robot standing on flat ground at x 200, with nothing around unless a test adds it. */
 function view(changes: Partial<BotView> = {}): BotView {
@@ -17,7 +17,7 @@ function view(changes: Partial<BotView> = {}): BotView {
   }
 }
 
-describe('Phaser bot', () => {
+describe('Dario bot', () => {
   test('runs right on open ground without jumping or firing', () => {
     expect(decideBotMove(view())).toEqual({ direction: 1, jump: false, fire: false, sense: undefined })
   })

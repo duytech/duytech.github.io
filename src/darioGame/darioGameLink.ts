@@ -1,6 +1,6 @@
-import type { GameEvent, Level } from '../darioGame/darioGame.ts'
+import type { GameEvent, Level } from './darioGame.ts'
 import type { GameMode } from './darioLayout.ts'
-import type { HeldActions } from '../darioGame/gameControls.ts'
+import type { HeldActions } from './gameControls.ts'
 import type { Dictionary } from '../i18n.ts'
 
 export type RunPhase = 'run' | 'slide' | 'walk' | 'done' | 'lost'
