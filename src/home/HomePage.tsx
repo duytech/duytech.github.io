@@ -3,6 +3,7 @@ import { useText } from '../i18n.ts'
 
 export function HomePage() {
   const text = useText()
+
   return (
     <>
       <h1>{text.homeTitle}</h1>

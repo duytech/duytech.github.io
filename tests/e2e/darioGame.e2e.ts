@@ -8,6 +8,7 @@ function pixelIs(page: Page, x: number, y: number, [red, green, blue]: number[])
     (element, [pixelX, pixelY, expectedRed, expectedGreen, expectedBlue]) => {
       const context = (element as HTMLCanvasElement).getContext('2d')!
       const [actualRed, actualGreen, actualBlue] = context.getImageData(pixelX, pixelY, 1, 1).data
+
       return actualRed === expectedRed && actualGreen === expectedGreen && actualBlue === expectedBlue
     },
     [x, y, red, green, blue],

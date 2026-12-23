@@ -4,6 +4,7 @@ import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
 export function Header() {
   const text = useText()
+
   return (
     <header className="site-header">
       <nav className="site-nav">

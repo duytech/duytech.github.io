@@ -36,5 +36,6 @@ export function formatMeasurement(
     return noDataText
   }
   const valueText = numberFormatter.format(value)
+
   return `${valueText} ${unit}`
 }

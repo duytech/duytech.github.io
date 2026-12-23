@@ -120,6 +120,7 @@ export class ButtonScene extends Phaser.Scene {
     // On release, not on press: browsers only let a finished tap start the sound.
     container.on('pointerup', onPress)
     this.buttons.add(container)
+
     return { container, background, label }
   }
 

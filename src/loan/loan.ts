@@ -67,5 +67,6 @@ export function calculateLoan({ loanAmount, annualRate, months, method }: LoanIn
   const totalInterest = rows.reduce((sum, row) => sum + row.interest, 0)
   const firstPayment = rows[0].payment
   const totalPayment = loanAmount + totalInterest
+
   return { rows, firstPayment, totalInterest, totalPayment }
 }

@@ -34,6 +34,7 @@ export function ForecastTable({ daily }: ForecastTableProps) {
             {daily.time.map((isoDate, dayIndex) => {
               const condition = weatherConditionFromCode(daily.weather_code[dayIndex])
               const forecastDate = new Date(isoDate)
+
               return (
                 <tr key={isoDate}>
                   <th scope="row">{shortDateFormatter.format(forecastDate)}</th>

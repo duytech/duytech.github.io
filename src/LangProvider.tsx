@@ -13,6 +13,7 @@ function storedLang(): Lang {
   } catch {
     // ignore
   }
+
   return DEFAULT_LANG
 }
 
@@ -33,5 +34,6 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(() => ({ lang, setLang }), [lang, setLang])
+
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }

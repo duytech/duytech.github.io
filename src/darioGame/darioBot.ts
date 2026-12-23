@@ -44,6 +44,7 @@ function isPitAhead(view: BotView) {
       return false
     }
   }
+
   return true
 }
 
@@ -81,6 +82,7 @@ function senseObstacle(view: BotView): BotSense | undefined {
       sense = { kind: 'box', x: boxX, y: (box.row + 0.5) * TILE }
     }
   }
+
   return sense
 }
 

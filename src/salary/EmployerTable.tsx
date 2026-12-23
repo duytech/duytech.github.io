@@ -20,12 +20,14 @@ export function EmployerTable({ result, allInclusive, moneyFormatter, percentFor
   /** e.g. "BHXH (17,5%)". */
   function labelWithRate(label: string, rate: number) {
     const rateText = percentFormatter.format(rate)
+
     return `${label} (${rateText})`
   }
 
   /** e.g. "+1.000.000 ₫". */
   function addedAmount(amount: number) {
     const amountText = moneyFormatter.format(amount)
+
     return `${addedSign}${amountText}`
   }
 

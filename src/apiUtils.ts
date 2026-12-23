@@ -9,5 +9,6 @@ export async function fetchJson<ResponseBody>(
   if (!response.ok) {
     throw new Error(`${endpoint} answered ${response.status}`)
   }
+
   return response.json()
 }

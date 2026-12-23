@@ -19,5 +19,6 @@ export function keyAction(event: { code: string; ctrlKey: boolean; metaKey: bool
   if (event.ctrlKey || event.metaKey || event.altKey) {
     return undefined
   }
+
   return KEY_ACTIONS[event.code]
 }

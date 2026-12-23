@@ -192,5 +192,6 @@ export function createLevelTiles(level: Level): Map<string, Tile> {
     put(column, 15, 'ground')
   }
   layout.placeTiles(put)
+
   return tiles
 }

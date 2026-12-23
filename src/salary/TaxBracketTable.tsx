@@ -23,6 +23,7 @@ export function TaxBracketTable({ brackets, moneyFormatter, percentFormatter }: 
     if (bracket.upper === Infinity) {
       return `${text.above} ${lowerText}`
     }
+
     return `${lowerText} – ${upperText}`
   }
 

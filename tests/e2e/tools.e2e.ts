@@ -5,6 +5,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 function resultValue(scope: Page | Locator, label: string): Locator {
   // `has` is matched inside each row, so the row header locator must start from the page, not from `scope`.
   const page = 'page' in scope ? scope.page() : scope
+
   return scope.locator('tr').filter({ has: page.getByRole('rowheader', { name: label }) }).locator('td')
 }
 

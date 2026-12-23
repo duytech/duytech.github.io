@@ -58,5 +58,6 @@ export function startDarioGame(parent: HTMLElement, link: DarioLink, onReady: (c
     game.canvas.addEventListener('mousedown', () => game.scale.updateBounds(), true)
     onReady(controller)
   })
+
   return controller
 }

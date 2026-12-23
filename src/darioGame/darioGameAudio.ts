@@ -30,6 +30,7 @@ function createPulseWave(context: AudioContext) {
   for (let harmonic = 1; harmonic < real.length; harmonic++) {
     real[harmonic] = (4 / (harmonic * Math.PI)) * Math.sin(harmonic * Math.PI * 0.25)
   }
+
   return context.createPeriodicWave(real, new Float32Array(real.length), { disableNormalization: true })
 }
 

@@ -109,6 +109,7 @@ function createHills(phases: number[], base: number, amplitude: number, period: 
   }
   path.lineTo(width, WORLD_HEIGHT)
   path.closePath()
+
   return path
 }
 
@@ -231,6 +232,7 @@ export function drawItem(context: Context, kind: ItemKind, x: number, y: number,
     for (const [dotX, dotY] of [[-12, -36], [8, -44], [16, -30]]) {
       ellipse(context, [x + dotX - 5, y + dotY - 5, x + dotX + 5, y + dotY + 5], glow)
     }
+
     return
   }
   line(context, [x, y, x, y - 30], 'rgb(66, 150, 88)', 6)

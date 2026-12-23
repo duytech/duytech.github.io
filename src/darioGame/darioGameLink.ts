@@ -57,6 +57,7 @@ export interface DarioLink {
 
 export function createLink(text: Dictionary): DarioLink {
   const doNothing = () => {}
+
   return {
     run: { level: 1, mode: 'bot' },
     options: {

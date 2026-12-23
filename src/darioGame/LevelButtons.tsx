@@ -13,6 +13,7 @@ interface LevelButtonsProps {
 
 export function LevelButtons({ level, unlockedLevel, disabled, onChoose }: LevelButtonsProps) {
   const text = useText()
+
   return LEVEL_CHOICES.map((choice) => (
     <button
       key={choice}
