@@ -22,6 +22,9 @@ export function HomePage() {
           <Link to="/day-counter">{text.navDayCounter}</Link>: {text.dayCounterToolDesc}
         </li>
         <li>
+          <Link to="/weather">{text.navWeather}</Link>: {text.weatherToolDesc}
+        </li>
+        <li>
           <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
         </li>
       </ul>

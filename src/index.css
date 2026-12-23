@@ -327,3 +327,126 @@ main {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* White text needs dark enough skies: every color here keeps a contrast of at least 4.5 with white. */
+.weather-widget {
+  --sky-top: #46566a;
+  --sky-bottom: #5b6b7f;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--sky-top), var(--sky-bottom));
+  color: white;
+}
+
+.weather-widget[data-sky='clear'] {
+  --sky-top: #0b5cad;
+  --sky-bottom: #1f74c4;
+}
+
+.weather-widget[data-sky='partlyCloudy'] {
+  --sky-top: #2b5f92;
+  --sky-bottom: #4a739b;
+}
+
+.weather-widget:is([data-sky='drizzle'], [data-sky='rain']) {
+  --sky-top: #1f3f63;
+  --sky-bottom: #3f6a8f;
+}
+
+.weather-widget[data-sky='snow'] {
+  --sky-top: #3b6a8c;
+  --sky-bottom: #4d7594;
+}
+
+.weather-widget[data-sky='thunderstorm'] {
+  --sky-top: #2a2550;
+  --sky-bottom: #54487f;
+}
+
+.weather-widget[data-sky='night'] {
+  --sky-top: #101a3c;
+  --sky-bottom: #33427c;
+}
+
+.weather-widget p,
+.weather-widget dl,
+.weather-widget dd {
+  margin: 0;
+}
+
+.weather-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.weather-icon {
+  font-size: clamp(3.8rem, 20vw, 5rem);
+  line-height: 1;
+}
+
+.weather-temperature {
+  font-size: clamp(2.2rem, 12vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather-condition {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 20px;
+}
+
+/* Darkens the sky, so the text on it stays readable. */
+.weather-metric {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.weather-metric dt {
+  font-size: 0.9rem;
+}
+
+.weather-metric dd {
+  padding-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Near the official US air quality colors. */
+.air-quality-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #4ade80;
+  color: #1a1a1a;
+  font-size: 0.85rem;
+}
+
+.air-quality-badge[data-level='moderate'] {
+  background: #fde047;
+}
+
+.air-quality-badge[data-level='sensitive'] {
+  background: #fb923c;
+}
+
+.air-quality-badge[data-level='unhealthy'] {
+  background: #f87171;
+}
+
+.air-quality-badge[data-level='veryUnhealthy'] {
+  background: #c084fc;
+}
+
+.air-quality-badge[data-level='hazardous'] {
+  background: #7f1d1d;
+  color: white;
+}
