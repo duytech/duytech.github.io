@@ -1,15 +1,16 @@
 // Loaded on demand by the page, so Phaser stays out of the main bundle.
 import Phaser from 'phaser'
+import { ButtonScene } from './ButtonScene.ts'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, NAVY } from './darioLayout.ts'
 import { DarioScene, GRAVITY_PER_SECOND } from './DarioScene.ts'
 import type { DarioLink } from './darioGameLink.ts'
 import { HudScene } from './HudScene.ts'
+import { SettingsScene } from './SettingsScene.ts'
 
 export interface DarioGameController {
   canvas: HTMLCanvasElement
   /** Starts the run in link.run again. */
   restart: () => void
-  setPaused: (paused: boolean) => void
   destroy: () => void
 }
 
@@ -26,26 +27,24 @@ export function startDarioGame(parent: HTMLElement, link: DarioLink, onReady: (c
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: GRAVITY_PER_SECOND } } },
     // The page handles keys and touch buttons, and plays the sound itself.
-    input: { keyboard: false, mouse: false, touch: false, gamepad: false },
+    // Taps reach the buttons in the canvas as mouse events; Phaser's own touch input would stop the page from scrolling.
+    input: {
+      keyboard: false,
+      mouse: { preventDefaultDown: false, preventDefaultWheel: false },
+      touch: false,
+      gamepad: false,
+    },
     audio: { noAudio: true },
-    scene: [new DarioScene(link), new HudScene(link)],
+    // For the controls of the settings panel.
+    dom: { createContainer: true },
+    scene: [new DarioScene(link), new HudScene(link), new ButtonScene(link), new SettingsScene(link)],
   })
 
-  const scenes = ['world', 'hud']
   const controller: DarioGameController = {
     canvas: game.canvas,
     restart() {
       const world = game.scene.getScene('world')
       world?.scene.restart()
-    },
-    setPaused(paused) {
-      for (const key of scenes) {
-        if (paused) {
-          game.scene.pause(key)
-        } else {
-          game.scene.resume(key)
-        }
-      }
     },
     destroy() {
       game.destroy(true)
@@ -54,6 +53,9 @@ export function startDarioGame(parent: HTMLElement, link: DarioLink, onReady: (c
 
   game.events.once(Phaser.Core.Events.READY, () => {
     controller.canvas = game.canvas
+    // The page may move the canvas, and Phaser would look for the pointer at the old place.
+    game.canvas.addEventListener('mousemove', () => game.scale.updateBounds(), true)
+    game.canvas.addEventListener('mousedown', () => game.scale.updateBounds(), true)
     onReady(controller)
   })
   return controller

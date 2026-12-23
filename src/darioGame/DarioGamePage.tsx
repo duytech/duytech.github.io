@@ -5,7 +5,6 @@ import type { Level } from './darioGame.ts'
 import { createGameAudio, type GameAudio } from './darioGameAudio.ts'
 import type { GameMode } from './darioLayout.ts'
 import { keyAction, type Action } from './gameControls.ts'
-import { GameSettings } from './GameSettings.tsx'
 import { LevelButtons } from './LevelButtons.tsx'
 import { RecordingStatus } from './RecordingStatus.tsx'
 import { TouchButtons } from './TouchButtons.tsx'
@@ -30,6 +29,7 @@ export function DarioGamePage() {
   const [mode, setMode] = useState<GameMode>('bot')
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [soundOn, setSoundOn] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [showCaption, setShowCaption] = useState(() => readStorage(SHOW_CAPTION_KEY) === 'true')
   const [playerName, setPlayerName] = useState(() => readStorage(PLAYER_NAME_KEY) ?? '')
 
@@ -72,16 +72,31 @@ export function DarioGamePage() {
         }
       },
       onRunOver: () => stopRecording(),
+      onToggleMode: toggleMode,
+      onChooseLevel: chooseLevel,
+      onTogglePause: togglePause,
+      onStartRecording: startRecording,
+      onToggleSound: toggleSound,
+      onOpenSettings: () => setSettingsOpen(true),
+      onCloseSettings: closeSettings,
+      onPlayerNameChange: (name) => setPlayerName(name),
+      onShowCaptionChange: (show) => setShowCaption(show),
     }
   })
 
   useEffect(() => {
-    linkRef.current.options = { text, showCaption, playerName }
-  }, [text, showCaption, playerName])
-
-  useEffect(() => {
-    controllerRef.current?.setPaused(paused)
-  }, [paused, ready])
+    linkRef.current.options = {
+      text,
+      showCaption,
+      playerName,
+      soundOn,
+      recording,
+      canRecord,
+      paused,
+      unlockedLevel,
+      settingsOpen,
+    }
+  }, [text, showCaption, playerName, soundOn, recording, paused, unlockedLevel, settingsOpen])
 
   useEffect(() => {
     const canvas = controllerRef.current?.canvas
@@ -147,6 +162,11 @@ export function DarioGamePage() {
     focusGame()
   }
 
+  function closeSettings() {
+    setSettingsOpen(false)
+    releaseControls()
+  }
+
   function togglePause() {
     setPaused(!paused)
     focusGame()
@@ -185,40 +205,52 @@ export function DarioGamePage() {
     }
   }
 
+  const buttonsDisabled = recording || !ready || settingsOpen
+
   return (
     <>
       <h1>{text.darioGameTitle}</h1>
       <p>{text.darioGameIntro}</p>
       <div className="dario-game">
-        <div className="game-buttons">
-          <button type="button" onClick={toggleMode} disabled={recording || !ready}>
-            {mode === 'bot' ? text.darioGame.play : text.darioGame.watchBot}
-          </button>
-          <LevelButtons level={level} unlockedLevel={unlockedLevel} disabled={recording || !ready} onChoose={chooseLevel} />
-          <button type="button" onClick={togglePause} disabled={recording || !ready}>
-            {paused ? text.darioGame.resume : text.darioGame.pause}
-          </button>
-          <button type="button" onClick={toggleSound}>
-            {soundOn ? text.darioGame.soundOff : text.darioGame.soundOn}
-          </button>
-          <button type="button" onClick={recording ? () => stopRecording() : startRecording} disabled={!canRecord || !ready}>
-            {recording ? text.darioGame.stopRecording : text.darioGame.record}
-          </button>
-          <GameSettings
-            showCaption={showCaption}
-            onShowCaptionChange={setShowCaption}
-            playerName={playerName}
-            onPlayerNameChange={setPlayerName}
+        <div className="game-frame">
+          {/* Keyboards and screen readers cannot reach the buttons drawn in the canvas, so these stand in for them. */}
+          <div className="game-buttons">
+            <button type="button" onClick={toggleMode} disabled={buttonsDisabled}>
+              {mode === 'bot' ? text.darioGame.play : text.darioGame.watchBot}
+            </button>
+            <LevelButtons level={level} unlockedLevel={unlockedLevel} disabled={buttonsDisabled} onChoose={chooseLevel} />
+            <button type="button" onClick={togglePause} disabled={buttonsDisabled}>
+              {paused ? text.darioGame.resume : text.darioGame.pause}
+            </button>
+            {/* Stopping has no drawn button, because the clip would show it. */}
+            <button
+              type="button"
+              className={recording ? 'stop-recording' : undefined}
+              onClick={recording ? () => stopRecording() : startRecording}
+              disabled={!canRecord || !ready || settingsOpen}
+            >
+              {recording ? text.darioGame.stopRecording : text.darioGame.record}
+            </button>
+            <button type="button" onClick={toggleSound} disabled={buttonsDisabled}>
+              {soundOn ? text.darioGame.soundOff : text.darioGame.soundOn}
+            </button>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setSettingsOpen(true)}
+              disabled={recording || !ready}
+            >
+              {text.darioGame.settings}
+            </button>
+          </div>
+          <div
+            ref={hostRef}
+            className="phaser-host"
+            onKeyDown={(event) => handleKey(event, true)}
+            onKeyUp={(event) => handleKey(event, false)}
+            onBlur={releaseControls}
           />
         </div>
-
-        <div
-          ref={hostRef}
-          className="phaser-host"
-          onKeyDown={(event) => handleKey(event, true)}
-          onKeyUp={(event) => handleKey(event, false)}
-          onBlur={releaseControls}
-        />
 
         {mode === 'player' && (
           <>
