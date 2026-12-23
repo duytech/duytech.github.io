@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { mockWeather } from './mockWeather'
 
 async function expectNoHorizontalScroll(page: Page) {
   // Compare against the device width, not innerWidth: mobile browsers widen the layout viewport to fit overflowing content.
@@ -32,5 +33,15 @@ test('salary results fit the screen with a very large salary', async ({ page }) 
   await page.goto('/salary-calculator')
   await page.getByLabel('Lương Gross (VNĐ/tháng)').fill('999999999999')
   await expect(page.locator('.salary-results')).toBeVisible()
+  await expectNoHorizontalScroll(page)
+})
+
+test('/weather fits the screen with the forecast and search results', async ({ page }) => {
+  await mockWeather(page)
+  await page.goto('/weather')
+  await expect(page.locator('table.schedule')).toBeVisible()
+  await page.getByLabel('Tìm thành phố').fill('Da Nang')
+  await page.getByRole('button', { name: 'Tìm', exact: true }).click()
+  await expect(page.getByRole('group', { name: 'Chọn địa điểm' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })
