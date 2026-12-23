@@ -6,21 +6,21 @@ import type { Dictionary } from '../i18n.ts'
 import type { DarioLink } from './darioGameLink.ts'
 
 const FONT_FAMILY = 'Inter, system-ui, sans-serif'
-const NAVY = 0x14142b
-const NAVY_TEXT_COLOR = 'rgb(20, 20, 43)'
-const ORANGE = 0xff8c42
-const CREAM = 0xfff4e6
+export const NAVY = 0x14142b
+export const NAVY_TEXT_COLOR = 'rgb(20, 20, 43)'
+export const ORANGE = 0xff8c42
+export const CREAM = 0xfff4e6
 const MAX_TEXT_WIDTH = CANVAS_WIDTH - 80
 const CAPTION_Y = 1690
 const MILLISECONDS_PER_STEP = 1000 / FRAMES_PER_SECOND
 
-function textStyle(weight: number, size: number, color: string): Phaser.Types.GameObjects.Text.TextStyle {
+export function textStyle(weight: number, size: number, color: string): Phaser.Types.GameObjects.Text.TextStyle {
   return { fontFamily: FONT_FAMILY, fontStyle: String(weight), fontSize: `${size}px`, color }
 }
 
-/** Shrinks a text that is wider than the canvas allows, like fillText with a maximum width. */
-function fitWidth(text: Phaser.GameObjects.Text) {
-  const scale = Math.min(1, MAX_TEXT_WIDTH / text.width)
+/** Shrinks a text that is wider than allowed, like fillText with a maximum width. */
+export function fitWidth(text: Phaser.GameObjects.Text, maxWidth = MAX_TEXT_WIDTH) {
+  const scale = Math.min(1, maxWidth / text.width)
   text.setScale(scale, 1)
 }
 

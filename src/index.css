@@ -217,14 +217,18 @@ main {
 
 /* 9:16 like the recorded clip, small enough to see the whole game on one screen. */
 .dario-game canvas {
-  width: min(100%, 75dvh * 9 / 16);
+  width: 100%;
   height: auto;
   border-radius: 12px;
 }
 
+.game-frame {
+  position: relative;
+  width: min(100%, 75dvh * 9 / 16);
+}
+
 /* Phaser sizes its canvas to fit this box. */
 .phaser-host {
-  width: min(100%, 75dvh * 9 / 16);
   aspect-ratio: 9 / 16;
 }
 
@@ -232,7 +236,6 @@ main {
   display: block;
 }
 
-.game-buttons,
 .touch-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -250,32 +253,60 @@ main {
   cursor: pointer;
 }
 
-.game-settings {
-  min-width: min(320px, 90vw);
-  padding: 20px;
-  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  border-radius: 12px;
+/* In canvas pixels: Phaser scales the controls with the game. */
+.settings-controls {
+  outline: none;
+}
+
+.settings-controls > * {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.settings-controls input[type='text'] {
+  padding: 0 28px;
+  border: 4px solid rgb(20 20 43 / 0.4);
+  border-radius: 20px;
+  background: white;
+  color: rgb(20 20 43);
+  font: 700 52px Inter, system-ui, sans-serif;
+}
+
+.settings-controls input[type='text']:focus {
+  outline: none;
+  border: 10px solid rgb(255 140 66);
+  padding: 0 22px;
+}
+
+/* The game draws these two; the real ones take the clicks and the Tab key. */
+.settings-controls input[type='checkbox'],
+.settings-controls button {
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* On top of the game, where they do not move it. */
+.game-buttons button {
+  position: absolute;
+  z-index: 1;
+  top: 2%;
+  left: 50%;
+  translate: -50%;
   background: Canvas;
   color: CanvasText;
 }
 
-.game-settings::backdrop {
-  background: rgb(0 0 0 / 0.5);
+/* Hidden from sight until Tab reaches them. */
+.game-buttons button:not(:focus-visible, .stop-recording) {
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 
-.game-settings .field {
-  margin-bottom: 16px;
-}
-
-.game-settings h2 {
-  margin: 0 0 16px;
-  font-size: 1.2rem;
-}
-
-.game-settings form {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
+.game-buttons .stop-recording {
+  top: auto;
+  bottom: 2%;
+  white-space: nowrap;
 }
 
 .dario-game button[aria-pressed='true'] {
