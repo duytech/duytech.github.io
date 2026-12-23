@@ -7,6 +7,7 @@ import type { DarioLink } from './darioGameLink.ts'
 
 const FONT_FAMILY = 'Inter, system-ui, sans-serif'
 const NAVY = 0x14142b
+const NAVY_TEXT_COLOR = 'rgb(20, 20, 43)'
 const ORANGE = 0xff8c42
 const CREAM = 0xfff4e6
 const MAX_TEXT_WIDTH = CANVAS_WIDTH - 80
@@ -65,7 +66,7 @@ export class HudScene extends Phaser.Scene {
     this.timer = this.add.text(CANVAS_WIDTH - 60, middle, '', textStyle(800, 34, 'rgb(140, 255, 240)')).setOrigin(1, 0.5)
 
     this.captionBox = this.add.graphics()
-    this.captionText = this.add.text(0, 0, '', textStyle(900, 58, 'rgb(20, 20, 43)')).setOrigin(0.5, 0.5)
+    this.captionText = this.add.text(0, 0, '', textStyle(900, 58, NAVY_TEXT_COLOR)).setOrigin(0.5, 0.5)
     this.caption = this.add.container(CANVAS_WIDTH / 2, CAPTION_Y, [this.captionBox, this.captionText])
     // The game may start paused, before the first update.
     this.update()
@@ -149,7 +150,7 @@ export class HudScene extends Phaser.Scene {
     veil.setAlpha(0)
     const completed = this.add.text(CANVAS_WIDTH / 2, GAME_TOP + 330, this.text.darioGame.completed, {
       ...textStyle(900, 110, 'rgb(255, 214, 120)'),
-      stroke: 'rgb(20, 20, 43)',
+      stroke: NAVY_TEXT_COLOR,
       strokeThickness: 20,
     })
     completed.setOrigin(0.5, 0.5)
@@ -183,7 +184,7 @@ export class HudScene extends Phaser.Scene {
     card.add(background)
     for (const [i, [value, name]] of statistics.entries()) {
       const x = 140 + ((CANVAS_WIDTH - 280) * (i + 0.5)) / statistics.length
-      const valueText = this.add.text(x, cardTop + 95, value, textStyle(900, 72, 'rgb(20, 20, 43)')).setOrigin(0.5, 0.5)
+      const valueText = this.add.text(x, cardTop + 95, value, textStyle(900, 72, NAVY_TEXT_COLOR)).setOrigin(0.5, 0.5)
       const nameText = this.add.text(x, cardTop + 170, name, textStyle(700, 40, 'rgb(110, 90, 120)')).setOrigin(0.5, 0.5)
       card.add([valueText, nameText])
     }

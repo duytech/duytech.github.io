@@ -1,9 +1,29 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "oxc"],
+  "plugins": ["react", "typescript", "oxc"],
+  "jsPlugins": ["eslint-plugin-sonarjs"],
+  "categories": { "correctness": "error" },
   "rules": {
     "curly": ["error", "all"],
+    "no-else-return": ["error", { "allowElseIf": false }],
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "sonarjs/cognitive-complexity": ["error", 15],
+        "sonarjs/expression-complexity": ["error", { "max": 3 }],
+        "sonarjs/no-duplicate-string": ["error", { "threshold": 3 }],
+        "sonarjs/no-nested-conditional": "error",
+        "sonarjs/no-nested-assignment": "error"
+      }
+    },
+    {
+      // Translations may repeat the same sentence; each one stays readable in place.
+      "files": ["src/i18n.ts"],
+      "rules": { "sonarjs/no-duplicate-string": "off" }
+    }
+  ]
 }

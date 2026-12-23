@@ -49,6 +49,7 @@ const FAR_HILLS_SCROLL = 0.3
 const NEAR_HILLS_SCROLL = 0.5
 
 const LEVELS: Level[] = [1, 2, 3]
+const ENEMY_WALK_ANIMATION_KEY = 'enemy-walk'
 const runAnimationKey = (power: Power) => `robot-${power}-run`
 
 /** A number property of a Tiled object; Phaser keeps them as Tiled's list of names and values. */
@@ -134,7 +135,7 @@ export class DarioScene extends Phaser.Scene {
   }
 
   private createAnimations() {
-    if (this.anims.exists('enemy-walk')) {
+    if (this.anims.exists(ENEMY_WALK_ANIMATION_KEY)) {
       return
     }
     for (const power of POWERS) {
@@ -142,7 +143,7 @@ export class DarioScene extends Phaser.Scene {
       this.anims.create({ key: runAnimationKey(power), frames, frameRate: 1000 / STEP_POSE_MILLISECONDS, repeat: -1 })
     }
     const enemyFrames = this.anims.generateFrameNumbers('enemy', { start: 0, end: 1 })
-    this.anims.create({ key: 'enemy-walk', frames: enemyFrames, frameRate: 1000 / ENEMY_STEP_MILLISECONDS, repeat: -1 })
+    this.anims.create({ key: ENEMY_WALK_ANIMATION_KEY, frames: enemyFrames, frameRate: 1000 / ENEMY_STEP_MILLISECONDS, repeat: -1 })
     const bossFrames = this.anims.generateFrameNumbers('boss', { start: 0, end: 1 })
     this.anims.create({ key: 'boss-walk', frames: bossFrames, frameRate: 1000 / stepsToMilliseconds(6), repeat: -1 })
   }
@@ -252,7 +253,7 @@ export class DarioScene extends Phaser.Scene {
       sprite.setVelocityX(perSecond(objectNumber(object, 'speed')))
       patrol(body, object)
       sprite.setData('squashed', false)
-      sprite.play('enemy-walk')
+      sprite.play(ENEMY_WALK_ANIMATION_KEY)
     }
   }
 

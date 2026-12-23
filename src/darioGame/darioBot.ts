@@ -33,22 +33,27 @@ export interface BotMove {
   sense?: BotSense
 }
 
+/**
+ * A pit has no ground at all below; a ledge with ground lower down is walked off, since a long jump off
+ * a high ledge can land in the pit that follows it (level 2).
+ */
+function isPitAhead(view: BotView) {
+  const front = view.left + view.width
+  for (let y = view.feet + 4; y < ROWS * TILE; y += TILE) {
+    if (view.hasTile(front + 6, y)) {
+      return false
+    }
+  }
+  return true
+}
+
 /** What the bot wants to jump for; later checks win over earlier ones. */
 function senseObstacle(view: BotView): BotSense | undefined {
   const front = view.left + view.width
   const feet = view.feet
   let sense: BotSense | undefined
 
-  // A pit has no ground at all below; a ledge with ground lower down is walked off, since a long jump off
-  // a high ledge can land in the pit that follows it (level 2).
-  let isPit = true
-  for (let y = feet + 4; y < ROWS * TILE; y += TILE) {
-    if (view.hasTile(front + 6, y)) {
-      isPit = false
-      break
-    }
-  }
-  if (isPit) {
+  if (isPitAhead(view)) {
     sense = { kind: 'gap', x: front + 6, y: feet + 4 }
   }
   for (let distance = 0; distance < 120; distance += 12) {

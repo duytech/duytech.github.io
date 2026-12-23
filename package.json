@@ -24,9 +24,15 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "eslint-plugin-sonarjs": "^4.2.3",
     "oxlint": "^1.90.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "ts-api-utils": {
+      "typescript": ">=5 <6.1.0"
+    }
   }
 }
