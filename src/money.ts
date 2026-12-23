@@ -7,6 +7,7 @@ const MAX_DIGITS = 13
 export function parseMoney(text: string): number | undefined {
   const allDigits = text.replace(/\D/g, '')
   const digits = allDigits.slice(0, MAX_DIGITS)
+
   return digits ? Number(digits) : undefined
 }
 
@@ -16,5 +17,6 @@ export function formatMoneyInput(value: number | undefined, locale: string): str
     return ''
   }
   const numberFormatter = createNumberFormatter(locale)
+
   return numberFormatter.format(value)
 }

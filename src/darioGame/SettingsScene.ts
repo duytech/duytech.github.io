@@ -123,6 +123,7 @@ export class SettingsScene extends Phaser.Scene {
   private moveFocus(settingsOpen: boolean) {
     if (!settingsOpen) {
       this.opener?.focus({ preventScroll: true })
+
       return
     }
     const { playerName, showCaption } = this.link.options

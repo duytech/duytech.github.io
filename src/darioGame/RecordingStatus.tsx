@@ -10,6 +10,7 @@ interface RecordingStatusProps {
 /** Hints about recording and the link to the finished clip. */
 export function RecordingStatus({ recording, message, clip }: RecordingStatusProps) {
   const text = useText()
+
   return (
     <>
       {!canRecord && <p className="hint">{text.darioGame.recordingUnsupported}</p>}

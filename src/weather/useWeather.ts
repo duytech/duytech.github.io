@@ -33,6 +33,7 @@ export function useWeather(place: Place): LoadedWeather | undefined {
     }
 
     void loadWeather()
+
     return () => abortController.abort()
   }, [place])
 

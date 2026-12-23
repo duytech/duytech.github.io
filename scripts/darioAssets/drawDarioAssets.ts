@@ -167,8 +167,10 @@ function createTiledTileset() {
     if (tile.content) {
       properties.push({ name: 'content', type: 'string', value: tile.content })
     }
+
     return { id, properties }
   })
+
   return {
     firstgid: 1,
     name: TILESET_NAME,
@@ -196,6 +198,7 @@ function createLevelMap(level: Level) {
       const sameKind = entry.kind === tile.kind
       const sameTop = tile.kind !== 'ground' || (entry.isTop === true) === isTop
       const sameContent = entry.content === tile.content
+
       return sameKind && sameTop && sameContent
     })
     data[tile.row * COLUMNS + tile.column] = id + 1
@@ -205,11 +208,13 @@ function createLevelMap(level: Level) {
   const createObject = (type: string, x: number, y: number, properties: TiledProperty[] = []) => {
     const id = nextObjectId
     nextObjectId += 1
+
     return { id, name: '', type, x, y, width: 0, height: 0, rotation: 0, visible: true, point: true, properties }
   }
   const coins = layout.coinCells.map(([column, row]) => createObject('coin', (column + 0.5) * TILE, (row + 0.5) * TILE))
   const enemies = layout.enemies.map((enemy) => {
     const properties = [numberProperty('speed', enemy.speed), numberProperty('minX', enemy.minX), numberProperty('maxX', enemy.maxX)]
+
     return createObject('enemy', enemy.x, GROUND_Y, properties)
   })
   const bosses = layout.boss ? [createObject('boss', layout.boss.x, GROUND_Y, [numberProperty('minX', layout.boss.minX), numberProperty('maxX', layout.boss.maxX)])] : []

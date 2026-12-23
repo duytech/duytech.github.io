@@ -50,6 +50,7 @@ export function useClipRecorder() {
       setMessage('recordingCancelled')
     }
     document.addEventListener('visibilitychange', handleVisibilityChange)
+
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
   }, [stopRecording])
 

@@ -21,6 +21,7 @@ export type RobotPose = (typeof ROBOT_POSES)[number]
 export function robotFrame(power: Power, pose: RobotPose) {
   const row = POWERS.indexOf(power)
   const column = ROBOT_POSES.indexOf(pose)
+
   return row * ROBOT_POSES.length + column
 }
 

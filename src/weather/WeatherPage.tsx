@@ -11,6 +11,7 @@ const STORAGE_KEY = 'weatherPlace'
 
 function storedPlace(): Place {
   const storedText = readStorage(STORAGE_KEY)
+
   return parseStoredPlace(storedText)
 }
 

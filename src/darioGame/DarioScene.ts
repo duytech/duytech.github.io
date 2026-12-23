@@ -56,6 +56,7 @@ const runAnimationKey = (power: Power) => `robot-${power}-run`
 function objectNumber(object: Phaser.Types.Tilemaps.TiledObject, name: string) {
   const properties = object.properties as { name: string; value: number }[]
   const property = properties.find((entry) => entry.name === name)
+
   return property!.value
 }
 
@@ -383,6 +384,7 @@ export class DarioScene extends Phaser.Scene {
     }
     if (this.power === 'small') {
       this.lose()
+
       return
     }
     this.setPower(this.power === 'flower' ? 'big' : 'small')
@@ -494,6 +496,7 @@ export class DarioScene extends Phaser.Scene {
     const y = tile.pixelY
     if (content) {
       this.spawnItem(content, x, y)
+
       return
     }
     this.addScore(200)
@@ -565,6 +568,7 @@ export class DarioScene extends Phaser.Scene {
     const landsOnTop = robotBody.bottom - enemyTop < 34
     if (!isFalling || !landsOnTop) {
       this.hurtRobot()
+
       return
     }
     this.squashEnemy(enemy, 'stomp')
@@ -599,6 +603,7 @@ export class DarioScene extends Phaser.Scene {
     const body = bodyOf(bullet)
     if (body.blocked.left || body.blocked.right) {
       bullet.destroy()
+
       return
     }
     if (body.blocked.down) {
@@ -692,6 +697,7 @@ export class DarioScene extends Phaser.Scene {
 
   private livingEnemies() {
     const enemies = this.enemies.getChildren() as Sprite[]
+
     return enemies.filter((enemy) => enemy.active && !enemy.getData('squashed'))
   }
 
@@ -706,6 +712,7 @@ export class DarioScene extends Phaser.Scene {
       }
       controls.jumpTapped = false
       controls.fireTapped = false
+
       return move
     }
     const body = this.robotBody
@@ -726,6 +733,7 @@ export class DarioScene extends Phaser.Scene {
     if (move.sense) {
       this.showSense(move.sense)
     }
+
     return move
   }
 
@@ -841,6 +849,7 @@ export class DarioScene extends Phaser.Scene {
         boss.destroy()
         this.boss = undefined
       }
+
       return
     }
     const waitedToJump = this.runTime - this.bossJumpTime >= stepsToMilliseconds(BOSS_JUMP_WAIT_FRAMES)

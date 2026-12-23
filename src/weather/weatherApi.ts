@@ -48,6 +48,7 @@ function toPlace({ name, admin1, country, latitude, longitude }: PlaceSearchResu
   // A big city is often also the name of its province.
   const uniqueLabelParts = new Set(labelParts)
   const label = [...uniqueLabelParts].join(', ')
+
   return { label, latitude, longitude }
 }
 
@@ -59,6 +60,7 @@ export async function searchPlaces(name: string, lang: Lang): Promise<Place[]> {
     parameters,
   )
   const results = body.results ?? []
+
   return results.map(toPlace)
 }
 
@@ -70,6 +72,7 @@ export function fetchForecast(place: Place, signal: AbortSignal): Promise<Foreca
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
     timezone: 'auto',
   }
+
   return fetchJson('https://api.open-meteo.com/v1/forecast', parameters, signal)
 }
 
@@ -84,5 +87,6 @@ export async function fetchAirQuality(place: Place, signal: AbortSignal): Promis
     parameters,
     signal,
   )
+
   return body.current
 }

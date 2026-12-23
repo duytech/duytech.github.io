@@ -11,6 +11,7 @@ const LANGUAGES: { lang: Lang; label: string; Flag: ComponentType }[] = [
 export function LanguageSwitcher() {
   const { lang, setLang } = useLang()
   const text = useText()
+
   return (
     <div className="lang-switcher" role="group" aria-label={text.switchLanguage}>
       {LANGUAGES.map(({ lang: code, label, Flag }) => (

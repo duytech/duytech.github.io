@@ -77,6 +77,7 @@ export function calculatePersonalIncomeTax(taxableIncome: number): number {
     tax += taxedAmount * rate
     lower = upper
   }
+
   return Math.round(tax)
 }
 
@@ -106,6 +107,7 @@ export function calculateTaxBrackets(taxableIncome: number): TaxBracketRow[] {
     rows.push({ level, lower, upper, rate, taxedAmount, tax })
     lower = upper
   }
+
   return rows
 }
 
@@ -118,6 +120,7 @@ function calculateInsurance(insuranceSalary: number, region: Region, rates: type
   const bhyt = Math.round(socialBase * rates.bhyt)
   const bhtn = Math.round(unemploymentBase * rates.bhtn)
   const total = bhxh + bhyt + bhtn
+
   return { bhxh, bhyt, bhtn, total }
 }
 

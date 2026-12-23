@@ -6,6 +6,7 @@ const MILLISECONDS_PER_DAY = 86_400_000
 function toUtcTime(isoDate: string): number {
   const dateParts = isoDate.split('-')
   const [year, month, day] = dateParts.map(Number)
+
   return Date.UTC(year, month - 1, day)
 }
 
@@ -18,6 +19,7 @@ export function countDays(startDate: string, endDate: string, includeEndDay: boo
   if (!includeEndDay) {
     return days
   }
+
   return days < 0 ? days - 1 : days + 1
 }
 
@@ -29,6 +31,7 @@ export function todayIsoDate(): string {
   const monthNumber = now.getMonth() + 1
   const month = String(monthNumber).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
+
   return `${year}-${month}-${day}`
 }
 
@@ -75,6 +78,7 @@ export type Holiday = keyof typeof LUNAR_HOLIDAYS | keyof typeof FIXED_HOLIDAYS
 export function nextHolidayDate(holiday: Holiday, today: string): string | undefined {
   if (holiday in LUNAR_HOLIDAYS) {
     const lunarHolidayDates = LUNAR_HOLIDAYS[holiday as keyof typeof LUNAR_HOLIDAYS]
+
     return lunarHolidayDates.find((holidayDate) => holidayDate >= today)
   }
   const monthAndDay = FIXED_HOLIDAYS[holiday as keyof typeof FIXED_HOLIDAYS]
@@ -84,5 +88,6 @@ export function nextHolidayDate(holiday: Holiday, today: string): string | undef
     return thisYearDate
   }
   const nextYear = thisYear + 1
+
   return `${nextYear}-${monthAndDay}`
 }

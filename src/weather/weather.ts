@@ -36,6 +36,7 @@ export function weatherConditionFromCode(weatherCode: number | null): WeatherCon
       return condition
     }
   }
+
   return 'unknown'
 }
 
@@ -56,6 +57,7 @@ export function airQualityLevelFromIndex(airQualityIndex: number): AirQualityLev
       return level
     }
   }
+
   return 'hazardous'
 }
 
@@ -78,5 +80,6 @@ export function parseStoredPlace(storedText: string | null): Place {
   } catch {
     // ignore: not valid JSON
   }
+
   return DEFAULT_PLACE
 }

@@ -16,6 +16,7 @@ export function TermField({ value, onChange }: TermFieldProps) {
   function changeMonths(typedMonths: string) {
     if (typedMonths === '') {
       onChange('')
+
       return
     }
     const typedNumber = Number(typedMonths) || 1

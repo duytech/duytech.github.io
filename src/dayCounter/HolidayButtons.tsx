@@ -13,10 +13,12 @@ interface HolidayButtonsProps {
 
 export function HolidayButtons({ today, selectedDate, onChoose }: HolidayButtonsProps) {
   const text = useText()
+
   return (
     <div className="date-shortcuts" role="group" aria-label={text.holidayShortcutsLabel}>
       {HOLIDAYS.map((holiday) => {
         const holidayDate = nextHolidayDate(holiday, today)
+
         return (
           holidayDate && (
             <button

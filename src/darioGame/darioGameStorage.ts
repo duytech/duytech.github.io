@@ -9,5 +9,6 @@ export const PLAYER_NAME_KEY = 'dario-game-player-name'
 
 export function storedUnlockedLevel(storageKey: string): Level {
   const stored = Number(readStorage(storageKey))
+
   return stored === 2 || stored === 3 ? stored : 1
 }

@@ -45,6 +45,7 @@ export function DarioGamePage() {
         setReady(true)
       })
     })
+
     return () => {
       cancelled = true
       controller?.destroy()
@@ -115,6 +116,7 @@ export function DarioGamePage() {
   function getAudio() {
     audioRef.current ??= createGameAudio()
     void audioRef.current.resume()
+
     return audioRef.current
   }
 

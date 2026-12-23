@@ -11,5 +11,6 @@ export function calculateCagr(startValue: number, endValue: number, periods: num
   const growthRatio = endValue / startValue
   const cagr = growthRatio ** (1 / periods) - 1
   const totalGrowth = growthRatio - 1
+
   return { cagr, totalGrowth }
 }
