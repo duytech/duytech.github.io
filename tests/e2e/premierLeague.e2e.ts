@@ -49,16 +49,24 @@ test('the previous round shows the scores', async ({ page }) => {
   await expect(roundHeading(page, 17)).toBeVisible()
 })
 
-test('a finished match with a video links to its highlights', async ({ page }) => {
+test('a finished match links to its Vietnamese highlights, and to the English ones when it has a video', async ({ page }) => {
   await page.goto('/premier-league')
   await expect(roundHeading(page, 17)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Xem tóm tắt' })).toHaveCount(0)
+  await expect(page.locator('.highlights-link')).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Vòng trước' }).click()
-  const highlightsLink = page.getByRole('link', { name: 'Xem tóm tắt: Manchester United – Bournemouth' })
-  await expect(highlightsLink).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc')
-  await expect(highlightsLink).toHaveAttribute('target', '_blank')
-  await expect(page.getByRole('link', { name: 'Xem tóm tắt' })).toHaveCount(1)
+  const englishLink = page.getByRole('link', { name: 'Video EN: Manchester United – Bournemouth' })
+  await expect(englishLink).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc')
+  await expect(englishLink).toHaveAttribute('target', '_blank')
+  await expect(page.getByRole('link', { name: 'Video EN' })).toHaveCount(1)
+
+  await expect(page.getByRole('link', { name: 'Video VI' })).toHaveCount(2)
+  const vietnameseLink = page.getByRole('link', { name: 'Video VI: Chelsea – Aston Villa' })
+  await expect(vietnameseLink).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/@FPTBongDaOfficial/search?query=highlights+Chelsea+-+Aston+Villa',
+  )
+  await expect(vietnameseLink).toHaveAttribute('target', '_blank')
 })
 
 test('stops at the first round', async ({ page }) => {

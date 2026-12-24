@@ -1,21 +1,30 @@
-import { useText } from '../i18n.ts'
-import { highlightsUrl, type Match } from './matches.ts'
+import { highlightsUrl, vietnameseHighlightsSearchUrl, type Match } from './matches.ts'
 
 interface HighlightsLinkProps {
   match: Match
 }
 
 export function HighlightsLink({ match }: HighlightsLinkProps) {
-  const text = useText()
-  const url = highlightsUrl(match)
-  if (!url) {
-    return null
+  const englishUrl = highlightsUrl(match)
+  const vietnameseUrl = vietnameseHighlightsSearchUrl(match)
+  const teams = `${match.strHomeTeam} – ${match.strAwayTeam}`
+
+  function renderLink(url: string | undefined, language: string) {
+    if (!url) {
+      return null
+    }
+
+    return (
+      <a className="highlights-link" href={url} target="_blank" rel="noreferrer" aria-label={`Video ${language}: ${teams}`}>
+        ▶&#xFE0E; {language}
+      </a>
+    )
   }
-  const label = `${text.premierLeague.highlights}: ${match.strHomeTeam} – ${match.strAwayTeam}`
 
   return (
-    <a className="highlights-link" href={url} target="_blank" rel="noreferrer" aria-label={label}>
-      {text.premierLeague.highlights}
-    </a>
+    <div className="highlights-links">
+      {renderLink(vietnameseUrl, 'VI')}
+      {renderLink(englishUrl, 'EN')}
+    </div>
   )
 }

@@ -60,6 +60,6 @@ test('/premier-league fits the screen with a round of matches', async ({ page })
   await expectMatchTableFits(page)
 
   await page.getByRole('button', { name: 'Vòng trước' }).click()
-  await expect(page.locator('.highlights-link')).toBeVisible()
+  await expect(page.locator('.highlights-link')).toHaveCount(3)
   await expectMatchTableFits(page)
 })

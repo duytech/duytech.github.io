@@ -217,11 +217,15 @@ main {
   white-space: normal;
 }
 
-/* Under the score, wrapping on its own so the score stays on one line. */
-.highlights-link {
-  display: block;
+/* Under the score. */
+.highlights-links {
+  display: flex;
+  gap: 0.8em;
   font-size: 0.85em;
-  white-space: normal;
+}
+
+.highlights-link {
+  text-decoration: none;
 }
 
 /* Some systems have a wider default font, which would push the table past a small screen. */

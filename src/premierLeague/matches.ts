@@ -1,6 +1,8 @@
 export const FIRST_ROUND = 1
 export const LAST_ROUND = 38
 
+const FPT_CHANNEL_SEARCH_URL = 'https://www.youtube.com/@FPTBongDaOfficial/search'
+
 /** A match as TheSportsDB sends it, only the fields the page uses. */
 export interface Match {
   idEvent: string
@@ -43,6 +45,17 @@ export function highlightsUrl(match: Match): string | undefined {
   }
 
   return match.strVideo ?? undefined
+}
+
+/** Searches the FPT Bóng Đá channel, as a browser cannot read its videos. Undefined until the match is finished. */
+export function vietnameseHighlightsSearchUrl(match: Match): string | undefined {
+  if (matchStatus(match) !== 'finished') {
+    return undefined
+  }
+  const searchText = `highlights ${match.strHomeTeam} - ${match.strAwayTeam}`
+  const searchParameters = new URLSearchParams({ query: searchText })
+
+  return `${FPT_CHANNEL_SEARCH_URL}?${searchParameters}`
 }
 
 /** Undefined when the kick-off is not known yet. */
