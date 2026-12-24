@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest'
-import { highlightsUrl, kickoffDate, matchStatus, sortByKickoff, type Match } from '../../src/premierLeague/matches'
+import {
+  highlightsUrl,
+  kickoffDate,
+  matchStatus,
+  sortByKickoff,
+  vietnameseHighlightsSearchUrl,
+  type Match,
+} from '../../src/premierLeague/matches'
 
 const SCHEDULED_MATCH: Match = {
   idEvent: '1',
@@ -37,6 +44,16 @@ test('highlightsUrl is only there for a finished match with a YouTube video', ()
   expect(highlightsUrl({ ...finishedMatch, strVideo: '' })).toBeUndefined()
   expect(highlightsUrl({ ...finishedMatch, strVideo: null })).toBeUndefined()
   expect(highlightsUrl({ ...finishedMatch, strVideo: 'javascript:alert(1)' })).toBeUndefined()
+})
+
+test('vietnameseHighlightsSearchUrl searches for both teams once the match is finished', () => {
+  const finishedMatch = { ...SCHEDULED_MATCH, intHomeScore: '2', intAwayScore: '1', strStatus: 'FT' }
+  expect(vietnameseHighlightsSearchUrl(finishedMatch)).toBe(
+    'https://www.youtube.com/@FPTBongDaOfficial/search?query=highlights+Aston+Villa+-+Leeds+United',
+  )
+  expect(vietnameseHighlightsSearchUrl(SCHEDULED_MATCH)).toBeUndefined()
+  expect(vietnameseHighlightsSearchUrl({ ...finishedMatch, strStatus: '2H' })).toBeUndefined()
+  expect(vietnameseHighlightsSearchUrl({ ...finishedMatch, strPostponed: 'yes' })).toBeUndefined()
 })
 
 test('sortByKickoff puts the earliest first and unknown times last', () => {
