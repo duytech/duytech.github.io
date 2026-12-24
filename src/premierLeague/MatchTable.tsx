@@ -1,5 +1,6 @@
 import { useText } from '../i18n.ts'
 import { createKickoffFormatter } from '../utils.ts'
+import { HighlightsLink } from './HighlightsLink.tsx'
 import { kickoffDate, matchStatus, type Match } from './matches.ts'
 import { TeamName } from './TeamName.tsx'
 
@@ -48,7 +49,10 @@ export function MatchTable({ matches }: MatchTableProps) {
               <td>
                 <TeamName name={match.strHomeTeam} badgeUrl={match.strHomeTeamBadge} />
               </td>
-              <td>{scoreText(match)}</td>
+              <td>
+                {scoreText(match)}
+                <HighlightsLink match={match} />
+              </td>
               <td>
                 <TeamName name={match.strAwayTeam} badgeUrl={match.strAwayTeamBadge} />
               </td>

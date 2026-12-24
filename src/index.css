@@ -217,10 +217,22 @@ main {
   white-space: normal;
 }
 
+/* Under the score, wrapping on its own so the score stays on one line. */
+.highlights-link {
+  display: block;
+  font-size: 0.85em;
+  white-space: normal;
+}
+
 /* Some systems have a wider default font, which would push the table past a small screen. */
 @media (max-width: 480px) {
   .match-table {
     font-size: 0.8rem;
+  }
+
+  .salary-results .match-table th,
+  .salary-results .match-table td {
+    padding-left: 8px;
   }
 }
 
