@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { kickoffDate, matchStatus, sortByKickoff, type Match } from '../../src/premierLeague/matches'
+import { highlightsUrl, kickoffDate, matchStatus, sortByKickoff, type Match } from '../../src/premierLeague/matches'
 
 const SCHEDULED_MATCH: Match = {
   idEvent: '1',
@@ -12,6 +12,7 @@ const SCHEDULED_MATCH: Match = {
   intAwayScore: null,
   strStatus: 'NS',
   strPostponed: 'no',
+  strVideo: null,
 }
 
 test('kickoffDate reads the time as UTC', () => {
@@ -26,6 +27,16 @@ test.each([
   [{ strPostponed: 'yes' }, 'postponed'],
 ])('a match with %o is %s', (changes, status) => {
   expect(matchStatus({ ...SCHEDULED_MATCH, ...changes })).toBe(status)
+})
+
+test('highlightsUrl is only there for a finished match with a YouTube video', () => {
+  const url = 'https://www.youtube.com/watch?v=abc'
+  const finishedMatch = { ...SCHEDULED_MATCH, intHomeScore: '2', intAwayScore: '1', strStatus: 'FT', strVideo: url }
+  expect(highlightsUrl(finishedMatch)).toBe(url)
+  expect(highlightsUrl({ ...finishedMatch, strStatus: '2H' })).toBeUndefined()
+  expect(highlightsUrl({ ...finishedMatch, strVideo: '' })).toBeUndefined()
+  expect(highlightsUrl({ ...finishedMatch, strVideo: null })).toBeUndefined()
+  expect(highlightsUrl({ ...finishedMatch, strVideo: 'javascript:alert(1)' })).toBeUndefined()
 })
 
 test('sortByKickoff puts the earliest first and unknown times last', () => {

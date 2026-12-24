@@ -17,6 +17,8 @@ export interface Match {
   strStatus: string | null
   /** "yes" or "no". */
   strPostponed: string | null
+  /** The highlights on YouTube, usually from one of the two clubs. */
+  strVideo: string | null
 }
 
 export type MatchStatus = 'scheduled' | 'live' | 'finished' | 'postponed'
@@ -30,6 +32,17 @@ export function matchStatus(match: Match): MatchStatus {
   }
 
   return match.strStatus === 'FT' ? 'finished' : 'live'
+}
+
+/** Undefined until the match is finished, or when it has no YouTube video. */
+export function highlightsUrl(match: Match): string | undefined {
+  const isFinished = matchStatus(match) === 'finished'
+  const isYouTubeVideo = match.strVideo?.startsWith('https://www.youtube.com/')
+  if (!isFinished || !isYouTubeVideo) {
+    return undefined
+  }
+
+  return match.strVideo ?? undefined
 }
 
 /** Undefined when the kick-off is not known yet. */

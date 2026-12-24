@@ -47,11 +47,19 @@ test('/weather fits the screen with the forecast and search results', async ({ p
   await expectNoHorizontalScroll(page)
 })
 
+async function expectMatchTableFits(page: Page) {
+  await expectNoHorizontalScroll(page)
+  const boxWidths = await page.locator('.table-scroll').evaluate((element) => ({ content: element.scrollWidth, visible: element.clientWidth }))
+  expect(boxWidths.content, 'the score should be visible without scrolling').toBeLessThanOrEqual(boxWidths.visible)
+}
+
 test('/premier-league fits the screen with a round of matches', async ({ page }) => {
   await mockMatches(page)
   await page.goto('/premier-league')
   await expect(page.locator('.match-table')).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  const boxWidths = await page.locator('.table-scroll').evaluate((element) => ({ content: element.scrollWidth, visible: element.clientWidth }))
-  expect(boxWidths.content, 'the score should be visible without scrolling').toBeLessThanOrEqual(boxWidths.visible)
+  await expectMatchTableFits(page)
+
+  await page.getByRole('button', { name: 'Vòng trước' }).click()
+  await expect(page.locator('.highlights-link')).toBeVisible()
+  await expectMatchTableFits(page)
 })

@@ -42,11 +42,23 @@ test('the previous round shows the scores', async ({ page }) => {
   await page.goto('/premier-league')
   await page.getByRole('button', { name: 'Vòng trước' }).click()
   await expect(roundHeading(page, 16)).toBeVisible()
-  await expect(matchRows(page)).toHaveCount(1)
-  await expect(matchRows(page).first()).toContainText('2 – 1')
+  await expect(matchRows(page)).toHaveCount(2)
+  await expect(matchRows(page).last()).toContainText('2 – 1')
 
   await page.getByRole('button', { name: 'Vòng sau' }).click()
   await expect(roundHeading(page, 17)).toBeVisible()
+})
+
+test('a finished match with a video links to its highlights', async ({ page }) => {
+  await page.goto('/premier-league')
+  await expect(roundHeading(page, 17)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Xem tóm tắt' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Vòng trước' }).click()
+  const highlightsLink = page.getByRole('link', { name: 'Xem tóm tắt: Manchester United – Bournemouth' })
+  await expect(highlightsLink).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc')
+  await expect(highlightsLink).toHaveAttribute('target', '_blank')
+  await expect(page.getByRole('link', { name: 'Xem tóm tắt' })).toHaveCount(1)
 })
 
 test('stops at the first round', async ({ page }) => {
