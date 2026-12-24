@@ -1,0 +1,51 @@
+export const FIRST_ROUND = 1
+export const LAST_ROUND = 38
+
+/** A match as TheSportsDB sends it, only the fields the page uses. */
+export interface Match {
+  idEvent: string
+  /** The kick-off in UTC but without a "Z", e.g. "2026-12-26T12:30:00". */
+  strTimestamp: string | null
+  strHomeTeam: string
+  strAwayTeam: string
+  strHomeTeamBadge: string | null
+  strAwayTeamBadge: string | null
+  /** Null until the match starts. */
+  intHomeScore: string | null
+  intAwayScore: string | null
+  /** "NS" before the match, "FT" after it. */
+  strStatus: string | null
+  /** "yes" or "no". */
+  strPostponed: string | null
+}
+
+export type MatchStatus = 'scheduled' | 'live' | 'finished' | 'postponed'
+
+export function matchStatus(match: Match): MatchStatus {
+  if (match.strPostponed === 'yes') {
+    return 'postponed'
+  }
+  if (match.intHomeScore === null || match.intAwayScore === null) {
+    return 'scheduled'
+  }
+
+  return match.strStatus === 'FT' ? 'finished' : 'live'
+}
+
+/** Undefined when the kick-off is not known yet. */
+export function kickoffDate(match: Match): Date | undefined {
+  if (!match.strTimestamp) {
+    return undefined
+  }
+
+  return new Date(`${match.strTimestamp}Z`)
+}
+
+/** Earliest first; matches without a kick-off come last. */
+export function sortByKickoff(matches: Match[]): Match[] {
+  function kickoffTime(match: Match): number {
+    return kickoffDate(match)?.getTime() ?? Number.MAX_VALUE
+  }
+
+  return matches.toSorted((first, second) => kickoffTime(first) - kickoffTime(second))
+}

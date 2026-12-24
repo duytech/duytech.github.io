@@ -26,6 +26,9 @@ export function HomePage() {
           <Link to="/weather">{text.navWeather}</Link>: {text.weatherToolDesc}
         </li>
         <li>
+          <Link to="/premier-league">{text.navPremierLeague}</Link>: {text.premierLeagueToolDesc}
+        </li>
+        <li>
           <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
         </li>
       </ul>

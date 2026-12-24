@@ -198,6 +198,25 @@ main {
   font-weight: 600;
 }
 
+.salary-results .match-table th,
+.salary-results .match-table td {
+  text-align: left;
+}
+
+.salary-results .match-table tr > :first-child {
+  padding-left: 0;
+}
+
+.team-badge {
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Dates and team names wrap, so the score stays on a phone screen. */
+.salary-results .match-table td:not(:nth-child(3)) {
+  white-space: normal;
+}
+
 .salary-results tr.total th,
 .salary-results tr.total td {
   font-weight: 700;

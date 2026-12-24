@@ -6,6 +6,7 @@ import { Header } from './components/Header.tsx'
 import { HomePage } from './home/HomePage.tsx'
 import { LoanPage } from './loan/LoanPage.tsx'
 import { NotFoundPage } from './notFound/NotFoundPage.tsx'
+import { PremierLeaguePage } from './premierLeague/PremierLeaguePage.tsx'
 import { SalaryPage } from './salary/SalaryPage.tsx'
 import { WeatherPage } from './weather/WeatherPage.tsx'
 
@@ -21,6 +22,7 @@ function App() {
           <Route path="/cagr-calculator" element={<CagrPage />} />
           <Route path="/day-counter" element={<DayCounterPage />} />
           <Route path="/weather" element={<WeatherPage />} />
+          <Route path="/premier-league" element={<PremierLeaguePage />} />
           <Route path="/dario-game" element={<DarioGamePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

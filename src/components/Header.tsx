@@ -16,6 +16,7 @@ export function Header() {
         <NavLink to="/cagr-calculator">{text.navCagr}</NavLink>
         <NavLink to="/day-counter">{text.navDayCounter}</NavLink>
         <NavLink to="/weather">{text.navWeather}</NavLink>
+        <NavLink to="/premier-league">{text.navPremierLeague}</NavLink>
         <NavLink to="/dario-game">{text.navDarioGame}</NavLink>
       </nav>
       <LanguageSwitcher />
