@@ -1,0 +1,50 @@
+name: Update football data
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  # Creates the file right after a merge, and updates it when its format changes.
+  push:
+    branches: [main]
+    paths:
+      - scripts/footballData.ts
+      - scripts/updateFootballData.ts
+      - .github/workflows/update-football-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # The data has its own branch, so it never mixes with the code on main.
+      - name: Open the football-data branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/football-data; then
+            git fetch --depth=1 origin football-data
+            git worktree add -B football-data football-data FETCH_HEAD
+          else
+            git worktree add --orphan -b football-data football-data
+          fi
+      - run: node scripts/updateFootballData.ts football-data/premierLeague.json
+      - name: Save the file when it changed
+        working-directory: football-data
+        run: |
+          git add premierLeague.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Premier League data'
+          git push origin football-data

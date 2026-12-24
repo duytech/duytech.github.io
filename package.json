@@ -10,7 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "export:dario": "node scripts/exportDarioAssets.ts"
+    "export:dario": "node scripts/exportDarioAssets.ts",
+    "update:football": "node scripts/updateFootballData.ts"
   },
   "dependencies": {
     "phaser": "^4.3.0",

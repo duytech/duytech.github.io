@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { mockMatches, NEXT_MATCH_URL, ROUND_URL, roundOfMatch } from './mockMatches'
+import { FOOTBALL_DATA_URL, mockMatches, NEXT_MATCH_URL, ROUND_URL, roundOfMatch } from './mockMatches'
 
 test.use({ timezoneId: 'Asia/Ho_Chi_Minh' })
 
@@ -67,6 +67,33 @@ test('a finished match links to its Vietnamese highlights, and to the English on
     'https://www.youtube.com/@FPTBongDaOfficial/search?query=highlights+Chelsea+-+Aston+Villa',
   )
   await expect(vietnameseLink).toHaveAttribute('target', '_blank')
+})
+
+test('choosing a team shows only its matches, and all teams goes back to the same round', async ({ page }) => {
+  await page.goto('/premier-league')
+  await page.getByRole('button', { name: 'Vòng trước' }).click()
+  await expect(roundHeading(page, 16)).toBeVisible()
+
+  const teamSelect = page.getByLabel('Đội', { exact: true })
+  await teamSelect.selectOption('Aston Villa')
+  await expect(page.getByRole('heading', { name: 'Aston Villa (2026-2027)' })).toBeVisible()
+  await expect(matchRows(page)).toHaveCount(2)
+  await expect(matchRows(page).first()).toContainText('Chelsea')
+  await expect(matchRows(page).last()).toContainText('Leeds United')
+  await expect(page.getByRole('link', { name: 'Video VI: Chelsea – Aston Villa' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Vòng trước' })).toHaveCount(0)
+
+  await teamSelect.selectOption('Tất cả các đội')
+  await expect(roundHeading(page, 16)).toBeVisible()
+})
+
+test('without the football data only the team selector is missing', async ({ page }) => {
+  await page.route(FOOTBALL_DATA_URL, (route) => route.fulfill({ status: 404 }))
+  const footballDataResponse = page.waitForResponse(FOOTBALL_DATA_URL)
+  await page.goto('/premier-league')
+  await footballDataResponse
+  await expect(matchRows(page)).toHaveCount(2)
+  await expect(page.getByRole('combobox')).toHaveCount(0)
 })
 
 test('stops at the first round', async ({ page }) => {

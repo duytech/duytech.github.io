@@ -157,6 +157,9 @@ const vi = {
   premierLeagueToolDesc: 'Xem lịch thi đấu và kết quả Ngoại hạng Anh theo từng vòng, theo giờ của bạn.',
   premierLeague: {
     title: 'Lịch thi đấu Ngoại hạng Anh',
+    team: 'Đội',
+    allTeams: 'Tất cả các đội',
+    teamHint: 'Lịch theo đội được cập nhật khoảng mỗi giờ một lần.',
     round: 'Vòng',
     previousRound: '← Vòng trước',
     nextRound: 'Vòng sau →',
@@ -415,6 +418,9 @@ const en: typeof vi = {
   premierLeagueToolDesc: 'See Premier League fixtures and results round by round, in your time zone.',
   premierLeague: {
     title: 'Premier League fixtures',
+    team: 'Team',
+    allTeams: 'All teams',
+    teamHint: 'The fixtures of one team are updated about once an hour.',
     round: 'Round',
     previousRound: '← Previous round',
     nextRound: 'Next round →',

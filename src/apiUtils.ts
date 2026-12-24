@@ -10,5 +10,5 @@ export async function fetchJson<ResponseBody>(
     throw new Error(`${endpoint} answered ${response.status}`)
   }
 
-  return response.json()
+  return response.json() as Promise<ResponseBody>
 }

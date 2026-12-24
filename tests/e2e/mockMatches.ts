@@ -5,6 +5,8 @@ export const NEXT_MATCH_URL = `${API_URL}/eventsnextleague.php*`
 export const LAST_MATCH_URL = `${API_URL}/eventspastleague.php*`
 export const ROUND_URL = `${API_URL}/eventsround.php*`
 
+export const FOOTBALL_DATA_URL = 'https://raw.githubusercontent.com/duytech/duytech.github.io/football-data/premierLeague.json*'
+
 const BADGE_URL = 'https://r2.thesportsdb.com/images/media/team/badge'
 const BADGE_IMAGE = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="50"/></svg>'
 
@@ -67,10 +69,15 @@ export function roundOfMatch(round: number) {
   return { events: [{ strSeason: '2026-2027', intRound: String(round) }] }
 }
 
-/** Answers every TheSportsDB request, so the tests never need the network. Round 17 is the current one. */
+/** Answers every request for matches, so the tests never need the network. Round 17 is the current one. */
 export async function mockMatches(page: Page) {
   await page.route(NEXT_MATCH_URL, (route) => route.fulfill({ json: roundOfMatch(17) }))
   await page.route(LAST_MATCH_URL, (route) => route.fulfill({ json: roundOfMatch(38) }))
+  await page.route(FOOTBALL_DATA_URL, (route) => {
+    const matches = [...ROUND_16, ...ROUND_17]
+
+    return route.fulfill({ json: { season: '2026-2027', matches } })
+  })
   await page.route(`${BADGE_URL}/**`, (route) => route.fulfill({ contentType: 'image/svg+xml', body: BADGE_IMAGE }))
   await page.route(ROUND_URL, (route) => {
     const round = new URL(route.request().url()).searchParams.get('r') ?? ''

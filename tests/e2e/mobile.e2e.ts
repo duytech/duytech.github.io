@@ -78,4 +78,8 @@ test('/premier-league fits the screen with a round of matches', async ({ page })
   await page.getByRole('button', { name: 'Vòng trước' }).click()
   await expect(page.locator('.highlights-link')).toHaveCount(3)
   await expectMatchTableFits(page)
+
+  await page.getByLabel('Đội', { exact: true }).selectOption('Manchester United')
+  await expect(page.getByRole('heading', { name: 'Manchester United (2026-2027)' })).toBeVisible()
+  await expectMatchTableFits(page)
 })
