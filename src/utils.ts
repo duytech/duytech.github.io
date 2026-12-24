@@ -25,6 +25,17 @@ export function createShortDateFormatter(locale: string): Intl.DateTimeFormat {
   return new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })
 }
 
+/** A day and time in the visitor's own time zone, e.g. "19:30 Thứ 7, 26/12" or "Sat, 12/26, 7:30 PM". */
+export function createKickoffFormatter(locale: string): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
+
 /** A number with its unit, e.g. "29,3 °C", or noDataText when there is no value. */
 export function formatMeasurement(
   value: number | null | undefined,

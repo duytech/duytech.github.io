@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { mockMatches } from './mockMatches'
 import { mockWeather } from './mockWeather'
 
 async function expectNoHorizontalScroll(page: Page) {
@@ -44,4 +45,13 @@ test('/weather fits the screen with the forecast and search results', async ({ p
   await page.getByRole('button', { name: 'Tìm', exact: true }).click()
   await expect(page.getByRole('group', { name: 'Chọn địa điểm' })).toBeVisible()
   await expectNoHorizontalScroll(page)
+})
+
+test('/premier-league fits the screen with a round of matches', async ({ page }) => {
+  await mockMatches(page)
+  await page.goto('/premier-league')
+  await expect(page.locator('.match-table')).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  const boxWidths = await page.locator('.table-scroll').evaluate((element) => ({ content: element.scrollWidth, visible: element.clientWidth }))
+  expect(boxWidths.content, 'the score should be visible without scrolling').toBeLessThanOrEqual(boxWidths.visible)
 })
