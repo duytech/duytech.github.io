@@ -2,8 +2,10 @@ import { expect, test } from 'vitest'
 import {
   highlightsUrl,
   kickoffDate,
+  matchesOfTeam,
   matchStatus,
   sortByKickoff,
+  teamNames,
   vietnameseHighlightsSearchUrl,
   type Match,
 } from '../../src/premierLeague/matches'
@@ -54,6 +56,15 @@ test('vietnameseHighlightsSearchUrl searches for both teams once the match is fi
   expect(vietnameseHighlightsSearchUrl(SCHEDULED_MATCH)).toBeUndefined()
   expect(vietnameseHighlightsSearchUrl({ ...finishedMatch, strStatus: '2H' })).toBeUndefined()
   expect(vietnameseHighlightsSearchUrl({ ...finishedMatch, strPostponed: 'yes' })).toBeUndefined()
+})
+
+test('teamNames lists each team once, and matchesOfTeam finds its home and away matches', () => {
+  const homeMatch = SCHEDULED_MATCH
+  const awayMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
+  const otherMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Arsenal' }
+  const matches = [awayMatch, homeMatch, otherMatch]
+  expect(teamNames(matches)).toEqual(['Aston Villa', 'Leeds United'])
+  expect(matchesOfTeam(matches, 'Aston Villa')).toEqual([awayMatch, homeMatch])
 })
 
 test('sortByKickoff puts the earliest first and unknown times last', () => {

@@ -67,6 +67,18 @@ export function kickoffDate(match: Match): Date | undefined {
   return new Date(`${match.strTimestamp}Z`)
 }
 
+/** In alphabetical order. */
+export function teamNames(matches: Match[]): string[] {
+  const homeTeams = matches.map((match) => match.strHomeTeam)
+  const uniqueTeams = new Set(homeTeams)
+
+  return [...uniqueTeams].toSorted()
+}
+
+export function matchesOfTeam(matches: Match[], team: string): Match[] {
+  return matches.filter((match) => match.strHomeTeam === team || match.strAwayTeam === team)
+}
+
 /** Earliest first; matches without a kick-off come last. */
 export function sortByKickoff(matches: Match[]): Match[] {
   function kickoffTime(match: Match): number {
