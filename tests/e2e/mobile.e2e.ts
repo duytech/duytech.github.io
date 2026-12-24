@@ -17,6 +17,22 @@ for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calcul
   })
 }
 
+test('/dario-game never gets wider than the screen while the game loads', async ({ page }) => {
+  await page.addInitScript(() => {
+    const contentWidths: number[] = []
+    Object.assign(window, { contentWidths })
+    const domObserver = new MutationObserver(() => contentWidths.push(document.documentElement.scrollWidth))
+    domObserver.observe(document, { childList: true, subtree: true })
+  })
+  await page.goto('/dario-game')
+  // Phaser adds this box for the settings panel at its full 1080px and shrinks it later.
+  await expect(page.locator('.settings-controls')).toBeAttached()
+  const contentWidths = await page.evaluate<number[]>('contentWidths')
+  expect(contentWidths.length, 'the page was measured').toBeGreaterThan(0)
+  const widestContent = Math.max(...contentWidths)
+  expect(widestContent, 'page was wider than the screen').toBeLessThanOrEqual(page.viewportSize()!.width)
+})
+
 test('loan schedule scrolls inside its box, not the whole page', async ({ page }) => {
   await page.goto('/loan-calculator')
   await page.getByLabel('Số tiền vay (VNĐ)').fill('5000000000')

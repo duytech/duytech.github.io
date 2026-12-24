@@ -269,8 +269,10 @@ main {
   width: min(100%, 75dvh * 9 / 16);
 }
 
-/* Phaser sizes its canvas to fit this box. */
+/* Phaser sizes its canvas to fit this box. Its box for the settings starts 1080px wide, so clip it until Phaser shrinks it. */
 .phaser-host {
+  position: relative;
+  overflow: clip;
   aspect-ratio: 9 / 16;
 }
 
