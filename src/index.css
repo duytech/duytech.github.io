@@ -217,6 +217,13 @@ main {
   white-space: normal;
 }
 
+/* Some systems have a wider default font, which would push the table past a small screen. */
+@media (max-width: 480px) {
+  .match-table {
+    font-size: 0.8rem;
+  }
+}
+
 .salary-results tr.total th,
 .salary-results tr.total td {
   font-weight: 700;
