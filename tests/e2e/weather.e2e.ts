@@ -34,6 +34,21 @@ test('shows Ho Chi Minh City first', async ({ page }) => {
   await expect(forecastRows.last().locator('td').last()).toHaveText('Không có dữ liệu')
 })
 
+test('shows a spinner until the forecast arrives', async ({ page }) => {
+  const forecastRelease = Promise.withResolvers<void>()
+  await page.route(FORECAST_URL, async (route) => {
+    await forecastRelease.promise
+    await route.fulfill({ json: FORECAST })
+  })
+  await page.goto('/weather')
+  const loadingLine = page.locator('.loading')
+  await expect(loadingLine).toHaveText('Đang tải thời tiết…')
+
+  forecastRelease.resolve()
+  await expect(currentTemperature(page)).toHaveText('29,3 °C')
+  await expect(loadingLine).toHaveCount(0)
+})
+
 test('a clear night shows the moon', async ({ page }) => {
   await page.route(FORECAST_URL, async (route) => {
     const clearNight = { ...FORECAST, current: { ...FORECAST.current, weather_code: 0, is_day: 0 } }
