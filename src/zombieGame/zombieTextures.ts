@@ -1,5 +1,8 @@
 // Draws every picture of the game in code. Standing figures touch the ground near the bottom of their picture.
 import type Phaser from 'phaser'
+import type { BossName } from './zombieBosses.ts'
+import type { LevelNumber } from './zombieLevels.ts'
+import { WEAPON_NAMES, type WeaponName } from './zombieWeapons.ts'
 import { BRIDGE_HALF_WIDTH, CANVAS_HEIGHT, CANVAS_WIDTH, projectToScreen } from './perspective.ts'
 
 type Context = CanvasRenderingContext2D
@@ -31,6 +34,26 @@ const ZOMBIE_LOOKS = [
   { skin: '#b3b884', shirt: '#7b7f55', trousers: '#373a4a' },
 ]
 export const ZOMBIE_LOOK_COUNT = ZOMBIE_LOOKS.length
+const RUNNER_LOOK = { skin: '#d9775a', shirt: '#4a3440', trousers: '#2f2c3a' }
+const BRUTE_LOOK = { skin: '#8d7bb5', shirt: '#4d5568', trousers: '#33303f' }
+
+/** The colors of a level: rgb parts, so that mist and towers can fade. */
+interface Scenery {
+  airTop: string
+  airBottom: string
+  mist: string
+  towers: string[]
+  roof: string
+  windows: string
+}
+
+const SCENERIES: Record<LevelNumber, Scenery> = {
+  1: { airTop: '180 205 242', airBottom: '95 127 190', mist: '190 212 246', towers: ['#6f8fc9', '#5f80bd', '#7c9bd2'], roof: '#b9cdf0', windows: '225 238 255' },
+  2: { airTop: '255 205 160', airBottom: '165 85 110', mist: '255 214 176', towers: ['#c9786f', '#b0626f', '#d68c78'], roof: '#f5b99a', windows: '255 240 190' },
+  3: { airTop: '185 225 165', airBottom: '60 115 95', mist: '198 232 176', towers: ['#5f9a7c', '#4c8570', '#75ab82'], roof: '#a8d3a4', windows: '225 255 190' },
+  4: { airTop: '70 85 150', airBottom: '22 26 66', mist: '92 110 178', towers: ['#38457f', '#2c386e', '#455292'], roof: '#5f6fae', windows: '255 226 140' },
+  5: { airTop: '215 85 60', airBottom: '60 14 34', mist: '222 104 72', towers: ['#7a2a34', '#651f30', '#8f3838'], roof: '#c45a48', windows: '255 200 90' },
+}
 
 // ---------- brushes ----------
 
@@ -111,15 +134,15 @@ function fillGroundShadow(context: Context, x: number, y: number, radius: number
 // ---------- the scenery ----------
 
 /** A tower seen from above: its roof, its lit front and its windows. */
-function drawTower(context: Context, x: number, top: number, width: number, shade: string) {
+function drawTower(context: Context, scenery: Scenery, x: number, top: number, width: number, shade: string) {
   const roofHeight = width * 0.35
   const lean = x < CANVAS_WIDTH / 2 ? -width * 0.25 : width * 0.25
   const front = context.createLinearGradient(0, top, 0, top + 620)
   front.addColorStop(0, shade)
-  front.addColorStop(1, 'rgb(150 180 225 / 0)')
+  front.addColorStop(1, `rgb(${scenery.airBottom} / 0)`)
   fillShape(context, front, [[x, top], [x + width, top], [x + width, top + 620], [x, top + 620]])
-  fillShape(context, '#b9cdf0', [[x, top], [x + width, top], [x + width + lean, top - roofHeight], [x + lean, top - roofHeight]])
-  context.fillStyle = 'rgb(225 238 255 / 0.28)'
+  fillShape(context, scenery.roof, [[x, top], [x + width, top], [x + width + lean, top - roofHeight], [x + lean, top - roofHeight]])
+  context.fillStyle = `rgb(${scenery.windows} / 0.3)`
   const windowSpacing = width / 5
   for (let row = 0; row < 11; row++) {
     for (let column = 0; column < 4; column++) {
@@ -131,8 +154,7 @@ function drawTower(context: Context, x: number, top: number, width: number, shad
   }
 }
 
-function drawCity(context: Context) {
-  const shades = ['#6f8fc9', '#5f80bd', '#7c9bd2']
+function drawCity(context: Context, scenery: Scenery) {
   // From far to near, so near towers cover far ones.
   for (let row = 0; row < 7; row++) {
     const width = 85 + row * 22
@@ -141,10 +163,11 @@ function drawCity(context: Context) {
       const heightShift = Math.sin(row * 3.7 + column * 7.9) * 90
       const x = column * width * 1.5 - 60 + sidewaysShift
       const top = -60 + row * 270 + heightShift
-      drawTower(context, x, top, width, shades[(row + column) % shades.length])
+      const shade = scenery.towers[(row + column) % scenery.towers.length]
+      drawTower(context, scenery, x, top, width, shade)
     }
     // Mist between the rows makes far towers paler.
-    context.fillStyle = 'rgb(160 190 235 / 0.2)'
+    context.fillStyle = `rgb(${scenery.airTop} / 0.18)`
     context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
   }
 }
@@ -180,23 +203,23 @@ function drawBridge(context: Context) {
   context.globalAlpha = 1
 }
 
-function drawBackground(context: Context) {
+function drawBackground(context: Context, scenery: Scenery) {
   const air = context.createLinearGradient(0, 0, 0, CANVAS_HEIGHT)
-  air.addColorStop(0, '#b4cdf2')
-  air.addColorStop(1, '#5f7fbe')
+  air.addColorStop(0, `rgb(${scenery.airTop})`)
+  air.addColorStop(1, `rgb(${scenery.airBottom})`)
   context.fillStyle = air
   context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
-  drawCity(context)
+  drawCity(context, scenery)
   drawBridge(context)
   drawVignette(context)
 }
 
 /** Mist over the far end of the bridge, where enemies come from. */
-function drawMist(context: Context) {
+function drawMist(context: Context, scenery: Scenery) {
   const mist = context.createLinearGradient(0, 0, 0, 620)
-  mist.addColorStop(0, 'rgb(190 212 246 / 1)')
-  mist.addColorStop(0.45, 'rgb(190 212 246 / 0.75)')
-  mist.addColorStop(1, 'rgb(190 212 246 / 0)')
+  mist.addColorStop(0, `rgb(${scenery.mist} / 1)`)
+  mist.addColorStop(0.45, `rgb(${scenery.mist} / 0.75)`)
+  mist.addColorStop(1, `rgb(${scenery.mist} / 0)`)
   context.fillStyle = mist
   context.fillRect(0, 0, CANVAS_WIDTH, 620)
 }
@@ -214,17 +237,44 @@ function drawVignette(context: Context) {
 
 // ---------- figures ----------
 
+/** The gun a soldier holds up, pointing up the bridge. */
+function drawHeldGun(context: Context, weaponName: WeaponName) {
+  switch (weaponName) {
+    case 'rifle':
+      fillBox(context, '#30333f', 97, 14, 9, 52, 3)
+      fillBox(context, '#4a4e5e', 93, 48, 17, 42, 4)
+      break
+    case 'shotgun':
+      fillBox(context, '#4a4e5e', 92, 12, 9, 56, 3)
+      fillBox(context, '#4a4e5e', 102, 12, 9, 56, 3)
+      fillBox(context, '#a5653a', 91, 50, 21, 42, 5)
+      break
+    case 'machineGun':
+      fillBox(context, '#30333f', 93, 8, 6, 60, 2)
+      fillBox(context, '#30333f', 100, 8, 6, 60, 2)
+      fillBox(context, '#30333f', 107, 8, 6, 60, 2)
+      fillBox(context, '#d9a53a', 90, 50, 26, 40, 5)
+      break
+    case 'rocket':
+      fillBox(context, '#5d7a48', 91, 14, 26, 82, 8)
+      fillShape(context, '#d8412f', [[92, 16], [104, 0], [116, 16]])
+      break
+    case 'laser':
+      fillBox(context, '#e8edf6', 93, 22, 20, 70, 7)
+      fillBox(context, '#35e0ff', 99, 6, 8, 62, 4)
+      break
+  }
+}
+
 /** A soldier from behind, 130 wide and 185 high. */
-function drawSoldier(context: Context, step: WalkStep) {
+function drawSoldier(context: Context, step: WalkStep, weaponName: WeaponName) {
   const leftFootY = step === 0 ? 168 : 150
   const rightFootY = step === 0 ? 150 : 168
   drawLimb(context, SOLDIER_BLUE, [[52, 118], [48, leftFootY - 14]], 23)
   drawLimb(context, SOLDIER_BLUE, [[76, 118], [80, rightFootY - 14]], 23)
   fillBox(context, DARK, 35, leftFootY - 14, 25, 22, 8)
   fillBox(context, DARK, 68, rightFootY - 14, 25, 22, 8)
-  // The rifle points up the bridge, held on the right.
-  fillBox(context, '#30333f', 97, 14, 9, 52, 3)
-  fillBox(context, '#4a4e5e', 93, 48, 17, 42, 4)
+  drawHeldGun(context, weaponName)
   drawLimb(context, SOLDIER_BLUE, [[38, 68], [24, 90], [38, 104]], 20)
   drawLimb(context, SOLDIER_BLUE, [[90, 68], [106, 88], [101, 76]], 20)
   fillBall(context, '#33363f', 101, 74, 10)
@@ -270,6 +320,19 @@ function drawZombie(context: Context, look: (typeof ZOMBIE_LOOKS)[number], step:
   fillShape(context, '#f4efd8', [[68, 51], [74, 51], [71, 57]])
 }
 
+/** A huge zombie with shoulder plates, 230 wide and 320 high. */
+function drawBrute(context: Context, step: WalkStep) {
+  context.save()
+  context.scale(1.7, 1.7)
+  drawZombie(context, BRUTE_LOOK, step)
+  context.restore()
+  for (const x of [58, 164]) {
+    fillShape(context, HORN, [[x - 16, 92], [x, 48], [x + 16, 92]])
+    fillBall(context, '#5b6275', x, 108, 32)
+    fillBall(context, '#8a92a8', x, 106, 9)
+  }
+}
+
 function drawMonsterFace(context: Context, x: number, y: number, size: number) {
   fillBall(context, WHITE, x, y, 68 * size)
   fillBall(context, EYE_RED, x, y + 8 * size, 42 * size)
@@ -285,8 +348,8 @@ function drawMonsterFace(context: Context, x: number, y: number, size: number) {
   ])
 }
 
-/** The one-eyed monster, 480 wide and 600 high. */
-function drawBoss(context: Context) {
+/** The one-eyed monster. Every boss is 480 wide and 610 high. */
+function drawCyclops(context: Context) {
   fillShape(context, HORN, [[120, 150], [44, 90], [50, 14], [92, 66], [185, 92]])
   fillShape(context, HORN, [[360, 150], [436, 90], [430, 14], [388, 66], [295, 92]])
   drawLimb(context, MONSTER_DARK_PURPLE, [[165, 450], [155, 540]], 92)
@@ -313,6 +376,150 @@ function drawBoss(context: Context) {
     fillShape(context, WHITE, [[x, 276], [x + 24, 276], [x + 12, 304]])
     fillShape(context, WHITE, [[x + 4, 330], [x + 24, 330], [x + 14, 310]])
   }
+}
+
+/** The spider queen calls her brood. */
+function drawSpider(context: Context) {
+  const shell = '#3d4a3a'
+  const legs: Point[][] = [
+    [[190, 380], [90, 250], [20, 330]],
+    [[180, 410], [70, 340], [14, 450]],
+    [[185, 440], [84, 430], [40, 560]],
+    [[205, 460], [130, 510], [120, 596]],
+  ]
+  for (const leg of legs) {
+    const mirroredLeg = leg.map(([x, y]): Point => [480 - x, y])
+    drawLimb(context, shell, leg, 24)
+    drawLimb(context, shell, mirroredLeg, 24)
+  }
+  fillBall(context, '#55304e', 240, 190, 165)
+  for (const [x, y, radius] of [[240, 95, 30], [175, 140, 24], [305, 140, 24], [240, 180, 34], [170, 220, 18], [310, 220, 18]]) {
+    fillBall(context, '#e0564a', x, y, radius)
+  }
+  fillBall(context, shell, 240, 400, 108)
+  for (const [x, y, radius] of [[200, 365, 25], [280, 365, 25], [240, 335, 15], [158, 385, 14], [322, 385, 14], [212, 325, 9], [268, 325, 9]]) {
+    fillBall(context, '#ff4b3e', x, y, radius)
+    fillBall(context, WHITE, x - radius * 0.3, y - radius * 0.3, radius * 0.25)
+  }
+  fillBox(context, '#240f18', 188, 420, 104, 34, 16)
+  fillShape(context, HORN, [[194, 430], [226, 430], [216, 510]])
+  fillShape(context, HORN, [[286, 430], [254, 430], [264, 510]])
+}
+
+/** The toad spits slime. */
+function drawToad(context: Context) {
+  const skin = '#6fa83c'
+  const darkSkin = '#4d7f2c'
+  drawLimb(context, darkSkin, [[110, 430], [40, 500], [70, 570]], 74)
+  drawLimb(context, darkSkin, [[370, 430], [440, 500], [410, 570]], 74)
+  for (const toeX of [34, 68, 102, 378, 412, 446]) {
+    fillBall(context, darkSkin, toeX, 584, 20)
+  }
+  fillBox(context, skin, 40, 190, 400, 390, 170)
+  fillBox(context, '#d9dc93', 110, 400, 260, 175, 86)
+  for (const eyeX of [140, 340]) {
+    fillBall(context, skin, eyeX, 190, 72)
+    fillBall(context, '#ffdf4d', eyeX, 184, 50)
+    fillBox(context, DARK, eyeX - 34, 174, 68, 20, 10)
+  }
+  for (const [x, y, radius] of [[80, 320, 18], [104, 360, 11], [396, 310, 20], [372, 352, 12], [240, 226, 16], [208, 250, 9], [274, 252, 10]]) {
+    fillBall(context, '#c3e05a', x, y, radius)
+  }
+  fillBox(context, '#3a1c24', 90, 296, 300, 88, 42)
+  fillBox(context, '#e0667a', 150, 338, 180, 44, 22)
+  // Slime runs out of the mouth.
+  for (const [x, length] of [[130, 60], [190, 96], [270, 70], [338, 104]]) {
+    fillBox(context, '#b6f03c', x, 340, 20, length, 10)
+  }
+}
+
+/** The golem hides behind a shield. */
+function drawGolem(context: Context) {
+  const stone = '#7d828f'
+  const darkStone = '#5a5f6d'
+  fillBox(context, darkStone, 120, 440, 100, 156, 18)
+  fillBox(context, darkStone, 260, 440, 100, 156, 18)
+  fillBox(context, darkStone, 8, 220, 96, 170, 26)
+  fillBox(context, darkStone, 376, 220, 96, 170, 26)
+  fillBox(context, stone, 2, 360, 112, 124, 30)
+  fillBox(context, stone, 366, 360, 112, 124, 30)
+  fillShape(context, stone, [[70, 190], [150, 140], [330, 140], [410, 190], [390, 400], [340, 480], [140, 480], [90, 400]])
+  fillBox(context, stone, 82, 170, 316, 250, 50)
+  fillBox(context, darkStone, 160, 40, 160, 150, 32)
+  fillBox(context, stone, 146, 34, 188, 50, 18)
+  fillBox(context, '#ffb52e', 184, 104, 40, 20, 8)
+  fillBox(context, '#ffb52e', 256, 104, 40, 20, 8)
+  fillBox(context, '#2b2d36', 192, 146, 96, 16, 6)
+  // Lava glows in the cracks.
+  context.save()
+  context.shadowColor = '#ff7a1c'
+  context.shadowBlur = 18
+  const cracks: Point[][] = [
+    [[240, 250], [200, 300], [226, 350], [190, 440]],
+    [[240, 250], [290, 290], [270, 360], [310, 420]],
+    [[120, 220], [150, 260], [130, 300]],
+    [[360, 220], [336, 270], [362, 310]],
+    [[40, 390], [66, 430], [50, 466]],
+    [[440, 390], [416, 424], [436, 462]],
+  ]
+  for (const crack of cracks) {
+    drawLimb(context, '#ff9a2e', crack, 9)
+  }
+  context.restore()
+  fillBall(context, '#ffcf5a', 240, 250, 34)
+}
+
+/** The overlord does everything the others do. */
+function drawOverlord(context: Context) {
+  const skin = '#b3262e'
+  const armor = '#2d2836'
+  for (const side of [-1, 1]) {
+    const wing: Point[] = [[60, 240], [150, 60], [236, 30], [205, 130], [232, 210], [190, 250], [205, 330], [130, 320], [70, 380]]
+    fillShape(context, '#5a1424', wing.map(([x, y]): Point => [240 + side * x, y]))
+    const wingBone: Point[] = [[70, 260], [150, 80], [226, 40]]
+    drawLimb(context, '#7f1f30', wingBone.map(([x, y]): Point => [240 + side * x, y]), 14)
+  }
+  drawLimb(context, armor, [[190, 440], [180, 560]], 74)
+  drawLimb(context, armor, [[290, 440], [300, 560]], 74)
+  drawLimb(context, skin, [[140, 270], [92, 360], [120, 440]], 56)
+  drawLimb(context, skin, [[340, 270], [388, 360], [360, 440]], 56)
+  fillBox(context, armor, 130, 220, 220, 260, 64)
+  fillShape(context, '#e0a93a', [[240, 270], [286, 330], [240, 410], [194, 330]])
+  fillBall(context, '#ff5a3c', 240, 336, 24)
+  for (const x of [130, 350]) {
+    fillShape(context, HORN, [[x - 22, 224], [x, 160], [x + 22, 224]])
+    fillBall(context, armor, x, 246, 46)
+  }
+  fillShape(context, HORN, [[176, 120], [110, 90], [92, 10], [140, 60], [204, 78]])
+  fillShape(context, HORN, [[304, 120], [370, 90], [388, 10], [340, 60], [276, 78]])
+  fillBox(context, skin, 160, 70, 160, 170, 62)
+  fillShape(context, '#ffd94d', [[172, 78], [168, 22], [204, 52], [240, 10], [276, 52], [312, 22], [308, 78]])
+  fillShape(context, '#fff27a', [[180, 126], [228, 146], [222, 162], [186, 152]])
+  fillShape(context, '#fff27a', [[300, 126], [252, 146], [258, 162], [294, 152]])
+  fillBox(context, '#2a0a10', 188, 184, 104, 34, 14)
+  for (let x = 194; x < 284; x += 19) {
+    fillShape(context, WHITE, [[x, 184], [x + 16, 184], [x + 8, 204]])
+  }
+}
+
+/** The bubble around a boss that no bullet can hurt. */
+function drawShield(context: Context) {
+  const bubble = context.createRadialGradient(300, 330, 150, 300, 330, 300)
+  bubble.addColorStop(0, 'rgb(110 225 255 / 0.08)')
+  bubble.addColorStop(0.8, 'rgb(110 225 255 / 0.35)')
+  bubble.addColorStop(0.95, 'rgb(225 250 255 / 0.95)')
+  bubble.addColorStop(1, 'rgb(110 225 255 / 0)')
+  context.fillStyle = bubble
+  context.fillRect(0, 0, 600, 660)
+}
+
+/** Slime in flight, 130 wide and 120 high. */
+function drawSlime(context: Context) {
+  fillBall(context, '#8fd42a', 65, 62, 50)
+  fillBall(context, '#8fd42a', 24, 88, 18)
+  fillBall(context, '#8fd42a', 106, 84, 20)
+  fillBall(context, '#d9ff7a', 46, 44, 13)
+  fillBall(context, '#d9ff7a', 82, 72, 8)
 }
 
 // ---------- the pillar ----------
@@ -400,6 +607,107 @@ function drawPillar(context: Context) {
 
 // ---------- gates, shots and flashes ----------
 
+// Every bullet picture is 30 wide and 130 high, its tip at the top.
+
+function drawPellet(context: Context) {
+  fillBall(context, '#ffb347', 15, 16, 11)
+  fillBall(context, WHITE, 15, 14, 6)
+}
+
+function drawTracer(context: Context) {
+  const streak = context.createLinearGradient(0, 0, 0, 130)
+  streak.addColorStop(0, '#fff9c4')
+  streak.addColorStop(1, 'rgb(255 214 60 / 0)')
+  fillShape(context, streak, [[15, 0], [20, 14], [15, 130], [10, 14]])
+}
+
+function drawRocket(context: Context) {
+  const flame = context.createLinearGradient(0, 56, 0, 130)
+  flame.addColorStop(0, '#fff3b0')
+  flame.addColorStop(0.4, '#ff9a2e')
+  flame.addColorStop(1, 'rgb(255 60 30 / 0)')
+  fillShape(context, flame, [[7, 56], [23, 56], [15, 130]])
+  fillShape(context, '#8f2a22', [[1, 62], [8, 40], [22, 40], [29, 62]])
+  fillBox(context, '#e4e8ef', 7, 16, 16, 44, 5)
+  fillShape(context, '#d8412f', [[7, 20], [15, 0], [23, 20]])
+}
+
+function drawLaser(context: Context) {
+  const beam = context.createLinearGradient(0, 0, 30, 0)
+  beam.addColorStop(0, 'rgb(40 210 255 / 0)')
+  beam.addColorStop(0.5, 'rgb(40 210 255 / 0.9)')
+  beam.addColorStop(1, 'rgb(40 210 255 / 0)')
+  context.fillStyle = beam
+  context.fillRect(0, 0, 30, 130)
+  fillBox(context, WHITE, 11, 0, 8, 130, 4)
+}
+
+const BULLET_DRAWINGS: Record<WeaponName, (context: Context) => void> = {
+  rifle: drawBullet,
+  shotgun: drawPellet,
+  machineGun: drawTracer,
+  rocket: drawRocket,
+  laser: drawLaser,
+}
+
+// ---------- items ----------
+
+/** A gun lying on its side, to recognize it by its shape. */
+function drawGunIcon(context: Context, weaponName: WeaponName) {
+  switch (weaponName) {
+    case 'rifle':
+      fillBox(context, '#4a4e5e', 40, 78, 84, 14, 4)
+      fillBox(context, '#30333f', 34, 74, 46, 24, 5)
+      fillBox(context, '#30333f', 58, 92, 14, 26, 4)
+      break
+    case 'shotgun':
+      fillBox(context, '#4a4e5e', 52, 72, 78, 10, 4)
+      fillBox(context, '#4a4e5e', 52, 83, 78, 10, 4)
+      fillShape(context, '#a5653a', [[64, 72], [64, 96], [28, 114], [22, 96]])
+      break
+    case 'machineGun':
+      for (const y of [66, 78, 90]) {
+        fillBox(context, '#4a4e5e', 70, y, 60, 9, 3)
+      }
+      fillBox(context, '#d9a53a', 26, 62, 50, 42, 8)
+      fillBox(context, '#30333f', 42, 100, 24, 26, 5)
+      break
+    case 'rocket':
+      fillBox(context, '#5d7a48', 24, 68, 84, 28, 8)
+      fillShape(context, '#d8412f', [[108, 66], [134, 82], [108, 98]])
+      fillBox(context, '#30333f', 56, 94, 14, 24, 4)
+      break
+    case 'laser':
+      fillBox(context, '#e8edf6', 26, 68, 66, 30, 10)
+      fillBox(context, '#35e0ff', 74, 77, 58, 12, 6)
+      fillBox(context, '#7a86a6', 42, 94, 16, 26, 5)
+      break
+  }
+}
+
+function drawFireRateIcon(context: Context) {
+  fillShape(context, '#ffe14d', [[90, 38], [48, 90], [74, 90], [62, 134], [110, 76], [82, 76]])
+}
+
+function drawDamageIcon(context: Context) {
+  for (const x of [44, 72, 100]) {
+    fillBox(context, '#e0a93a', x, 82, 20, 44, 4)
+    fillShape(context, '#ff7a4d', [[x, 84], [x + 2, 62], [x + 10, 44], [x + 18, 62], [x + 20, 84]])
+  }
+}
+
+/** A glowing coin with an icon, 160 wide and 170 high. */
+function drawItem(context: Context, color: string, drawIcon: (context: Context) => void) {
+  const glow = context.createRadialGradient(80, 84, 50, 80, 84, 80)
+  glow.addColorStop(0, `rgb(${color} / 0.9)`)
+  glow.addColorStop(1, `rgb(${color} / 0)`)
+  context.fillStyle = glow
+  context.fillRect(0, 0, 160, 170)
+  fillBall(context, `rgb(${color})`, 80, 84, 66)
+  fillBall(context, '#f4f7ff', 80, 84, 56)
+  drawIcon(context)
+}
+
 function drawBullet(context: Context) {
   const glow = context.createLinearGradient(0, 0, 0, 130)
   glow.addColorStop(0, 'rgb(255 170 90 / 0.9)')
@@ -460,21 +768,42 @@ function drawBurst(context: Context) {
 
 // ---------- all pictures ----------
 
+const BOSS_DRAWINGS: Record<BossName, (context: Context) => void> = {
+  cyclops: drawCyclops,
+  spider: drawSpider,
+  toad: drawToad,
+  golem: drawGolem,
+  overlord: drawOverlord,
+}
+
 function listPictures() {
   const pictures: Record<string, Picture> = {
-    background: { width: CANVAS_WIDTH, height: CANVAS_HEIGHT, draw: drawBackground },
-    mist: { width: CANVAS_WIDTH, height: 620, draw: drawMist },
     shadow: { width: 200, height: 80, draw: (context) => fillGroundShadow(context, 100, 40, 100) },
-    boss: { width: 480, height: 610, draw: drawBoss, outlined: true },
+    shield: { width: 600, height: 660, draw: drawShield },
+    slime: { width: 130, height: 120, draw: drawSlime, outlined: true },
     pillar: { width: 380, height: 660, draw: drawPillar, outlined: true },
-    bullet: { width: 30, height: 130, draw: drawBullet },
+    'item-fireRate': { width: 160, height: 170, draw: (context) => drawItem(context, '255 170 40', drawFireRateIcon) },
+    'item-damage': { width: 160, height: 170, draw: (context) => drawItem(context, '235 70 60', drawDamageIcon) },
     goodGate: { width: 430, height: 290, draw: (context) => drawGate(context, '30 140 235', '#9fe8ff') },
     badGate: { width: 430, height: 290, draw: (context) => drawGate(context, '215 35 50', '#ffc94d') },
     burst: { width: 200, height: 200, draw: drawBurst },
   }
+  for (const [bossName, draw] of Object.entries(BOSS_DRAWINGS)) {
+    pictures[`boss-${bossName}`] = { width: 480, height: 610, draw, outlined: true }
+  }
   const steps: WalkStep[] = [0, 1]
+  for (const weaponName of WEAPON_NAMES) {
+    const drawIcon = (context: Context) => drawGunIcon(context, weaponName)
+    pictures[`bullet-${weaponName}`] = { width: 30, height: 130, draw: BULLET_DRAWINGS[weaponName] }
+    pictures[`item-${weaponName}`] = { width: 160, height: 170, draw: (context) => drawItem(context, '60 175 255', drawIcon) }
+    for (const step of steps) {
+      const name = `soldier-${weaponName}-${step}`
+      pictures[name] = { width: 130, height: 185, draw: (context) => drawSoldier(context, step, weaponName), outlined: true }
+    }
+  }
   for (const step of steps) {
-    pictures[`soldier-${step}`] = { width: 130, height: 185, draw: (context) => drawSoldier(context, step), outlined: true }
+    pictures[`runner-${step}`] = { width: 130, height: 185, draw: (context) => drawZombie(context, RUNNER_LOOK, step), outlined: true }
+    pictures[`brute-${step}`] = { width: 230, height: 320, draw: (context) => drawBrute(context, step), outlined: true }
     for (const [lookNumber, look] of ZOMBIE_LOOKS.entries()) {
       const name = `zombie-${lookNumber}-${step}`
       pictures[name] = { width: 130, height: 185, draw: (context) => drawZombie(context, look, step), outlined: true }
@@ -501,14 +830,32 @@ function addOutline(context: Context, width: number, height: number) {
   }
 }
 
+function createTexture(textures: Phaser.Textures.TextureManager, name: string, picture: Picture) {
+  const texture = textures.createCanvas(name, picture.width, picture.height)!
+  picture.draw(texture.context)
+  if (picture.outlined) {
+    addOutline(texture.context, picture.width, picture.height)
+  }
+  texture.refresh()
+}
+
 export function createTextures(textures: Phaser.Textures.TextureManager) {
   const pictures = listPictures()
   for (const [name, picture] of Object.entries(pictures)) {
-    const texture = textures.createCanvas(name, picture.width, picture.height)!
-    picture.draw(texture.context)
-    if (picture.outlined) {
-      addOutline(texture.context, picture.width, picture.height)
-    }
-    texture.refresh()
+    createTexture(textures, name, picture)
   }
+}
+
+/** Draws the large pictures of a level the first time it is shown; returns their names. */
+export function createScenery(textures: Phaser.Textures.TextureManager, levelNumber: LevelNumber) {
+  const names = { background: `background-${levelNumber}`, mist: `mist-${levelNumber}` }
+  if (!textures.exists(names.background)) {
+    const scenery = SCENERIES[levelNumber]
+    const drawLevelBackground = (context: Context) => drawBackground(context, scenery)
+    const drawLevelMist = (context: Context) => drawMist(context, scenery)
+    createTexture(textures, names.background, { width: CANVAS_WIDTH, height: CANVAS_HEIGHT, draw: drawLevelBackground })
+    createTexture(textures, names.mist, { width: CANVAS_WIDTH, height: 620, draw: drawLevelMist })
+  }
+
+  return names
 }

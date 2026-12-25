@@ -2,11 +2,14 @@
 import Phaser from 'phaser'
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from './perspective.ts'
 import type { ZombieLink } from './zombieGameLink.ts'
+import type { LevelNumber } from './zombieLevels.ts'
 import { ZombieScene } from './ZombieScene.ts'
 
 export interface ZombieGameController {
   canvas: HTMLCanvasElement
-  startRun: () => void
+  /** Shows the start of a level without playing it. */
+  prepareLevel: (levelNumber: LevelNumber) => void
+  startRun: (levelNumber: LevelNumber) => void
   setPaused: (paused: boolean) => void
   destroy: () => void
 }
@@ -33,8 +36,11 @@ export function startZombieGame(parent: HTMLElement, link: ZombieLink, onReady: 
 
   const controller: ZombieGameController = {
     canvas: game.canvas,
-    startRun() {
-      scene.startRun()
+    prepareLevel(levelNumber) {
+      scene.prepareLevel(levelNumber)
+    },
+    startRun(levelNumber) {
+      scene.prepareLevel(levelNumber)
       scene.scene.resume()
     },
     setPaused(paused) {

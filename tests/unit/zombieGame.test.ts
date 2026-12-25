@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
-import { advanceGame, applyGate, createGameState, type GameState, type Gate, type LevelEvent } from '../../src/zombieGame/zombieGame'
-import { LEVEL_EVENTS } from '../../src/zombieGame/zombieLevel'
+import {
+  advanceGame, applyGate, createGameState, squadHalfWidth, type Enemy, type GameState, type Gate, type LevelEvent,
+} from '../../src/zombieGame/zombieGame'
+import { LEVEL_NUMBERS, LEVELS } from '../../src/zombieGame/zombieLevels'
 
 const STEP_SECONDS = 1 / 60
 
@@ -13,7 +15,12 @@ function play(state: GameState, maxSeconds: number, chooseX: (state: GameState) 
   return state
 }
 
-/** Picks the better gate, then shoots pillars, then meets the nearest enemy. */
+/** An enemy with a lot of health right in front of the squad, unless a test changes it. */
+function enemy(changes: Partial<Enemy> = {}): Enemy {
+  return { id: 1, kind: 'zombie', x: 0, distance: 10, health: 1000, maxHealth: 1000, age: 0, ...changes }
+}
+
+/** Picks the better gate, dodges slime, fetches items, shoots pillars and meets the nearest enemy, in that order. */
 function steerWell(state: GameState) {
   const [gatePair] = state.gatePairs
   if (gatePair && gatePair.distance < 25) {
@@ -22,9 +29,22 @@ function steerWell(state: GameState) {
 
     return leftCount > rightCount ? -0.4 : 0.4
   }
-  const pillar = state.enemies.find((enemy) => enemy.kind === 'pillar')
-  const [nearestEnemy] = [...state.enemies].sort((first, second) => first.distance - second.distance)
-  if (pillar && nearestEnemy.distance > 25) {
+  const dangerWidth = squadHalfWidth(state.soldierCount) + 0.2
+  const slime = state.enemies.find(({ kind, x, distance }) => {
+    return kind === 'slime' && distance < 45 && Math.abs(x - state.squadX) < dangerWidth
+  })
+  if (slime) {
+    return slime.x > 0 ? slime.x - 0.6 : slime.x + 0.6
+  }
+  const shootableEnemies = state.enemies.filter(({ kind }) => kind !== 'slime')
+  const [nearestEnemy] = shootableEnemies.sort((first, second) => first.distance - second.distance)
+  const nearestDistance = nearestEnemy?.distance ?? Infinity
+  const [pickup] = state.pickups
+  if (pickup && pickup.distance < 20 && nearestDistance >= 12) {
+    return pickup.x
+  }
+  const pillar = shootableEnemies.find(({ kind }) => kind === 'pillar')
+  if (pillar && pillar.distance < 62 && nearestDistance > 25) {
     return pillar.x
   }
 
@@ -58,7 +78,7 @@ describe('enemies', () => {
 
   test('a zombie that reaches the squad costs one soldier', () => {
     const state = createGameState([])
-    state.enemies.push({ id: 1, kind: 'zombie', x: 0.13, distance: 0.1, health: 100, maxHealth: 100 })
+    state.enemies.push(enemy({ x: 0.13, distance: 0.1 }))
     advanceGame(state, STEP_SECONDS, 0)
     expect(state.soldierCount).toBe(2)
     expect(state.enemies).toHaveLength(0)
@@ -77,22 +97,97 @@ describe('enemies', () => {
   })
 
   test('the boss cannot be dodged', () => {
-    const state = createGameState([{ time: 0, kind: 'boss', health: 99_999 }])
+    const state = createGameState([{ time: 0, kind: 'boss', bossName: 'cyclops', health: 99_999 }])
     play(state, 60, () => 0.9)
     expect(state.phase).toBe('lost')
   })
 })
 
-describe('the level', () => {
+describe('items', () => {
+  test('running into an item gives its weapon', () => {
+    const item: LevelEvent = { time: 0, kind: 'pickup', x: 0.6, reward: { kind: 'weapon', weaponName: 'laser' } }
+    expect(play(createGameState([item]), 10, () => 0.6).weaponName).toBe('laser')
+    expect(play(createGameState([item]), 10, () => -0.6).weaponName).toBe('rifle')
+  })
+
+  test('ammo items make the squad stronger', () => {
+    const state = createGameState([
+      { time: 0, kind: 'pickup', x: 0, reward: { kind: 'damage' } },
+      { time: 1, kind: 'pickup', x: 0, reward: { kind: 'fireRate' } },
+    ])
+    play(state, 12, () => 0)
+    expect(state.damageFactor).toBeGreaterThan(1)
+    expect(state.volleyTimeFactor).toBeLessThan(1)
+  })
+})
+
+describe('weapons', () => {
+  test('a laser goes through every enemy and hurts each one once', () => {
+    const state = createGameState([])
+    state.weaponName = 'laser'
+    state.soldierCount = 1
+    state.enemies.push(enemy({ id: 1, kind: 'pillar', distance: 20 }), enemy({ id: 2, kind: 'pillar', distance: 30 }))
+    play(state, 0.4, () => 0)
+    const [nearHealth, farHealth] = state.enemies.map(({ health }) => health)
+    expect(nearHealth).toBeCloseTo(1000 - 1.6)
+    expect(farHealth).toBe(nearHealth)
+  })
+
+  test('a rocket also hurts the enemies beside its target', () => {
+    const state = createGameState([])
+    state.weaponName = 'rocket'
+    state.soldierCount = 1
+    state.enemies.push(enemy({ id: 1, distance: 30 }), enemy({ id: 2, x: 0.3, distance: 30 }), enemy({ id: 3, x: 0.9, distance: 30 }))
+    play(state, 0.8, () => 0)
+    const isHurt = state.enemies.map(({ health }) => health < 1000)
+    expect(isHurt).toEqual([true, true, false])
+  })
+})
+
+describe('bosses', () => {
+  const bossAt = (bossName: Enemy['bossName'], age: number) => enemy({ kind: 'boss', bossName, distance: 60, age })
+
+  test('the golem takes no damage behind its shield', () => {
+    const state = createGameState([])
+    const golem = bossAt('golem', 0)
+    state.enemies.push(golem)
+    play(state, 1.7, () => 0)
+    expect(golem.health).toBe(1000)
+    play(state, 4, () => 0)
+    expect(golem.health).toBeLessThan(1000)
+  })
+
+  test('the spider calls zombies', () => {
+    const state = createGameState([])
+    state.enemies.push(bossAt('spider', 3.49))
+    advanceGame(state, STEP_SECONDS, 0)
+    expect(state.enemies.filter(({ kind }) => kind === 'zombie')).toHaveLength(6)
+  })
+
+  test('the slime of the toad flies through bullets and can be dodged', () => {
+    const dodging = createGameState([])
+    dodging.enemies.push(enemy({ kind: 'slime', distance: 30, health: 1 }))
+    play(dodging, 2, () => 0.7)
+    expect(dodging.soldierCount).toBe(3)
+    const standing = createGameState([])
+    standing.enemies.push(enemy({ kind: 'slime', distance: 30, health: 1 }))
+    play(standing, 2, () => 0)
+    expect(standing.phase).toBe('lost')
+  })
+})
+
+describe.each(LEVEL_NUMBERS)('level %i', (levelNumber) => {
+  const { events } = LEVELS[levelNumber]
+
   test('good choices win in 60 to 90 seconds', () => {
-    const state = play(createGameState(LEVEL_EVENTS), 120, steerWell)
+    const state = play(createGameState(events), 120, steerWell)
     expect(state.phase).toBe('won')
     expect(state.time).toBeGreaterThan(60)
     expect(state.time).toBeLessThan(90)
   })
 
   test('standing still loses', () => {
-    const state = play(createGameState(LEVEL_EVENTS), 120, () => 0)
+    const state = play(createGameState(events), 120, () => 0)
     expect(state.phase).toBe('lost')
   })
 })

@@ -63,3 +63,22 @@ test('standing still loses, and the visitor can play again', async ({ page }) =>
   await expect(page.getByText('Đội lính đã thua!')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled()
 })
+
+test('levels are locked until the one before is won, and the browser remembers it', async ({ page }) => {
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Màn 1' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Màn 2' })).toBeDisabled()
+  await page.evaluate(() => localStorage.setItem('zombie-game-unlocked-level', '3'))
+  await page.reload()
+  await expect(page.getByText('Màn 3 · Cầu Đầm Lầy')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Màn 4' })).toBeDisabled()
+  const frameBox = (await page.locator('.game-frame').boundingBox())!
+  const lastButtonBox = (await page.getByRole('button', { name: 'Màn 5' }).boundingBox())!
+  const frameRight = frameBox.x + frameBox.width
+  const lastButtonRight = lastButtonBox.x + lastButtonBox.width
+  expect(lastButtonRight, 'the level buttons fit inside the game').toBeLessThanOrEqual(frameRight)
+  await page.getByRole('button', { name: 'Màn 2' }).click()
+  await expect(page.getByText('Boss Nhện Chúa: liên tục gọi zombie')).toBeVisible()
+  await page.getByRole('button', { name: 'Bắt đầu' }).click()
+  await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeEnabled()
+})
