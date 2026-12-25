@@ -41,7 +41,7 @@ export function WeatherPage() {
       <h2>{place.label ?? text.weather.myLocation}</h2>
 
       <div aria-live="polite">
-        {!weather && <p className="hint">{text.weather.loading}</p>}
+        {!weather && <p className="loading">{text.weather.loading}</p>}
         {weather && !weather.forecast && (
           <div className="date-shortcuts">
             <span>{text.weather.loadFailed}</span>
