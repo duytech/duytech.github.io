@@ -276,19 +276,19 @@ main {
   border-bottom: none;
 }
 
-.dario-game {
+.game-page {
   display: grid;
   justify-items: center;
   gap: 12px;
 }
 
-.dario-game p {
+.game-page p {
   margin: 0;
   text-align: center;
 }
 
 /* 9:16 like the recorded clip, small enough to see the whole game on one screen. */
-.dario-game canvas {
+.game-page canvas {
   width: 100%;
   height: auto;
   border-radius: 12px;
@@ -317,7 +317,7 @@ main {
   gap: 8px;
 }
 
-.dario-game button {
+.game-page button {
   font: inherit;
   padding: 8px 14px;
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
@@ -325,6 +325,35 @@ main {
   background: transparent;
   color: inherit;
   cursor: pointer;
+}
+
+/* Sideways drags move the squad; up and down still scrolls the page. */
+.drag-area {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgb(20 20 43 / 0.55);
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.game-page .game-overlay button {
+  padding: 12px 28px;
+  border: none;
+  background: #ffd34d;
+  color: #14142b;
 }
 
 /* In canvas pixels: Phaser scales the controls with the game. */
@@ -383,12 +412,12 @@ main {
   white-space: nowrap;
 }
 
-.dario-game button[aria-pressed='true'] {
+.game-page button[aria-pressed='true'] {
   border-color: currentColor;
   font-weight: 700;
 }
 
-.dario-game button:disabled {
+.game-page button:disabled {
   opacity: 0.5;
   cursor: default;
 }
