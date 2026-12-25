@@ -52,7 +52,11 @@ export function WeatherPage() {
         )}
         {weather?.forecast && (
           <div className="salary-results">
-            <CurrentWeatherWidget current={weather.forecast.current} airQuality={weather.airQuality} />
+            <CurrentWeatherWidget
+              current={weather.forecast.current}
+              todayRainChance={weather.forecast.daily.precipitation_probability_max[0]}
+              airQuality={weather.airQuality}
+            />
             <ForecastTable daily={weather.forecast.daily} />
           </div>
         )}

@@ -26,10 +26,12 @@ const NIGHT_ICONS: Record<WeatherCondition, string> = {
 
 interface CurrentWeatherWidgetProps {
   current: CurrentWeather
+  /** The highest chance over the whole day, in percent. */
+  todayRainChance: number | null
   airQuality: AirQuality | undefined
 }
 
-export function CurrentWeatherWidget({ current, airQuality }: CurrentWeatherWidgetProps) {
+export function CurrentWeatherWidget({ current, todayRainChance, airQuality }: CurrentWeatherWidgetProps) {
   const text = useText()
   const numberFormatter = createNumberFormatter(text.locale)
 
@@ -64,6 +66,9 @@ export function CurrentWeatherWidget({ current, airQuality }: CurrentWeatherWidg
       <dl className="weather-metrics">
         <WeatherMetric icon="💧" label={text.weather.humidity}>
           {measurementText(current.relative_humidity_2m, '%')}
+        </WeatherMetric>
+        <WeatherMetric icon="☔" label={text.weather.todayRainChance}>
+          {measurementText(todayRainChance, '%')}
         </WeatherMetric>
         <WeatherMetric icon="💨" label={text.weather.wind}>
           {measurementText(current.wind_speed_10m, 'km/h')}
