@@ -1,10 +1,15 @@
 import { describe, expect, test } from 'vitest'
 import {
+  airQualityLevelFromFineDust,
   airQualityLevelFromIndex,
   DEFAULT_PLACE,
+  feelsLikeLevelFromTemperature,
+  humidityLevelFromPercent,
   parseStoredPlace,
+  rainChanceLevelFromPercent,
   roundCoordinate,
   weatherConditionFromCode,
+  windLevelFromSpeed,
 } from '../../src/weather/weather'
 
 test.each([
@@ -38,6 +43,72 @@ test.each([
   [301, 'hazardous'],
 ])('air quality index %s is %s', (airQualityIndex, level) => {
   expect(airQualityLevelFromIndex(airQualityIndex)).toBe(level)
+})
+
+test.each([
+  [9, 'good'],
+  [9.1, 'moderate'],
+  [35.4, 'moderate'],
+  [35.5, 'sensitive'],
+  [55.4, 'sensitive'],
+  [55.5, 'unhealthy'],
+  [125.4, 'unhealthy'],
+  [125.5, 'veryUnhealthy'],
+  [225.4, 'veryUnhealthy'],
+  [225.5, 'hazardous'],
+])('PM2.5 of %s is %s', (fineDust, level) => {
+  expect(airQualityLevelFromFineDust(fineDust)).toBe(level)
+})
+
+test.each([
+  [0, 'calm'],
+  [1, 'calm'],
+  [1.1, 'light'],
+  [19, 'light'],
+  [19.1, 'moderate'],
+  [38, 'moderate'],
+  [38.1, 'strong'],
+  [61, 'strong'],
+  [61.1, 'veryStrong'],
+])('wind speed %s is %s', (windSpeed, level) => {
+  expect(windLevelFromSpeed(windSpeed)).toBe(level)
+})
+
+test.each([
+  [30, 'dry'],
+  [31, 'comfortable'],
+  [60, 'comfortable'],
+  [61, 'humid'],
+  [80, 'humid'],
+  [81, 'veryHumid'],
+])('humidity %s is %s', (humidityPercent, level) => {
+  expect(humidityLevelFromPercent(humidityPercent)).toBe(level)
+})
+
+test.each([
+  [0, 'unlikely'],
+  [30, 'unlikely'],
+  [31, 'possible'],
+  [60, 'possible'],
+  [61, 'likely'],
+  [80, 'likely'],
+  [81, 'veryLikely'],
+])('rain chance %s is %s', (rainChancePercent, level) => {
+  expect(rainChanceLevelFromPercent(rainChancePercent)).toBe(level)
+})
+
+test.each([
+  [-5, 'cold'],
+  [15, 'cold'],
+  [15.1, 'cool'],
+  [22, 'cool'],
+  [22.1, 'warm'],
+  [29, 'warm'],
+  [29.1, 'hot'],
+  [35, 'hot'],
+  [35.1, 'veryHot'],
+])('feels-like temperature %s is %s', (apparentTemperature, level) => {
+  expect(feelsLikeLevelFromTemperature(apparentTemperature)).toBe(level)
 })
 
 test('roundCoordinate keeps two decimals', () => {
