@@ -139,6 +139,7 @@ const vi = {
     lowest: 'Thấp nhất',
     highest: 'Cao nhất',
     rainChance: 'Khả năng mưa',
+    todayRainChance: 'Khả năng mưa hôm nay',
     conditions: {
       clear: 'Trời quang',
       partlyCloudy: 'Có mây',
@@ -400,6 +401,7 @@ const en: typeof vi = {
     lowest: 'Low',
     highest: 'High',
     rainChance: 'Chance of rain',
+    todayRainChance: 'Chance of rain today',
     conditions: {
       clear: 'Clear',
       partlyCloudy: 'Partly cloudy',

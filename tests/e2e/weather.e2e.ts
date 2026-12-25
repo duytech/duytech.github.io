@@ -25,6 +25,7 @@ test('shows Ho Chi Minh City first', async ({ page }) => {
   await expect(page.locator('.weather-widget')).toContainText('U ám')
   await expect(page.locator('.weather-icon')).toHaveText('☁️')
   await expect(currentValue(page, 'Độ ẩm')).toHaveText('66 %')
+  await expect(currentValue(page, 'Khả năng mưa hôm nay')).toHaveText('42 %')
   await expect(currentValue(page, 'PM2.5')).toHaveText('48,2 µg/m³')
   await expect(currentValue(page, 'AQI (chuẩn Mỹ)')).toHaveText('133 Kém')
 
