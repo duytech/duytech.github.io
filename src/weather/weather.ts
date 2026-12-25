@@ -40,9 +40,20 @@ export function weatherConditionFromCode(weatherCode: number | null): WeatherCon
   return 'unknown'
 }
 
+/** Each limit is the highest value of its level; anything above them all is the highest level. */
+function levelFromLimits<Level>(value: number, limits: [Level, number][], highestLevel: Level): Level {
+  for (const [level, highestValue] of limits) {
+    if (value <= highestValue) {
+      return level
+    }
+  }
+
+  return highestLevel
+}
+
 export type AirQualityLevel = 'good' | 'moderate' | 'sensitive' | 'unhealthy' | 'veryUnhealthy' | 'hazardous'
 
-// The highest US air quality index of each level; anything above is hazardous.
+// US air quality index.
 const AIR_QUALITY_LIMITS: [AirQualityLevel, number][] = [
   ['good', 50],
   ['moderate', 100],
@@ -52,13 +63,73 @@ const AIR_QUALITY_LIMITS: [AirQualityLevel, number][] = [
 ]
 
 export function airQualityLevelFromIndex(airQualityIndex: number): AirQualityLevel {
-  for (const [level, highestIndex] of AIR_QUALITY_LIMITS) {
-    if (airQualityIndex <= highestIndex) {
-      return level
-    }
-  }
+  return levelFromLimits(airQualityIndex, AIR_QUALITY_LIMITS, 'hazardous')
+}
 
-  return 'hazardous'
+// µg/m³, from the 2024 US air quality index, which rates the average over 24 hours.
+const FINE_DUST_LIMITS: [AirQualityLevel, number][] = [
+  ['good', 9],
+  ['moderate', 35.4],
+  ['sensitive', 55.4],
+  ['unhealthy', 125.4],
+  ['veryUnhealthy', 225.4],
+]
+
+export function airQualityLevelFromFineDust(fineDust: number): AirQualityLevel {
+  return levelFromLimits(fineDust, FINE_DUST_LIMITS, 'hazardous')
+}
+
+export type WindLevel = 'calm' | 'light' | 'moderate' | 'strong' | 'veryStrong'
+
+// km/h, grouped from the Beaufort scale: 0, 1-3, 4-5, 6-7, then 8 and up.
+const WIND_LIMITS: [WindLevel, number][] = [
+  ['calm', 1],
+  ['light', 19],
+  ['moderate', 38],
+  ['strong', 61],
+]
+
+export function windLevelFromSpeed(windSpeed: number): WindLevel {
+  return levelFromLimits(windSpeed, WIND_LIMITS, 'veryStrong')
+}
+
+export type HumidityLevel = 'dry' | 'comfortable' | 'humid' | 'veryHumid'
+
+// No official scale exists for these and the levels below.
+const HUMIDITY_LIMITS: [HumidityLevel, number][] = [
+  ['dry', 30],
+  ['comfortable', 60],
+  ['humid', 80],
+]
+
+export function humidityLevelFromPercent(humidityPercent: number): HumidityLevel {
+  return levelFromLimits(humidityPercent, HUMIDITY_LIMITS, 'veryHumid')
+}
+
+export type RainChanceLevel = 'unlikely' | 'possible' | 'likely' | 'veryLikely'
+
+const RAIN_CHANCE_LIMITS: [RainChanceLevel, number][] = [
+  ['unlikely', 30],
+  ['possible', 60],
+  ['likely', 80],
+]
+
+export function rainChanceLevelFromPercent(rainChancePercent: number): RainChanceLevel {
+  return levelFromLimits(rainChancePercent, RAIN_CHANCE_LIMITS, 'veryLikely')
+}
+
+export type FeelsLikeLevel = 'cold' | 'cool' | 'warm' | 'hot' | 'veryHot'
+
+// °C
+const FEELS_LIKE_LIMITS: [FeelsLikeLevel, number][] = [
+  ['cold', 15],
+  ['cool', 22],
+  ['warm', 29],
+  ['hot', 35],
+]
+
+export function feelsLikeLevelFromTemperature(apparentTemperature: number): FeelsLikeLevel {
+  return levelFromLimits(apparentTemperature, FEELS_LIKE_LIMITS, 'veryHot')
 }
 
 /** Two decimals, about 1 km, so the exact device location is never sent. */

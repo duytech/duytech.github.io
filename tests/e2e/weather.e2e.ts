@@ -24,9 +24,11 @@ test('shows Ho Chi Minh City first', async ({ page }) => {
   await expect(currentTemperature(page)).toHaveText('29,3 °C')
   await expect(page.locator('.weather-widget')).toContainText('U ám')
   await expect(page.locator('.weather-icon')).toHaveText('☁️')
-  await expect(currentValue(page, 'Độ ẩm')).toHaveText('66 %')
-  await expect(currentValue(page, 'Khả năng mưa hôm nay')).toHaveText('42 %')
-  await expect(currentValue(page, 'PM2.5')).toHaveText('48,2 µg/m³')
+  await expect(currentValue(page, 'Độ ẩm')).toHaveText('66 % · Ẩm')
+  await expect(currentValue(page, 'Khả năng mưa hôm nay')).toHaveText('42 % · Có thể mưa')
+  await expect(currentValue(page, 'Gió')).toHaveText('6,2 km/h · Gió nhẹ')
+  await expect(page.getByText('Cảm giác như')).toHaveText('Cảm giác như 33,4 °C · Nóng')
+  await expect(currentValue(page, 'PM2.5')).toHaveText('48,2 µg/m³ Kém')
   await expect(currentValue(page, 'AQI (chuẩn Mỹ)')).toHaveText('133 Kém')
 
   const forecastRows = page.locator('table.schedule tbody tr')
@@ -57,6 +59,15 @@ test('a clear night shows the moon', async ({ page }) => {
   })
   await page.goto('/weather')
   await expect(page.locator('.weather-icon')).toHaveText('🌙')
+})
+
+test('a missing wind speed has no description', async ({ page }) => {
+  await page.route(FORECAST_URL, async (route) => {
+    const withoutWind = { ...FORECAST, current: { ...FORECAST.current, wind_speed_10m: null } }
+    await route.fulfill({ json: withoutWind })
+  })
+  await page.goto('/weather')
+  await expect(currentValue(page, 'Gió')).toHaveText('Không có dữ liệu')
 })
 
 test('the chosen city is loaded and remembered', async ({ page }) => {
