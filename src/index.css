@@ -276,6 +276,15 @@ main {
   border-bottom: none;
 }
 
+.code-block {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .game-page {
   display: grid;
   justify-items: center;
