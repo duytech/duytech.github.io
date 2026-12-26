@@ -1,3 +1,5 @@
+// shortcut: this puts Shiki in the main bundle, so every page downloads it (about 108 KB -> 184 KB gzipped).
+// Load it with `await import('./highlightCode.ts')` when the first load gets too slow.
 import { highlightCode } from './highlightCode.ts'
 
 interface CodeBlockProps {
