@@ -5,6 +5,7 @@ export interface Question {
   title: string
   prompt: Record<Lang, string>
   context: Record<Lang, string[]>
+  language: string
   code: string
 }
 
@@ -31,6 +32,7 @@ export const questions: Question[] = [
         'page starts at 1',
       ],
     },
+    language: 'csharp',
     code: `public class OrderService
 {
     private static readonly Dictionary<int, decimal> _discountCache = new();
