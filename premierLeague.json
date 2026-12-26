@@ -2103,7 +2103,7 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png",
    "intHomeScore": "0",
    "intAwayScore": "2",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": ""
   },
@@ -2116,7 +2116,7 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png",
    "intHomeScore": "0",
    "intAwayScore": "4",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": ""
   },
@@ -2129,7 +2129,7 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/grv1aw1546453779.png",
    "intHomeScore": "0",
    "intAwayScore": "0",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": ""
   },
@@ -2142,7 +2142,7 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/y08nak1534071116.png",
    "intHomeScore": "1",
    "intAwayScore": "0",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": ""
   },
@@ -2153,9 +2153,9 @@
    "strAwayTeam": "Liverpool",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "1",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": ""
   },
@@ -2166,9 +2166,9 @@
    "strAwayTeam": "Manchester City",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/kwaz8w1793219401.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "2",
+   "strStatus": "LIVE",
    "strPostponed": "no",
    "strVideo": ""
   },
