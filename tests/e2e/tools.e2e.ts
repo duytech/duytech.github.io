@@ -130,6 +130,19 @@ test.describe('Day counter', () => {
   })
 })
 
+test('Spot the bug shows the question in the chosen language', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('navigation').getByRole('link', { name: 'Tìm bug' }).click()
+  await expect(page.getByRole('heading', { name: 'Luyện tìm bug trong code' })).toBeVisible()
+  await expect(page.getByText('có ít nhất 7 lỗi')).toBeVisible()
+  await expect(page.getByText('Nhiều request chạy cùng lúc')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'OrderService' })).toContainText('public class OrderService')
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByText('has at least 7 bugs')).toBeVisible()
+  await expect(page.getByText('Many requests run at the same time')).toBeVisible()
+})
+
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],

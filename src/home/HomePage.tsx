@@ -34,6 +34,9 @@ export function HomePage() {
         <li>
           <Link to="/zombie-game">{text.navZombieGame}</Link>: {text.zombieGameToolDesc}
         </li>
+        <li>
+          <Link to="/spot-the-bug">{text.navSpotTheBug}</Link>: {text.spotTheBugToolDesc}
+        </li>
       </ul>
     </>
   )

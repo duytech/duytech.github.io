@@ -290,6 +290,12 @@ const vi = {
     controlsHint: 'Phím ← → hoặc A D để chạy, Space để nhảy, X hoặc J để bắn khi có hoa. Bấm vào khung game nếu phím không ăn.',
   },
 
+  navSpotTheBug: 'Tìm bug',
+  spotTheBugToolDesc: 'Luyện đọc code và tự tìm bug.',
+  spotTheBugTitle: 'Luyện tìm bug trong code',
+  questionContextHeading: 'Bối cảnh',
+  questionCodeLabel: 'Code',
+
   navZombieGame: 'Bắn zombie',
   zombieGameToolDesc: 'Dẫn đội lính qua cầu, chọn cổng, bắn zombie và hạ boss.',
   zombieGameTitle: 'Bắn zombie trên cầu',
@@ -609,6 +615,12 @@ const en: typeof vi = {
     actions: { left: 'Move left', right: 'Move right', jump: 'Jump', fire: 'Shoot' },
     controlsHint: '← → or A D to run, Space to jump, X or J to shoot with the flower. Click the game if the keys do not respond.',
   },
+
+  navSpotTheBug: 'Spot the bug',
+  spotTheBugToolDesc: 'Practice reading code and finding the bugs yourself.',
+  spotTheBugTitle: 'Spot the bug',
+  questionContextHeading: 'Context',
+  questionCodeLabel: 'Code',
 
   navZombieGame: 'Zombie bridge',
   zombieGameToolDesc: 'Lead a squad over a bridge, pick gates, shoot zombies and beat the boss.',

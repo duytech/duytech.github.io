@@ -19,6 +19,7 @@ export function Header() {
         <NavLink to="/premier-league">{text.navPremierLeague}</NavLink>
         <NavLink to="/dario-game">{text.navDarioGame}</NavLink>
         <NavLink to="/zombie-game">{text.navZombieGame}</NavLink>
+        <NavLink to="/spot-the-bug">{text.navSpotTheBug}</NavLink>
       </nav>
       <LanguageSwitcher />
     </header>
