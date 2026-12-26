@@ -137,6 +137,8 @@ test('Spot the bug shows the question in the chosen language', async ({ page }) 
   await expect(page.getByText('có ít nhất 7 lỗi')).toBeVisible()
   await expect(page.getByText('Nhiều request chạy cùng lúc')).toBeVisible()
   await expect(page.getByRole('region', { name: 'OrderService' })).toContainText('public class OrderService')
+  const typeName = page.locator('.code-block span').filter({ hasText: 'AppDbContext' }).first()
+  await expect(typeName).toHaveCSS('color', 'rgb(38, 127, 153)')
 
   await page.getByRole('button', { name: 'English' }).click()
   await expect(page.getByText('has at least 7 bugs')).toBeVisible()

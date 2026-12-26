@@ -1,3 +1,4 @@
+import { CodeBlock } from './CodeBlock.tsx'
 import { questions } from './questions.ts'
 import { useLang, useText } from '../i18n.ts'
 
@@ -18,10 +19,7 @@ export function SpotTheBugPage() {
               <li key={contextLine}>{contextLine}</li>
             ))}
           </ul>
-          {/* Focusable, so the keyboard can scroll long lines. */}
-          <pre className="code-block" role="region" aria-label={`${text.questionCodeLabel}: ${question.title}`} tabIndex={0}>
-            <code>{question.code}</code>
-          </pre>
+          <CodeBlock label={`${text.questionCodeLabel}: ${question.title}`} language={question.language} code={question.code} />
         </section>
       ))}
     </>
