@@ -1,13 +1,13 @@
 // Shows the state of zombieGame.ts: every frame it plays the rules forward and places the pictures again.
 import Phaser from 'phaser'
-import { BRIDGE_HALF_WIDTH, CANVAS_WIDTH, HORIZON_Y, projectToScreen, visibleAlpha } from './perspective.ts'
+import { BRIDGE_HALF_WIDTH, CANVAS_HEIGHT, CANVAS_WIDTH, HORIZON_Y, projectToScreen, visibleAlpha } from './perspective.ts'
 import {
-  advanceGame, applyGate, createGameState, ENEMY_TRAITS, GATE_HALF_WIDTH, SCROLL_SPEED, SPAWN_DISTANCE, squadHalfWidth, type Enemy,
-  type GameEffect, type GameState, type Gate, type GatePair,
+  advanceGame, applyGate, createGameState, ENEMY_TRAITS, GATE_HALF_WIDTH, SCROLL_SPEED, SPAWN_DISTANCE, squadHalfWidth, isShielded,
+  type Enemy, type GameEffect, type GameState, type Gate, type GatePair, type Pickup, type Reward,
 } from './zombieGame.ts'
 import type { ZombieLink } from './zombieGameLink.ts'
-import { LEVEL_EVENTS } from './zombieLevel.ts'
-import { createTextures, ZOMBIE_LOOK_COUNT } from './zombieTextures.ts'
+import { LEVELS, type LevelNumber } from './zombieLevels.ts'
+import { createScenery, createTextures, ZOMBIE_LOOK_COUNT } from './zombieTextures.ts'
 
 const MAX_DRAWN_SOLDIERS = 30
 const KEY_SPEED = 2
@@ -39,10 +39,15 @@ function gateLabel(gate: Gate) {
   return gate.amount < 0 ? `−${-gate.amount}` : `+${gate.amount}`
 }
 
+const rewardPicture = (reward: Reward) => `item-${reward.kind === 'weapon' ? reward.weaponName : reward.kind}`
+
 export class ZombieScene extends Phaser.Scene {
   private link: ZombieLink
   private onCreated: () => void
   private state: GameState = createGameState([])
+  private background!: Phaser.GameObjects.Image
+  private mist!: Phaser.GameObjects.Image
+  private weaponBadge!: Phaser.GameObjects.Image
   private road!: Phaser.GameObjects.Graphics
   private bossHealthBar!: Phaser.GameObjects.Graphics
   // Pictures and labels are used again in the next frame; the ones left over are hidden.
@@ -59,20 +64,26 @@ export class ZombieScene extends Phaser.Scene {
 
   create() {
     createTextures(this.textures)
-    this.add.image(0, 0, 'background').setOrigin(0, 0)
+    const scenery = createScenery(this.textures, 1)
+    this.background = this.add.image(0, 0, scenery.background).setOrigin(0, 0)
     this.road = this.add.graphics()
-    this.add.image(0, 0, 'mist').setOrigin(0, 0).setDepth(depthAt(SPAWN_DISTANCE))
+    this.mist = this.add.image(0, 0, scenery.mist).setOrigin(0, 0).setDepth(depthAt(SPAWN_DISTANCE))
     this.bossHealthBar = this.add.graphics().setDepth(FRONT_DEPTH)
-    this.state = createGameState(LEVEL_EVENTS)
+    this.weaponBadge = this.add.image(110, CANVAS_HEIGHT - 110, 'item-rifle').setDepth(FRONT_DEPTH)
     this.drawFrame()
     // Waits for the visitor to start the run.
     this.scene.pause()
     this.onCreated()
   }
 
-  startRun() {
-    this.state = createGameState(LEVEL_EVENTS)
+  /** Shows the start of a level. */
+  prepareLevel(levelNumber: LevelNumber) {
+    const scenery = createScenery(this.textures, levelNumber)
+    this.background.setTexture(scenery.background)
+    this.mist.setTexture(scenery.mist)
+    this.state = createGameState(LEVELS[levelNumber].events)
     this.link.targetX = 0
+    this.drawFrame()
   }
 
   update(_time: number, delta: number) {
@@ -98,12 +109,16 @@ export class ZombieScene extends Phaser.Scene {
     for (const gatePair of this.state.gatePairs) {
       this.drawGatePair(gatePair)
     }
+    for (const pickup of this.state.pickups) {
+      this.drawPickup(pickup)
+    }
     this.bossHealthBar.clear()
     for (const enemy of this.state.enemies) {
       this.drawEnemy(enemy)
     }
     this.drawBullets()
     this.drawSquad()
+    this.weaponBadge.setTexture(`item-${this.state.weaponName}`)
     for (const unusedImage of this.images.slice(this.usedImages)) {
       unusedImage.setVisible(false)
     }
@@ -274,13 +289,40 @@ export class ZombieScene extends Phaser.Scene {
     this.placeLabel(gateLabel(gate), x, distance, 145, 150)
   }
 
+  private drawPickup(pickup: Pickup) {
+    const hoverHeight = 35 + Math.sin(this.state.time * 5) * 14
+    this.placeShadow(pickup.x, pickup.distance, 0.13)
+    const item = this.placeImage(rewardPicture(pickup.reward), pickup.x, pickup.distance)
+    item.y -= hoverHeight * item.scale
+  }
+
+  private drawPillar(pillar: Enemy, reward: Reward) {
+    this.placeImage('pillar', pillar.x, pillar.distance)
+    this.placeLabel(String(Math.ceil(pillar.health)), pillar.x, pillar.distance, 195, 125)
+    if (reward.kind === 'soldiers') {
+      this.placeLabel(`+${reward.amount}`, pillar.x, pillar.distance, 710, 105)
+
+      return
+    }
+    const item = this.placeImage(rewardPicture(reward), pillar.x, pillar.distance)
+    item.y -= 640 * item.scale
+  }
+
+  private drawBoss(boss: Enemy, sway: number) {
+    const image = this.placeImage(`boss-${boss.bossName}`, boss.x, boss.distance)
+    image.setRotation(sway * 0.04)
+    if (isShielded(boss)) {
+      const shield = this.placeImage('shield', boss.x, boss.distance)
+      shield.y += 30 * shield.scale
+      shield.setDepth(depthAt(boss.distance) + 0.3)
+    }
+    this.drawBossHealth(boss)
+  }
+
   private drawEnemy(enemy: Enemy) {
     this.placeShadow(enemy.x, enemy.distance, ENEMY_TRAITS[enemy.kind].halfWidth)
     if (enemy.kind === 'pillar') {
-      this.placeImage('pillar', enemy.x, enemy.distance)
-      this.placeLabel(String(Math.ceil(enemy.health)), enemy.x, enemy.distance, 195, 125)
-      const rewardLabel = enemy.reward?.kind === 'soldiers' ? `+${enemy.reward.amount}` : '⚡'
-      this.placeLabel(rewardLabel, enemy.x, enemy.distance, 710, 105)
+      this.drawPillar(enemy, enemy.reward!)
 
       return
     }
@@ -288,22 +330,38 @@ export class ZombieScene extends Phaser.Scene {
     const swayTime = this.state.time * 5 + enemy.id * 1.7
     const sway = Math.sin(swayTime)
     if (enemy.kind === 'boss') {
-      const boss = this.placeImage('boss', enemy.x, enemy.distance)
-      boss.setRotation(sway * 0.04)
-      this.drawBossHealth(enemy)
+      this.drawBoss(enemy, sway)
 
       return
     }
-    const zombie = this.placeImage(this.zombiePicture(enemy.id), enemy.x, enemy.distance)
-    zombie.setRotation(sway * 0.09)
+    const image = this.placeImage(this.enemyPicture(enemy), enemy.x, enemy.distance)
+    if (enemy.kind === 'slime') {
+      // It flies up from the mouth and comes down on the squad.
+      image.y -= Math.max(enemy.distance, 0) * 5 * image.scale
+
+      return
+    }
+    image.setRotation(sway * 0.09)
+    if (enemy.kind === 'brute') {
+      this.placeLabel(String(Math.ceil(enemy.health)), enemy.x, enemy.distance, 355, 70)
+    }
   }
 
   /** Each zombie keeps its look; its feet move at its own moment. */
-  private zombiePicture(enemyId: number) {
-    const lookNumber = enemyId % ZOMBIE_LOOK_COUNT
-    const walkedSteps = Math.floor(this.state.time * STEPS_PER_SECOND + enemyId * 0.37)
+  private enemyPicture(enemy: Enemy) {
+    if (enemy.kind === 'slime') {
+      return 'slime'
+    }
+    const stepsPerSecond = enemy.kind === 'runner' ? STEPS_PER_SECOND * 1.8 : STEPS_PER_SECOND
+    const walkedSteps = Math.floor(this.state.time * stepsPerSecond + enemy.id * 0.37)
+    const step = walkedSteps % 2
+    if (enemy.kind === 'zombie') {
+      const lookNumber = enemy.id % ZOMBIE_LOOK_COUNT
 
-    return `zombie-${lookNumber}-${walkedSteps % 2}`
+      return `zombie-${lookNumber}-${step}`
+    }
+
+    return `${enemy.kind}-${step}`
   }
 
   /** A soft shadow on the road under something that is halfWidth wide in x. */
@@ -332,13 +390,15 @@ export class ZombieScene extends Phaser.Scene {
     for (const bullet of this.state.bullets) {
       // Shown a little apart, so a volley does not look like a fence.
       const shownDistance = bullet.distance + Math.sin(bullet.x * 90) * 3
-      const image = this.placeImage('bullet', bullet.x, shownDistance)
+      const image = this.placeImage(`bullet-${bullet.weaponName}`, bullet.x, shownDistance)
       // Points at the far end of the bridge, where all straight lines meet.
       const sidewaysOffset = image.x - CANVAS_WIDTH / 2
       const downwardOffset = image.y - HORIZON_Y
       image.setRotation(-Math.atan2(sidewaysOffset, downwardOffset))
       image.y -= GUN_HEIGHT * image.scale
-      image.setBlendMode(Phaser.BlendModes.ADD)
+      if (bullet.weaponName !== 'rocket') {
+        image.setBlendMode(Phaser.BlendModes.ADD)
+      }
       if (bullet.distance < MUZZLE_FLASH_DISTANCE) {
         this.placeMuzzleFlash(bullet.x)
       }
@@ -354,7 +414,7 @@ export class ZombieScene extends Phaser.Scene {
   }
 
   private drawSquad() {
-    const { soldierCount, squadX, time } = this.state
+    const { soldierCount, squadX, time, weaponName } = this.state
     const drawnCount = Math.min(soldierCount, MAX_DRAWN_SOLDIERS)
     const halfWidth = squadHalfWidth(soldierCount)
     this.placeShadow(squadX, 0, halfWidth + 0.08)
@@ -365,7 +425,7 @@ export class ZombieScene extends Phaser.Scene {
       const x = squadX + Math.cos(angle) * radius
       const distance = Math.sin(angle) * radius * DISTANCE_PER_X
       const walkedSteps = Math.floor(time * STEPS_PER_SECOND + i * 0.37)
-      this.placeImage(`soldier-${walkedSteps % 2}`, x, distance)
+      this.placeImage(`soldier-${weaponName}-${walkedSteps % 2}`, x, distance)
     }
     if (soldierCount > 0) {
       this.placeLabel(String(soldierCount), squadX, 0, 280 + halfWidth * BRIDGE_HALF_WIDTH * 0.6, 95)
@@ -381,10 +441,14 @@ export class ZombieScene extends Phaser.Scene {
         this.showBurst(effect, 0.4)
         break
       case 'killed':
-        this.showBurst(effect, effect.enemyKind === 'zombie' ? 1.3 : 5)
-        if (effect.enemyKind === 'zombie') {
-          this.showThrownZombie(effect)
-        }
+        this.showKill(effect)
+        break
+      case 'blocked':
+        this.showRing(effect, 0x8fe9ff)
+        break
+      case 'exploded':
+        this.showBurst(effect, 4)
+        this.showRing(effect, 0xffa040)
         break
       case 'soldiersLost':
         this.cameras.main.shake(120, 0.006)
@@ -393,9 +457,17 @@ export class ZombieScene extends Phaser.Scene {
       case 'soldiersGained':
         this.showRing(effect, 0x6fe0ff)
         break
-      case 'fireRate':
+      case 'upgraded':
         this.showRing(effect, 0xffd34d)
         break
+    }
+  }
+
+  private showKill(effect: GameEffect) {
+    const isZombie = effect.enemyKind === 'zombie' || effect.enemyKind === 'runner'
+    this.showBurst(effect, isZombie ? 1.3 : 5)
+    if (isZombie) {
+      this.showThrownZombie(effect)
     }
   }
 
@@ -431,8 +503,8 @@ export class ZombieScene extends Phaser.Scene {
 
   private showRing(effect: GameEffect, color: number) {
     const place = projectToScreen(effect.x, effect.distance)
-    const ring = this.add.ellipse(place.x, place.y, 240, 100)
-    ring.setStrokeStyle(14, color)
+    const ring = this.add.ellipse(place.x, place.y, 240 * place.scale, 100 * place.scale)
+    ring.setStrokeStyle(14 * place.scale, color)
     ring.setDepth(FRONT_DEPTH)
     this.tweens.add({ targets: ring, scale: 2, alpha: 0, duration: 450, onComplete: () => ring.destroy() })
   }

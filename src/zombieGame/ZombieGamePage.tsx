@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { keyAction } from '../darioGame/gameControls.ts'
+import { readStorage, writeStorage } from '../browserStorage.ts'
 import { useText } from '../i18n.ts'
 import { BRIDGE_HALF_WIDTH, CANVAS_WIDTH } from './perspective.ts'
 import type { ZombieGameController } from './startZombieGame.ts'
 import type { GamePhase } from './zombieGame.ts'
 import type { ZombieLink } from './zombieGameLink.ts'
+import { LEVEL_NUMBERS, LEVELS, type LevelNumber } from './zombieLevels.ts'
 
 const KEY_DIRECTIONS = { left: -1, right: 1 }
+const UNLOCKED_LEVEL_KEY = 'zombie-game-unlocked-level'
+
+function storedUnlockedLevel(): LevelNumber {
+  const storedNumber = Number(readStorage(UNLOCKED_LEVEL_KEY))
+
+  return LEVEL_NUMBERS.find((levelNumber) => levelNumber === storedNumber) ?? 1
+}
 
 export function ZombieGamePage() {
   const text = useText()
@@ -18,12 +27,14 @@ export function ZombieGamePage() {
   const [ready, setReady] = useState(false)
   const [phase, setPhase] = useState<GamePhase | 'waiting'>('waiting')
   const [paused, setPaused] = useState(false)
+  const [unlockedLevel, setUnlockedLevel] = useState(storedUnlockedLevel)
+  const [level, setLevel] = useState(unlockedLevel)
+  const [lastPlayedLevel, setLastPlayedLevel] = useState(level)
   const playing = phase === 'playing'
 
   useEffect(() => {
     let cancelled = false
     let controller: ZombieGameController | undefined
-    linkRef.current.onRunOver = setPhase
     void import('./startZombieGame.ts').then(({ startZombieGame }) => {
       if (cancelled) {
         return
@@ -40,6 +51,20 @@ export function ZombieGamePage() {
       controllerRef.current = null
     }
   }, [])
+
+  // The scene calls back from outside React, so it always gets the latest function.
+  useEffect(() => {
+    linkRef.current.onRunOver = finishRun
+  })
+
+  useEffect(() => writeStorage(UNLOCKED_LEVEL_KEY, String(unlockedLevel)), [unlockedLevel])
+
+  // A returning visitor sees the level that comes next, not level 1.
+  useEffect(() => {
+    if (ready && phase === 'waiting') {
+      controllerRef.current?.prepareLevel(level)
+    }
+  }, [ready, phase, level])
 
   useEffect(() => {
     const canvas = controllerRef.current?.canvas
@@ -73,8 +98,23 @@ export function ZombieGamePage() {
     controllerRef.current?.canvas.focus()
   }
 
+  function finishRun(finishedPhase: GamePhase) {
+    setPhase(finishedPhase)
+    const nextLevel = LEVEL_NUMBERS.find((levelNumber) => levelNumber === level + 1)
+    if (finishedPhase === 'won' && nextLevel) {
+      setLevel(nextLevel)
+      setUnlockedLevel((current) => (nextLevel > current ? nextLevel : current))
+    }
+  }
+
+  function chooseLevel(chosenLevel: LevelNumber) {
+    setLevel(chosenLevel)
+    setPhase('waiting')
+  }
+
   function startRun() {
-    controllerRef.current?.startRun()
+    controllerRef.current?.startRun(level)
+    setLastPlayedLevel(level)
     setPaused(false)
     setPhase('playing')
     focusGame()
@@ -125,6 +165,11 @@ export function ZombieGamePage() {
   }
 
   const isRunOver = phase === 'won' || phase === 'lost'
+  const isSameLevel = level === lastPlayedLevel
+  const repeatOrContinueText = isSameLevel ? text.zombieGame.playAgain : text.zombieGame.nextLevel
+  const startText = isRunOver ? repeatOrContinueText : text.zombieGame.start
+  const levelText = text.zombieGame.levels[level]
+  const bossText = text.zombieGame.bosses[LEVELS[level].bossName]
 
   return (
     <>
@@ -144,9 +189,25 @@ export function ZombieGamePage() {
           {!playing && (
             <div className="game-overlay">
               <p role="status">{isRunOver && text.zombieGame[phase]}</p>
-              <button type="button" onClick={startRun} disabled={!ready}>
-                {isRunOver ? text.zombieGame.playAgain : text.zombieGame.start}
+              <p>{levelText}</p>
+              <p className="boss-hint">{bossText}</p>
+              <button type="button" className="start-button" onClick={startRun} disabled={!ready}>
+                {startText}
               </button>
+              <div className="level-buttons" role="group" aria-label={text.zombieGame.chooseLevel}>
+                {LEVEL_NUMBERS.map((levelNumber) => (
+                  <button
+                    key={levelNumber}
+                    type="button"
+                    aria-label={`${text.zombieGame.levelButton} ${levelNumber}`}
+                    aria-pressed={levelNumber === level}
+                    onClick={() => chooseLevel(levelNumber)}
+                    disabled={!ready || levelNumber > unlockedLevel}
+                  >
+                    {levelNumber}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>
