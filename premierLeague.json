@@ -2088,11 +2088,11 @@
    "strAwayTeam": "Leeds United",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "2",
+   "intAwayScore": "0",
+   "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "164",
@@ -2101,11 +2101,11 @@
    "strAwayTeam": "Sunderland",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "2",
+   "strStatus": "LIVE",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "165",
@@ -2114,11 +2114,11 @@
    "strAwayTeam": "Brighton and Hove Albion",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/xwwvyt1448811086.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "4",
+   "strStatus": "LIVE",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "167",
@@ -2127,11 +2127,11 @@
    "strAwayTeam": "Brentford",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/mdj1ey1634670785.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/grv1aw1546453779.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "0",
+   "strStatus": "LIVE",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "170",
@@ -2140,11 +2140,11 @@
    "strAwayTeam": "Bournemouth",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/y08nak1534071116.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "0",
+   "strStatus": "LIVE",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "166",
@@ -2157,7 +2157,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "169",
@@ -2170,7 +2170,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "162",
@@ -2183,7 +2183,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "168",
@@ -2196,7 +2196,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "163",
@@ -2209,7 +2209,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": ""
   },
   {
    "idEvent": "176",
