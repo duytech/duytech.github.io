@@ -9,6 +9,7 @@ import { NotFoundPage } from './notFound/NotFoundPage.tsx'
 import { PremierLeaguePage } from './premierLeague/PremierLeaguePage.tsx'
 import { SalaryPage } from './salary/SalaryPage.tsx'
 import { WeatherPage } from './weather/WeatherPage.tsx'
+import { ZombieGamePage } from './zombieGame/ZombieGamePage.tsx'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/weather" element={<WeatherPage />} />
           <Route path="/premier-league" element={<PremierLeaguePage />} />
           <Route path="/dario-game" element={<DarioGamePage />} />
+          <Route path="/zombie-game" element={<ZombieGamePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

@@ -213,7 +213,7 @@ export function DarioGamePage() {
     <>
       <h1>{text.darioGameTitle}</h1>
       <p>{text.darioGameIntro}</p>
-      <div className="dario-game">
+      <div className="game-page">
         <div className="game-frame">
           {/* Keyboards and screen readers cannot reach the buttons drawn in the canvas, so these stand in for them. */}
           <div className="game-buttons">

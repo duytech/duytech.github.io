@@ -289,6 +289,21 @@ const vi = {
     actions: { left: 'Sang trái', right: 'Sang phải', jump: 'Nhảy', fire: 'Bắn' },
     controlsHint: 'Phím ← → hoặc A D để chạy, Space để nhảy, X hoặc J để bắn khi có hoa. Bấm vào khung game nếu phím không ăn.',
   },
+
+  navZombieGame: 'Bắn zombie',
+  zombieGameToolDesc: 'Dẫn đội lính qua cầu, chọn cổng, bắn zombie và hạ boss.',
+  zombieGameTitle: 'Bắn zombie trên cầu',
+  zombieGameIntro: 'Đội lính tự bắn, bạn chỉ cần dẫn họ sang trái hoặc phải. Chọn cổng có lợi, bắn vỡ khối trụ để nhận thưởng rồi hạ boss.',
+  zombieGame: {
+    canvasLabel: 'Game bắn zombie: đội lính chạy trên cầu, bắn zombie và boss đang tiến tới',
+    start: 'Bắt đầu',
+    playAgain: 'Chơi lại',
+    pause: 'Tạm dừng',
+    resume: 'Tiếp tục',
+    won: 'Bạn đã hạ boss!',
+    lost: 'Đội lính đã thua!',
+    controlsHint: 'Kéo ngang trên game, hoặc dùng phím ← → hay A D. Bấm vào game nếu phím không phản hồi.',
+  },
 }
 
 // Typed from `vi`, so a missing or extra key is a compile error.
@@ -576,6 +591,21 @@ const en: typeof vi = {
     notForX: 'X may not accept this clip. Record in a recent Chrome, Edge or Safari to get an MP4 file.',
     actions: { left: 'Move left', right: 'Move right', jump: 'Jump', fire: 'Shoot' },
     controlsHint: '← → or A D to run, Space to jump, X or J to shoot with the flower. Click the game if the keys do not respond.',
+  },
+
+  navZombieGame: 'Zombie bridge',
+  zombieGameToolDesc: 'Lead a squad over a bridge, pick gates, shoot zombies and beat the boss.',
+  zombieGameTitle: 'Zombie bridge',
+  zombieGameIntro: 'The squad shoots by itself; you only move it left or right. Pick good gates, shoot down pillars for rewards, then beat the boss.',
+  zombieGame: {
+    canvasLabel: 'Zombie shooter game: a squad runs along a bridge and shoots the zombies and the boss coming at it',
+    start: 'Start',
+    playAgain: 'Play again',
+    pause: 'Pause',
+    resume: 'Resume',
+    won: 'You beat the boss!',
+    lost: 'The squad was defeated!',
+    controlsHint: 'Drag sideways on the game, or use ← → or A D. Click the game if the keys do not respond.',
   },
 }
 

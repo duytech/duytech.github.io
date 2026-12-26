@@ -31,6 +31,9 @@ export function HomePage() {
         <li>
           <Link to="/dario-game">{text.navDarioGame}</Link>: {text.darioGameToolDesc}
         </li>
+        <li>
+          <Link to="/zombie-game">{text.navZombieGame}</Link>: {text.zombieGameToolDesc}
+        </li>
       </ul>
     </>
   )
