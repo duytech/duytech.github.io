@@ -45,9 +45,12 @@ test('the answer stays hidden until the reader opens it', async ({ page }) => {
 
   await answerSummary.click()
   await expect(vietnameseFix).toBeVisible()
+  await expect(page.getByText('RTO: hệ thống được phép dừng tối đa bao lâu?')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'một unit of work' })).toContainText('Transaction 1: giữ hàng')
 
   await page.getByRole('button', { name: 'English' }).click()
   await expect(page.getByText('ack only after processing')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'one unit of work' })).toContainText('Transaction 1: reserve the stock')
 
   await page.goto('/spot-the-bug/report-worker')
   await expect(page.getByRole('heading', { level: 1, name: 'ReportWorker (C#)' })).toBeVisible()
