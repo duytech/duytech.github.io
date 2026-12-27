@@ -388,6 +388,33 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
               'Job nền gửi message và email.',
               'Thanh toán lỗi hoặc đơn hết hạn: hủy đơn, cộng lại kho (Saga). Trước khi hủy đơn hết hạn, hỏi lại cổng thanh toán; nếu đã trừ tiền thì chuyển đơn sang Paid.',
             ],
+            notes: [
+              {
+                description: 'Vì sao cần outbox? Không thể ghi vào database và RabbitMQ trong cùng một transaction. App chết ở giữa là dữ liệu lệch nhau. Lỗi này gọi là dual write, và thứ tự nào cũng sai:',
+                steps: [
+                  'Lưu đơn trước, gửi message sau: lưu xong thì app chết. Đơn đã Paid nhưng kho vận không biết, khách trả tiền mà không nhận được hàng.',
+                  'Gửi message trước, lưu đơn sau: gửi xong thì lưu lỗi. Kho giao hàng cho một đơn chưa được ghi nhận là đã thanh toán.',
+                  'try/catch cũng không cứu được, vì app đã chết thì không còn code nào chạy.',
+                ],
+              },
+              {
+                description: 'Outbox làm thế nào? Giống như viết việc cần làm vào sổ ngay khi nhận đơn, thay vì chỉ nhớ trong đầu:',
+                steps: [
+                  'Ghi message vào một bảng trong cùng database, cùng một SaveChanges với đơn hàng (transaction 2 trong ví dụ bên dưới), nên cả hai cùng thành công hoặc cùng thất bại.',
+                  'Job nền đọc bảng này, gửi sang RabbitMQ, được xác nhận rồi mới đánh dấu đã gửi. App chết thì message vẫn nằm trong database, lần sau job gửi tiếp.',
+                  'Lợi ích thêm: RabbitMQ hỏng thì khách vẫn đặt hàng được, message chờ trong bảng đến khi RabbitMQ chạy lại.',
+                ],
+              },
+              {
+                description: 'Cái giá phải trả:',
+                steps: [
+                  'Có thể gửi trùng: job gửi xong nhưng chết trước khi đánh dấu thì sẽ gửi lại. Bên nhận phải chống trùng, ví dụ theo orderId (mục 6).',
+                  'Trễ một chút, tùy job đọc bao lâu một lần.',
+                  'Thêm việc: phải có job nền và dọn message cũ.',
+                ],
+              },
+              { description: 'Khi nào không cần outbox? Khi mất message cũng không sao, ví dụ log hay thống kê lượt xem.' },
+            ],
           },
           {
             title: 'Timeout thanh toán thì retry 3 lần',
@@ -450,6 +477,7 @@ await db.SaveChangesAsync(ct);
 await tx.CommitAsync(ct);
 
 // Ngoài transaction: thanh toán, idempotency key = order.Id
+// Thanh toán thất bại: hủy đơn và cộng lại kho trong một transaction (Saga), không chạy transaction 2
 
 // Transaction 2: một SaveChanges là một transaction
 // Order có RowVersion: đơn vừa bị hủy thì báo DbUpdateConcurrencyException, chuyển sang hoàn tiền
@@ -492,6 +520,33 @@ await db.SaveChangesAsync(ct);`,
               'Transaction 2: change the order to Paid and save the warehouse message and the email to the outbox.',
               'A background job sends the message and the email.',
               'If the payment fails or the order expires: cancel the order and put the stock back (Saga). Before cancelling an expired order, check with the payment gateway; if the customer was charged, change the order to Paid.',
+            ],
+            notes: [
+              {
+                description: 'Why use an outbox? You cannot write to the database and RabbitMQ in the same transaction. If the app dies in between, the two no longer match. This is called a dual write, and either order is wrong:',
+                steps: [
+                  'Save the order first, then send the message: the app dies right after saving. The order is Paid but the warehouse does not know, so the customer paid and receives nothing.',
+                  'Send the message first, then save the order: the save fails after sending. The warehouse ships an order that was never recorded as paid.',
+                  'try/catch does not help either, because once the app is dead no code runs.',
+                ],
+              },
+              {
+                description: 'How does the outbox work? It is like writing a task in a notebook as soon as the order comes in, instead of only remembering it:',
+                steps: [
+                  'Write the message to a table in the same database, in the same SaveChanges as the order (transaction 2 in the example below), so both succeed or both fail.',
+                  'A background job reads this table, sends to RabbitMQ, and marks the message as sent only after RabbitMQ confirms it. If the app dies, the message is still in the database and the job sends it next time.',
+                  'Another benefit: if RabbitMQ is down, customers can still order. The messages wait in the table until RabbitMQ is back.',
+                ],
+              },
+              {
+                description: 'What it costs:',
+                steps: [
+                  'A message can be sent twice: if the job dies after sending but before marking it, it sends again. The receiver must ignore duplicates, for example by orderId (item 6).',
+                  'A small delay, depending on how often the job reads the table.',
+                  'More work: you need a background job, and you have to clean up old messages.',
+                ],
+              },
+              { description: 'When do you not need an outbox? When losing a message does not matter, for example logs or view counts.' },
             ],
           },
           {
@@ -555,6 +610,7 @@ await db.SaveChangesAsync(ct);
 await tx.CommitAsync(ct);
 
 // Outside any transaction: payment, idempotency key = order.Id
+// Payment failed: cancel the order and put the stock back in one transaction (Saga), and skip transaction 2
 
 // Transaction 2: one SaveChanges is one transaction
 // Order has a RowVersion: if it was just cancelled, this throws DbUpdateConcurrencyException, so refund instead
