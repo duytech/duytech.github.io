@@ -5,6 +5,8 @@
 
 body {
   margin: 0;
+  /* Long code names in the text would push the page past a small screen. */
+  overflow-wrap: break-word;
 }
 
 .site-header,
