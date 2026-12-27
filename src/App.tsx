@@ -10,6 +10,7 @@ import { LoanPage } from './loan/LoanPage.tsx'
 import { NotFoundPage } from './notFound/NotFoundPage.tsx'
 import { PremierLeaguePage } from './premierLeague/PremierLeaguePage.tsx'
 import { SalaryPage } from './salary/SalaryPage.tsx'
+import { QuestionPage } from './spotTheBug/QuestionPage.tsx'
 import { SpotTheBugPage } from './spotTheBug/SpotTheBugPage.tsx'
 import { WeatherPage } from './weather/WeatherPage.tsx'
 import { ZombieGamePage } from './zombieGame/ZombieGamePage.tsx'
@@ -30,6 +31,7 @@ function App() {
           <Route path="/dario-game" element={<DarioGamePage />} />
           <Route path="/zombie-game" element={<ZombieGamePage />} />
           <Route path="/spot-the-bug" element={<SpotTheBugPage />} />
+          <Route path="/spot-the-bug/:questionId" element={<QuestionPage />} />
           <Route path="/coding-advanced" element={<CodingAdvancedPage />} />
           <Route path="/coding-advanced/concurrency-parallelism-async" element={<ConcurrencyBasicsPage />} />
           <Route path="*" element={<NotFoundPage />} />
