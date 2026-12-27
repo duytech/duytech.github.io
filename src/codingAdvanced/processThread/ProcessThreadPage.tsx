@@ -5,7 +5,7 @@ import { processCode, sharedMemoryReaderCode, sharedMemoryWriterCode, threadCode
 import { MemoryDiagram } from './MemoryDiagram.tsx'
 
 export function ProcessThreadPage() {
-  const { processThread: text, concurrencyBasics } = useText()
+  const { processThread: text, taskLesson } = useText()
 
   return (
     <>
@@ -80,7 +80,7 @@ export function ProcessThreadPage() {
         <p>{text.browserSummary}</p>
       </section>
       <p>
-        {text.nextLesson}: <Link to="/coding-advanced/concurrency-parallelism-async">{concurrencyBasics.title}</Link>
+        {text.nextLesson}: <Link to="/coding-advanced/task">{taskLesson.title}</Link>
       </p>
     </>
   )
