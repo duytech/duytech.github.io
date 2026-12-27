@@ -1,4 +1,4 @@
-import { CodeBlock } from './CodeBlock.tsx'
+import { CodeBlock } from '../components/CodeBlock.tsx'
 import { questions } from './questions.ts'
 import { useLang, useText } from '../i18n.ts'
 

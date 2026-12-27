@@ -5,7 +5,7 @@ import darkTheme from 'shiki/themes/dark-plus.mjs'
 import lightTheme from 'shiki/themes/light-plus.mjs'
 
 const highlighter = createHighlighterCoreSync({
-  // Only the languages the questions use, to keep the download small.
+  // Only the languages the pages use, to keep the download small.
   langs: [csharp],
   themes: [lightTheme, darkTheme],
   engine: createJavaScriptRegexEngine(),

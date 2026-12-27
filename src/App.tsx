@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router'
 import { CagrPage } from './cagr/CagrPage.tsx'
+import { CodingAdvancedPage } from './codingAdvanced/CodingAdvancedPage.tsx'
+import { ConcurrencyBasicsPage } from './codingAdvanced/concurrencyBasics/ConcurrencyBasicsPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
 import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
@@ -28,6 +30,8 @@ function App() {
           <Route path="/dario-game" element={<DarioGamePage />} />
           <Route path="/zombie-game" element={<ZombieGamePage />} />
           <Route path="/spot-the-bug" element={<SpotTheBugPage />} />
+          <Route path="/coding-advanced" element={<CodingAdvancedPage />} />
+          <Route path="/coding-advanced/concurrency-parallelism-async" element={<ConcurrencyBasicsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

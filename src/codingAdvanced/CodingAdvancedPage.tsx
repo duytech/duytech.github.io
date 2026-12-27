@@ -1,0 +1,18 @@
+import { Link } from 'react-router'
+import { useText } from '../i18n.ts'
+
+export function CodingAdvancedPage() {
+  const text = useText()
+
+  return (
+    <>
+      <h1>{text.navCodingAdvanced}</h1>
+      <p>{text.codingAdvancedIntro}</p>
+      <ol>
+        <li>
+          <Link to="/coding-advanced/concurrency-parallelism-async">{text.concurrencyBasics.title}</Link>: {text.concurrencyBasics.description}
+        </li>
+      </ol>
+    </>
+  )
+}
