@@ -296,6 +296,10 @@ const vi = {
   questionContextHeading: 'Bối cảnh',
   questionDesignHeading: 'Mô tả thiết kế',
   questionHintsHeading: 'Câu hỏi gợi ý',
+  questionAnswerSummary: 'Xem đáp án',
+  questionConsequenceLabel: 'Hậu quả',
+  questionFixLabel: 'Sửa',
+  questionPriorityHeading: 'Chỉ được sửa 2 thứ trước giờ sale',
   questionCodeLabel: 'Code',
 
   navCodingAdvanced: 'Coding nâng cao',
@@ -657,6 +661,10 @@ const en: typeof vi = {
   questionContextHeading: 'Context',
   questionDesignHeading: 'Design description',
   questionHintsHeading: 'Questions to ask yourself',
+  questionAnswerSummary: 'Show the answer',
+  questionConsequenceLabel: 'Consequence',
+  questionFixLabel: 'Fix',
+  questionPriorityHeading: 'If you can fix only 2 things before the sale',
   questionCodeLabel: 'Code',
 
   navCodingAdvanced: 'Coding advanced',

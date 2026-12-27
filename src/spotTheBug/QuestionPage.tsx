@@ -15,6 +15,7 @@ export function QuestionPage() {
   }
 
   const code = typeof question.code === 'string' ? question.code : question.code[lang]
+  const answer = question.answer?.[lang]
 
   return (
     <>
@@ -55,6 +56,33 @@ export function QuestionPage() {
             ))}
           </ul>
         </>
+      )}
+      {answer && (
+        <details>
+          <summary>{text.questionAnswerSummary}</summary>
+          <ol>
+            {answer.problems.map((problem) => (
+              <li key={problem.title}>
+                <strong>{problem.title}</strong>
+                <ul>
+                  <li>{text.questionConsequenceLabel}: {problem.consequence}</li>
+                  <li>
+                    {text.questionFixLabel}: {problem.fix}
+                    {problem.fixSteps && (
+                      <ol>
+                        {problem.fixSteps.map((fixStep) => (
+                          <li key={fixStep}>{fixStep}</li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <h2>{text.questionPriorityHeading}</h2>
+          <p>{answer.priority}</p>
+        </details>
       )}
     </>
   )
