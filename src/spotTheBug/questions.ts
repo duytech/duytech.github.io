@@ -1,16 +1,22 @@
 import type { Lang } from '../i18n.ts'
 
+interface DesignPoint {
+  description: string
+  steps?: string[]
+}
+
 export interface Question {
   id: string
   title: string
   prompt: Record<Lang, string>
   context: Record<Lang, string[]>
+  design?: Record<Lang, DesignPoint[]>
   hints?: Record<Lang, string[]>
   language: string
-  code: string
+  code: string | Record<Lang, string>
 }
 
-// The bugs in the code are the exercise: do not fix them or point them out here.
+// The bugs in the code and designs are the exercise: do not fix them or point them out here.
 export const questions: Question[] = [
   {
     id: 'order-service',
@@ -234,5 +240,102 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
         _limit.Release();
     }
 }`,
+  },
+  {
+    id: 'flash-sale-design',
+    title: 'Flash sale (System design)',
+    prompt: {
+      vi: 'Đây là hệ thống bán hàng có ít nhất 8 vấn đề. Bạn đóng vai senior đang review thiết kế này. Với mỗi vấn đề, bạn nêu 3 ý ngắn: sai ở đâu, hậu quả thực tế (ví dụ khách bị gì, công ty mất gì) và cách sửa.',
+      en: 'This sales system has at least 8 problems. You are the senior engineer reviewing the design. For each problem, give 3 short points: what is wrong, the real consequence (for example what happens to the customer, what the company loses) and how to fix it.',
+    },
+    context: {
+      vi: ['Flash sale lúc 12h trưa, 10.000 người cùng mua 500 điện thoại'],
+      en: ['Flash sale at 12 noon, 10,000 people trying to buy 500 phones at the same time'],
+    },
+    language: 'text',
+    code: {
+      vi: `        Khách hàng
+            |
+      Load Balancer
+     (round-robin)
+            |
+     API x 4 server
+      |     |     |
+      |     |     +--> Cổng thanh toán
+      |     |
+      |     +--> RabbitMQ --> Kho vận
+      |
+  SQL Server (1 máy)
+      |
+  Báo cáo doanh thu`,
+      en: `        Customers
+            |
+      Load Balancer
+     (round-robin)
+            |
+     API x 4 servers
+      |     |     |
+      |     |     +--> Payment gateway
+      |     |
+      |     +--> RabbitMQ --> Warehouse
+      |
+  SQL Server (1 machine)
+      |
+  Revenue report`,
+    },
+    design: {
+      vi: [
+        { description: 'Giỏ hàng lưu trong RAM của từng API server.' },
+        { description: 'Ảnh sản phẩm admin upload được lưu vào ổ đĩa của server nhận request.' },
+        { description: 'Thông tin sản phẩm, gồm cả số tồn kho, được cache bằng IMemoryCache trong 10 phút.' },
+        {
+          description: 'Khi khách bấm "Đặt hàng", API làm lần lượt trong một request:',
+          steps: [
+            'Đọc tồn kho, nếu lớn hơn 0 thì đi tiếp',
+            'Gọi cổng thanh toán, mất 2–5 giây',
+            'Trừ tồn kho và lưu đơn vào SQL Server',
+            'Gửi message sang RabbitMQ cho kho vận',
+            'Gửi email xác nhận, rồi mới trả kết quả',
+          ],
+        },
+        { description: 'Gọi thanh toán bị timeout thì tự động thử lại 3 lần.' },
+        { description: 'Service kho vận xác nhận (ack) message ngay khi nhận, rồi mới xử lý.' },
+        { description: 'Phòng kế toán chạy báo cáo doanh thu cả năm trực tiếp trên SQL Server này, bất kỳ lúc nào.' },
+      ],
+      en: [
+        { description: 'The shopping cart is kept in the RAM of each API server.' },
+        { description: 'Product images uploaded by admins are saved to the disk of the server that gets the request.' },
+        { description: 'Product information, including the stock count, is cached with IMemoryCache for 10 minutes.' },
+        {
+          description: 'When the customer clicks "Place order", the API does these steps in order, in one request:',
+          steps: [
+            'Read the stock count, and continue if it is greater than 0',
+            'Call the payment gateway, which takes 2–5 seconds',
+            'Reduce the stock count and save the order to SQL Server',
+            'Send a message to RabbitMQ for the warehouse',
+            'Send the confirmation email, and only then return the result',
+          ],
+        },
+        { description: 'When the payment call times out, it is retried automatically 3 times.' },
+        { description: 'The warehouse service acknowledges (acks) a message as soon as it arrives, and only then processes it.' },
+        { description: 'The accounting team runs the full-year revenue report directly on this SQL Server, at any time.' },
+      ],
+    },
+    hints: {
+      vi: [
+        'Request thứ hai của khách rơi vào server khác thì sao?',
+        'Còn 1 điện thoại, 100 người cùng bấm mua thì sao?',
+        'App chết giữa hai bước bất kỳ trong mục 4 thì dữ liệu ra sao?',
+        'Máy nào hỏng thì cả hệ thống dừng?',
+        'Câu thêm điểm: nếu chỉ được sửa 2 thứ trước giờ flash sale, bạn chọn gì và vì sao? Người phỏng vấn senior rất thích hỏi về cách ưu tiên.',
+      ],
+      en: [
+        'What if the customer\'s second request goes to a different server?',
+        'What if 1 phone is left and 100 people click buy at the same time?',
+        'What state is the data in if the app dies between any two steps of item 4?',
+        'Which machine stops the whole system when it fails?',
+        'Bonus: if you could fix only 2 things before the flash sale starts, which would you choose and why? Senior interviewers love to ask how you prioritize.',
+      ],
+    },
   },
 ]

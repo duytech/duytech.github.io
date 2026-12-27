@@ -294,6 +294,7 @@ const vi = {
   spotTheBugToolDesc: 'Luyện đọc code và tự tìm bug.',
   spotTheBugTitle: 'Luyện tìm bug trong code',
   questionContextHeading: 'Bối cảnh',
+  questionDesignHeading: 'Mô tả thiết kế',
   questionHintsHeading: 'Câu hỏi gợi ý',
   questionCodeLabel: 'Code',
 
@@ -654,6 +655,7 @@ const en: typeof vi = {
   spotTheBugToolDesc: 'Practice reading code and finding the bugs yourself.',
   spotTheBugTitle: 'Spot the bug',
   questionContextHeading: 'Context',
+  questionDesignHeading: 'Design description',
   questionHintsHeading: 'Questions to ask yourself',
   questionCodeLabel: 'Code',
 

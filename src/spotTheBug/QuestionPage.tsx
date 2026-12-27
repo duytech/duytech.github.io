@@ -14,6 +14,8 @@ export function QuestionPage() {
     return <NotFoundPage />
   }
 
+  const code = typeof question.code === 'string' ? question.code : question.code[lang]
+
   return (
     <>
       <h1>{question.title}</h1>
@@ -24,7 +26,26 @@ export function QuestionPage() {
           <li key={contextLine}>{contextLine}</li>
         ))}
       </ul>
-      <CodeBlock label={`${text.questionCodeLabel}: ${question.title}`} language={question.language} code={question.code} />
+      <CodeBlock label={`${text.questionCodeLabel}: ${question.title}`} language={question.language} code={code} />
+      {question.design && (
+        <>
+          <h2>{text.questionDesignHeading}</h2>
+          <ol>
+            {question.design[lang].map((designPoint) => (
+              <li key={designPoint.description}>
+                {designPoint.description}
+                {designPoint.steps && (
+                  <ul>
+                    {designPoint.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
       {question.hints && (
         <>
           <h2>{text.questionHintsHeading}</h2>

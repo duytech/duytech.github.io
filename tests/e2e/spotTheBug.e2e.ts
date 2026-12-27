@@ -22,6 +22,19 @@ test('hints show only for a question that has them', async ({ page }) => {
   await expect(hintsHeading).toHaveCount(0)
 })
 
+test('a design question shows its diagram and description in the chosen language', async ({ page }) => {
+  const diagram = page.getByRole('region', { name: 'Flash sale' })
+
+  await page.goto('/spot-the-bug/flash-sale-design')
+  await expect(diagram).toContainText('Cổng thanh toán')
+  await expect(page.getByRole('heading', { name: 'Mô tả thiết kế' })).toBeVisible()
+  await expect(page.getByText('Gọi cổng thanh toán, mất 2–5 giây')).toBeVisible()
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(diagram).toContainText('Payment gateway')
+  await expect(page.getByText('Call the payment gateway, which takes 2–5 seconds')).toBeVisible()
+})
+
 test('an unknown question shows the not found page', async ({ page }) => {
   await page.goto('/spot-the-bug/no-such-question')
   await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible()
