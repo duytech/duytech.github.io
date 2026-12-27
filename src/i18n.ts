@@ -313,6 +313,7 @@ const vi = {
     timeUnits: 'đơn vị thời gian',
     exampleLabel: 'Ví dụ',
     toolsLabel: 'Công cụ trong .NET',
+    threadNote: 'Concurrency là khái niệm, nhưng thread không đồng nghĩa với song song.',
     threadHeading: 'Dùng thread có phải là chạy song song không?',
     threadIntro: 'Không hẳn. Thread chỉ là công cụ để nói với hệ điều hành rằng đây là các việc độc lập, hãy cho chúng cùng tiến triển. Cùng một đoạn code thread ở phần Concurrency, kết quả tùy vào máy chạy:',
     threadCases: [
@@ -671,6 +672,7 @@ const en: typeof vi = {
     timeUnits: 'time units',
     exampleLabel: 'Example',
     toolsLabel: '.NET tools',
+    threadNote: 'Concurrency is a concept, but using threads does not mean running in parallel.',
     threadHeading: 'Do threads always run in parallel?',
     threadIntro: 'Not always. A thread is only a tool to tell the operating system that these tasks are independent and should all make progress. The same thread code from the Concurrency section gives a different result on each machine:',
     threadCases: [

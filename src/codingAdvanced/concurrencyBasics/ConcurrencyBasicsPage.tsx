@@ -29,6 +29,8 @@ export function ConcurrencyBasicsPage() {
           <p>{concept.codeNote[lang]}</p>
           {concept.scenarioId === 'concurrent' && (
             <p>
+              {text.threadNote}
+              <br />
               <a href="#threads-and-parallelism">{text.threadHeading}</a>
             </p>
           )}
