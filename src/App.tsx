@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router'
 import { CagrPage } from './cagr/CagrPage.tsx'
 import { CodingAdvancedPage } from './codingAdvanced/CodingAdvancedPage.tsx'
+import { MultithreadingPage } from './codingAdvanced/multithreading/MultithreadingPage.tsx'
 import { ConcurrencyBasicsPage } from './codingAdvanced/concurrencyBasics/ConcurrencyBasicsPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
 import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
@@ -34,6 +35,7 @@ function App() {
           <Route path="/spot-the-bug/:questionId" element={<QuestionPage />} />
           <Route path="/coding-advanced" element={<CodingAdvancedPage />} />
           <Route path="/coding-advanced/concurrency-parallelism-async" element={<ConcurrencyBasicsPage />} />
+          <Route path="/coding-advanced/multithreading" element={<MultithreadingPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

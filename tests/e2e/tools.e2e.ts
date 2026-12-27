@@ -170,6 +170,31 @@ test('The concurrency lesson runs the chosen scenario', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Simulation' }).getByText('Total: 4 time units')).toBeVisible()
 })
 
+test('The multithreading lesson links each output to its code line', async ({ page }) => {
+  await page.goto('/coding-advanced')
+  await page.getByRole('link', { name: 'Lập trình multi-thread' }).click()
+  const walkthrough = page.getByRole('group', { name: 'Mô phỏng: AutoResetEvent' })
+  const firstOutput = walkthrough.getByRole('button', { name: 'Set() call 1' })
+  const mainThreadLine = walkthrough.locator('.walkthrough-code [data-thread="main"]')
+  await expect(firstOutput).toBeHidden()
+
+  await walkthrough.getByRole('button', { name: 'Chạy' }).click()
+  await expect(walkthrough.getByText('Bước 2/11')).toBeVisible()
+  await walkthrough.getByRole('button', { name: 'Tạm dừng' }).click()
+  await walkthrough.getByRole('button', { name: 'Bước sau' }).click()
+  await expect(firstOutput).toContainText('dòng 13')
+  await expect(mainThreadLine).toContainText('Console.WriteLine')
+
+  await walkthrough.getByRole('button', { name: 'Bước sau' }).click()
+  await expect(mainThreadLine).toContainText('turnstile.Set()')
+  await firstOutput.click()
+  await expect(walkthrough.getByText('Bước 3/11')).toBeVisible()
+  await expect(mainThreadLine).toContainText('Console.WriteLine')
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByRole('group', { name: 'Simulation: AutoResetEvent' }).getByText('Step 3/11')).toBeVisible()
+})
+
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],

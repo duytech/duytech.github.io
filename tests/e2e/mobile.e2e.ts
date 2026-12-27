@@ -17,6 +17,12 @@ for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calcul
   })
 }
 
+test('/coding-advanced/multithreading fits the screen', async ({ page }) => {
+  await page.goto('/coding-advanced/multithreading')
+  await expect(page.locator('.walkthrough')).toHaveCount(2)
+  await expectNoHorizontalScroll(page)
+})
+
 test('/dario-game never gets wider than the screen while the game loads', async ({ page }) => {
   await page.addInitScript(() => {
     const contentWidths: number[] = []

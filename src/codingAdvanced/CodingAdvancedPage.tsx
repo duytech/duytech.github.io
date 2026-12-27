@@ -12,6 +12,9 @@ export function CodingAdvancedPage() {
         <li>
           <Link to="/coding-advanced/concurrency-parallelism-async">{text.concurrencyBasics.title}</Link>: {text.concurrencyBasics.description}
         </li>
+        <li>
+          <Link to="/coding-advanced/multithreading">{text.multithreading.title}</Link>: {text.multithreading.description}
+        </li>
       </ol>
     </>
   )
