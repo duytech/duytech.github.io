@@ -10,6 +10,9 @@ export function CodingAdvancedPage() {
       <p>{text.codingAdvancedIntro}</p>
       <ol>
         <li>
+          <Link to="/coding-advanced/process-thread">{text.processThread.title}</Link>: {text.processThread.description}
+        </li>
+        <li>
           <Link to="/coding-advanced/concurrency-parallelism-async">{text.concurrencyBasics.title}</Link>: {text.concurrencyBasics.description}
         </li>
       </ol>
