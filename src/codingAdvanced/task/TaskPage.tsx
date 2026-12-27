@@ -36,6 +36,41 @@ export function TaskPage() {
           </table>
         </div>
       </section>
+      <section>
+        <h2>{text.osHeading}</h2>
+        <p>{text.osIntro}</p>
+        <div className="table-scroll">
+          <table className="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">{text.layerLabel}</th>
+                <th scope="col">{text.layerContentLabel}</th>
+                <th scope="col">{text.layerManagerLabel}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {text.layers.map((layer) => (
+                <tr key={layer.name}>
+                  <th scope="row">{layer.name}</th>
+                  <td>{layer.content}</td>
+                  <td>{layer.manager}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>{text.runningHeading}</h3>
+        <ul>
+          {text.runningCases.map((runningCase) => (
+            <li key={runningCase.name}>
+              <strong>{runningCase.name}</strong>: {runningCase.detail}
+            </li>
+          ))}
+        </ul>
+        <p>{text.lightweightNote}</p>
+        <p>{text.sameNameNote}</p>
+        <p>{text.otherLanguagesNote}</p>
+      </section>
       {taskExamples.map((example) => (
         <section key={example.id}>
           <h2>{example.title[lang]}</h2>
