@@ -144,14 +144,17 @@ main {
   width: auto;
 }
 
-.date-shortcuts {
+.date-shortcuts,
+.scenario-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 4px;
 }
 
-.date-shortcuts button {
+.date-shortcuts button,
+.scenario-buttons button,
+.run-button {
   font: inherit;
   font-size: 0.85rem;
   padding: 4px 10px;
@@ -162,7 +165,8 @@ main {
   cursor: pointer;
 }
 
-.date-shortcuts button[aria-pressed='true'] {
+.date-shortcuts button[aria-pressed='true'],
+.scenario-buttons button[aria-pressed='true'] {
   border-color: currentColor;
   font-weight: 600;
 }
@@ -283,6 +287,93 @@ main {
   border-radius: 6px;
   font-size: 0.85rem;
   line-height: 1.5;
+}
+
+.scenario-buttons {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.simulation .run-button {
+  margin-top: 8px;
+  padding: 8px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.timeline {
+  margin: 16px 0;
+}
+
+.timeline-lanes {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.timeline-lane {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.timeline-track {
+  position: relative;
+  height: 32px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.timeline-segment {
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 1px solid Canvas;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+}
+
+.timeline-segment[data-task='A'] {
+  background: #1d4ed8;
+}
+
+.timeline-segment[data-task='B'] {
+  background: #b45309;
+}
+
+.timeline-segment[data-task='C'] {
+  background: #15803d;
+}
+
+.timeline-segment[data-kind='wait'] {
+  border: 2px dashed currentColor;
+  background: none;
+  color: inherit;
+}
+
+/* Every track is equally wide, so one duration gives every scenario the same speed. */
+.timeline-track.playing {
+  animation: reveal-timeline 6s linear;
+}
+
+@keyframes reveal-timeline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* One time unit appears at a time instead of sliding, so the run button still does something. */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-track.playing {
+    animation-timing-function: steps(12);
+  }
 }
 
 .game-page {

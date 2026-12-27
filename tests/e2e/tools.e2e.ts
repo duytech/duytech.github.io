@@ -145,6 +145,30 @@ test('Spot the bug shows the question in the chosen language', async ({ page }) 
   await expect(page.getByText('Many requests run at the same time')).toBeVisible()
 })
 
+test('The concurrency lesson runs the chosen scenario', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('navigation').getByRole('link', { name: 'Coding nâng cao' }).click()
+  await page.getByRole('link', { name: 'Concurrency, Parallelism và Asynchronous' }).click()
+  const simulation = page.getByRole('region', { name: 'Mô phỏng' })
+  await expect(simulation.getByText('Tổng: 12 đơn vị thời gian')).toBeVisible()
+
+  await simulation.getByRole('button', { name: 'Parallelism' }).click()
+  await expect(simulation.getByText('Tổng: 4 đơn vị thời gian')).toBeVisible()
+  await expect(simulation.locator('.playing')).toHaveCount(0)
+  await simulation.getByRole('button', { name: 'Chạy' }).click()
+  await expect(simulation.locator('.playing')).toHaveCount(3)
+
+  const threadQuestion = 'Dùng thread có phải là chạy song song không?'
+  const threadHeading = page.getByRole('heading', { name: threadQuestion })
+  await expect(threadHeading).not.toBeInViewport()
+  await page.getByRole('link', { name: threadQuestion }).click()
+  await expect(threadHeading).toBeInViewport()
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(simulation).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Simulation' }).getByText('Total: 4 time units')).toBeVisible()
+})
+
 for (const [path, hint] of [
   ['/salary-calculator', 'Nhập lương Gross để xem kết quả.'],
   ['/loan-calculator', 'Nhập số tiền vay, lãi suất và thời gian vay để xem kết quả.'],

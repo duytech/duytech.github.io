@@ -20,6 +20,7 @@ export function Header() {
         <NavLink to="/dario-game">{text.navDarioGame}</NavLink>
         <NavLink to="/zombie-game">{text.navZombieGame}</NavLink>
         <NavLink to="/spot-the-bug">{text.navSpotTheBug}</NavLink>
+        <NavLink to="/coding-advanced">{text.navCodingAdvanced}</NavLink>
       </nav>
       <LanguageSwitcher />
     </header>
