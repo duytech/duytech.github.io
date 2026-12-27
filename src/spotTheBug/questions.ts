@@ -5,6 +5,7 @@ export interface Question {
   title: string
   prompt: Record<Lang, string>
   context: Record<Lang, string[]>
+  hints?: Record<Lang, string[]>
   language: string
   code: string
 }
@@ -159,5 +160,79 @@ public class ReportWorker : BackgroundService
 }
 
 public record CustomerReport(int CustomerId, string Name, decimal Total);`,
+  },
+  {
+    id: 'email-worker',
+    title: 'EmailWorker (C#)',
+    prompt: {
+      vi: 'API đăng ký tài khoản đẩy email vào hàng đợi, worker gửi nền, tối đa 5 email cùng lúc. Code compile được nhưng có ít nhất 6 lỗi:',
+      en: 'The sign-up API puts emails in a queue and a background worker sends them, at most 5 at the same time. The code compiles but has at least 6 bugs:',
+    },
+    context: {
+      vi: [
+        '.NET 8, nhiều request gọi queue.Enqueue(...) cùng lúc',
+        'SmtpEmailSender được tiêm AppDbContext để lưu lịch sử gửi',
+        'SMTP server thỉnh thoảng lỗi',
+      ],
+      en: [
+        '.NET 8, many requests call queue.Enqueue(...) at the same time',
+        'SmtpEmailSender gets AppDbContext injected to save the sending history',
+        'The SMTP server fails from time to time',
+      ],
+    },
+    hints: {
+      vi: [
+        'Object nào đang bị nhiều thread cùng sửa?',
+        'Hàng đợi rỗng thì vòng while làm gì, CPU ra sao?',
+        'Gửi lỗi 5 lần thì _limit còn mấy chỗ?',
+        'Câu thêm điểm, dạng system design hay gặp ở vòng senior: app restart khi hàng đợi còn 200 email thì sao, và bạn thiết kế lại thế nào? Gợi ý: hàng đợi này đang nằm ở đâu?',
+      ],
+      en: [
+        'Which object is being changed by many threads at once?',
+        'What does the while loop do when the queue is empty, and what happens to the CPU?',
+        'After 5 failed sends, how many slots does _limit have left?',
+        'Bonus, a system design question common in senior interviews: what happens if the app restarts with 200 emails still in the queue, and how would you redesign it? Hint: where does this queue live?',
+      ],
+    },
+    language: 'csharp',
+    code: `// Program.cs
+builder.Services.AddSingleton<EmailQueue>();
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
+builder.Services.AddHostedService<EmailWorker>();
+
+public record EmailJob(string To, string Subject, string Body);
+
+public class EmailQueue
+{
+    private readonly Queue<EmailJob> _jobs = new();
+    public int SentCount;
+
+    public void Enqueue(EmailJob job) => _jobs.Enqueue(job);
+    public bool TryDequeue(out EmailJob? job) => _jobs.TryDequeue(out job);
+}
+
+public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundService
+{
+    private readonly SemaphoreSlim _limit = new(5);
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            if (!queue.TryDequeue(out var job))
+                continue;
+
+            await _limit.WaitAsync(stoppingToken);
+            _ = SendAsync(job!);
+        }
+    }
+
+    private async Task SendAsync(EmailJob job)
+    {
+        await sender.SendAsync(job.To, job.Subject, job.Body);
+        queue.SentCount++;
+        _limit.Release();
+    }
+}`,
   },
 ]
