@@ -1,8 +1,29 @@
 import type { Lang } from '../i18n.ts'
 
-interface DesignPoint {
+export interface Point {
   description: string
   steps?: string[]
+}
+
+interface AnswerProblem {
+  title: string
+  consequence: string
+  fix: string
+  fixSteps?: string[]
+  notes?: Point[]
+}
+
+interface AnswerExample {
+  title: string
+  introduction: string
+  code: string
+  notes: string[]
+}
+
+interface Answer {
+  problems: AnswerProblem[]
+  example: AnswerExample
+  priority: string
 }
 
 export interface Question {
@@ -10,13 +31,14 @@ export interface Question {
   title: string
   prompt: Record<Lang, string>
   context: Record<Lang, string[]>
-  design?: Record<Lang, DesignPoint[]>
+  design?: Record<Lang, Point[]>
   hints?: Record<Lang, string[]>
+  answer?: Record<Lang, Answer>
   language: string
   code: string | Record<Lang, string>
 }
 
-// The bugs in the code and designs are the exercise: do not fix them or point them out here.
+// The bugs in the code and designs are the exercise: do not fix them, and explain them only in `answer`.
 export const questions: Question[] = [
   {
     id: 'order-service',
@@ -336,6 +358,214 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
         'Which machine stops the whole system when it fails?',
         'Bonus: if you could fix only 2 things before the flash sale starts, which would you choose and why? Senior interviewers love to ask how you prioritize.',
       ],
+    },
+    answer: {
+      vi: {
+        problems: [
+          {
+            title: 'Giỏ hàng trong RAM của từng server',
+            consequence: 'request sau rơi vào server khác thì giỏ trống, restart là mất hết.',
+            fix: 'lưu vào database hoặc Redis.',
+          },
+          {
+            title: 'Ảnh lưu ở ổ đĩa từng server',
+            consequence: 'server khác không có file, ảnh lúc hiện lúc không.',
+            fix: 'lưu file trên S3, database chỉ giữ đường dẫn.',
+          },
+          {
+            title: 'Tồn kho cache 10 phút',
+            consequence: 'hết hàng vẫn hiện còn, mỗi server hiện một số khác nhau.',
+            fix: 'chỉ cache tên, mô tả. Quyết định còn hàng dựa vào database.',
+          },
+          {
+            title: 'Đặt hàng làm mọi thứ trong một request',
+            consequence: 'bán quá số lượng, khách chờ lâu, app chết giữa chừng thì đã trừ tiền mà không có đơn.',
+            fix: 'tách thành các bước:',
+            fixSteps: [
+              'Transaction 1: trừ kho bằng UPDATE ... WHERE Stock >= qty, tạo đơn Pending.',
+              'Gọi thanh toán, nằm ngoài transaction.',
+              'Transaction 2: đổi đơn sang Paid, lưu message kho vận và email vào outbox.',
+              'Job nền gửi message và email.',
+              'Thanh toán lỗi hoặc đơn hết hạn: hủy đơn, cộng lại kho (Saga). Trước khi hủy đơn hết hạn, hỏi lại cổng thanh toán; nếu đã trừ tiền thì chuyển đơn sang Paid.',
+            ],
+          },
+          {
+            title: 'Timeout thanh toán thì retry 3 lần',
+            consequence: 'khách có thể bị trừ tiền nhiều lần.',
+            fix: 'chỉ retry khi có idempotency key. Nếu không, hỏi lại trạng thái giao dịch hoặc chờ webhook.',
+          },
+          {
+            title: 'Kho vận ack trước khi xử lý',
+            consequence: 'service chết là mất message, khách trả tiền mà không được giao hàng.',
+            fix: 'xử lý xong mới ack, và chống xử lý trùng theo orderId.',
+          },
+          {
+            title: 'Báo cáo chạy trên database bán hàng',
+            consequence: 'query nặng làm chậm hoặc khóa việc đặt hàng.',
+            fix: 'chạy nền trên read replica, xong thì gửi email.',
+          },
+          {
+            title: 'Chỉ có một SQL Server',
+            consequence: 'SQL Server là điểm chết duy nhất (Single Point of Failure), máy hỏng là cả hệ thống dừng. Backup chưa giải quyết được việc này.',
+            fix: 'dùng Always On Availability Groups:',
+            fixSteps: [
+              'Replica đồng bộ, tự động failover: dùng khi máy chính hỏng.',
+              'Replica chỉ đọc: cho kế toán chạy báo cáo, giải quyết luôn mục 7.',
+            ],
+            notes: [
+              {
+                description: 'Backup và replica khác nhau:',
+                steps: [
+                  'Backup cứu dữ liệu. Server hỏng lúc 12h, restore có thể mất hàng giờ, và mất luôn các đơn phát sinh sau bản backup cuối. Flash sale coi như xong.',
+                  'Replica có failover giữ hệ thống chạy tiếp. Một máy phụ luôn có dữ liệu mới, máy chính hỏng thì nó lên thay, thường trong vài chục giây.',
+                ],
+              },
+              { description: 'Vẫn cần backup, vì replica sao chép cả lỗi. Ai đó chạy nhầm DELETE thiếu WHERE thì replica cũng mất dữ liệu ngay, chỉ backup mới cứu được.' },
+              {
+                description: 'Hai thuật ngữ nên dùng khi phỏng vấn. Hãy hỏi hai con số này trước khi chọn giải pháp, người phỏng vấn thích điều đó hơn là nói ngay tên công nghệ:',
+                steps: [
+                  'RTO: hệ thống được phép dừng tối đa bao lâu?',
+                  'RPO: được phép mất tối đa bao nhiêu phút dữ liệu?',
+                ],
+              },
+              { description: 'Trong sơ đồ, load balancer và RabbitMQ cũng chỉ có một, nên cũng cần chạy nhiều node.' },
+            ],
+          },
+        ],
+        example: {
+          title: 'Gói tất cả thành một unit of work?',
+          introduction: 'Không được, vì không thể rollback cổng thanh toán. Hãy chia thành 2 transaction ngắn, thanh toán nằm giữa:',
+          code: `// Transaction 1: giữ hàng
+await using var tx = await db.Database.BeginTransactionAsync(ct);
+
+var updated = await db.Products
+    .Where(p => p.Id == productId && p.Stock >= qty)
+    .ExecuteUpdateAsync(s =>
+        s.SetProperty(p => p.Stock, p => p.Stock - qty), ct);
+
+if (updated == 0) return OrderResult.SoldOut;
+
+db.Orders.Add(order); // Status = Pending, hết hạn sau 10 phút
+await db.SaveChangesAsync(ct);
+await tx.CommitAsync(ct);
+
+// Ngoài transaction: thanh toán, idempotency key = order.Id
+
+// Transaction 2: một SaveChanges là một transaction
+order.Status = OrderStatus.Paid;
+db.OutboxMessages.Add(shippingMessage);
+db.EmailJobs.Add(confirmationEmail);
+await db.SaveChangesAsync(ct);`,
+          notes: [
+            'Một job nền đọc OutboxMessages rồi gửi sang RabbitMQ.',
+            'Nếu thanh toán thất bại hoặc đơn hết hạn, chạy bước bù: hủy đơn và cộng lại kho. Nếu tiền về sau khi đơn đã hủy thì hoàn tiền. Cách này gọi là Saga: không rollback được thì làm hành động ngược lại.',
+          ],
+        },
+        priority: 'Chọn trừ kho có điều kiện (mục 4) và tắt retry thanh toán (mục 5): rất dễ xảy ra khi tải cao, liên quan đến tiền, và sửa nhỏ nên kịp test. Ngoài ra, nhắn kế toán không chạy báo cáo trong giờ sale, vì việc này không cần sửa code.',
+      },
+      en: {
+        problems: [
+          {
+            title: 'The cart is in the RAM of each server',
+            consequence: 'if the next request goes to another server, the cart is empty, and a restart loses everything.',
+            fix: 'store it in the database or Redis.',
+          },
+          {
+            title: 'Images are on the disk of each server',
+            consequence: 'the other servers do not have the file, so the image shows only some of the time.',
+            fix: 'store the files on S3 and keep only the path in the database.',
+          },
+          {
+            title: 'The stock count is cached for 10 minutes',
+            consequence: 'sold-out products still show as available, and each server shows a different number.',
+            fix: 'cache only the name and description. Use the database to decide whether the product is in stock.',
+          },
+          {
+            title: 'Placing an order does everything in one request',
+            consequence: 'more phones are sold than exist, customers wait a long time, and if the app dies halfway the customer is charged but has no order.',
+            fix: 'split it into steps:',
+            fixSteps: [
+              'Transaction 1: reduce the stock with UPDATE ... WHERE Stock >= qty and create a Pending order.',
+              'Call the payment gateway, outside any transaction.',
+              'Transaction 2: change the order to Paid and save the warehouse message and the email to the outbox.',
+              'A background job sends the message and the email.',
+              'If the payment fails or the order expires: cancel the order and put the stock back (Saga). Before cancelling an expired order, check with the payment gateway; if the customer was charged, change the order to Paid.',
+            ],
+          },
+          {
+            title: 'A payment timeout is retried 3 times',
+            consequence: 'the customer may be charged several times.',
+            fix: 'retry only with an idempotency key. Without one, check the transaction status or wait for the webhook.',
+          },
+          {
+            title: 'The warehouse acks before processing',
+            consequence: 'if the service dies, the message is lost: the customer paid but nothing is delivered.',
+            fix: 'ack only after processing, and use orderId to avoid processing the same order twice.',
+          },
+          {
+            title: 'The report runs on the sales database',
+            consequence: 'heavy queries slow down or block orders.',
+            fix: 'run it in the background on a read replica and email the result when it is done.',
+          },
+          {
+            title: 'There is only one SQL Server',
+            consequence: 'SQL Server is a single point of failure: if that machine fails, the whole system stops. Backups alone do not solve this.',
+            fix: 'use Always On Availability Groups:',
+            fixSteps: [
+              'Synchronous replica with automatic failover: takes over when the main machine fails.',
+              'Read-only replica: the accounting team runs the report here, which also solves item 7.',
+            ],
+            notes: [
+              {
+                description: 'Backups and replicas are different:',
+                steps: [
+                  'A backup saves the data. If the server fails at 12 noon, a restore can take hours, and every order made after the last backup is lost. The flash sale is over.',
+                  'A replica with failover keeps the system running. A second machine always has the latest data and takes over when the main one fails, usually within tens of seconds.',
+                ],
+              },
+              { description: 'You still need backups, because a replica copies mistakes too. If someone runs a DELETE without a WHERE, the replica loses the data right away, and only a backup can bring it back.' },
+              {
+                description: 'Two terms to use in an interview. Ask for these two numbers before you choose a solution; interviewers like that more than hearing a technology name right away:',
+                steps: [
+                  'RTO: how long may the system be down at most?',
+                  'RPO: how many minutes of data may be lost at most?',
+                ],
+              },
+              { description: 'In the diagram there is also only one load balancer and one RabbitMQ, so they need several nodes too.' },
+            ],
+          },
+        ],
+        example: {
+          title: 'Why not put everything in one unit of work?',
+          introduction: 'That does not work, because the payment gateway cannot be rolled back. Split it into 2 short transactions with the payment in between:',
+          code: `// Transaction 1: reserve the stock
+await using var tx = await db.Database.BeginTransactionAsync(ct);
+
+var updated = await db.Products
+    .Where(p => p.Id == productId && p.Stock >= qty)
+    .ExecuteUpdateAsync(s =>
+        s.SetProperty(p => p.Stock, p => p.Stock - qty), ct);
+
+if (updated == 0) return OrderResult.SoldOut;
+
+db.Orders.Add(order); // Status = Pending, expires after 10 minutes
+await db.SaveChangesAsync(ct);
+await tx.CommitAsync(ct);
+
+// Outside any transaction: payment, idempotency key = order.Id
+
+// Transaction 2: one SaveChanges is one transaction
+order.Status = OrderStatus.Paid;
+db.OutboxMessages.Add(shippingMessage);
+db.EmailJobs.Add(confirmationEmail);
+await db.SaveChangesAsync(ct);`,
+          notes: [
+            'A background job reads OutboxMessages and sends them to RabbitMQ.',
+            'If the payment fails or the order expires, run the compensating step: cancel the order and put the stock back. If the money arrives after the order was cancelled, refund it. This is called a Saga: when you cannot roll back, do the opposite action.',
+          ],
+        },
+        priority: 'Choose the conditional stock update (item 4) and turning off payment retries (item 5): both problems are very likely under high load, both involve money, and the fixes are small enough to test in time. Also ask the accounting team not to run the report during the sale, because that needs no code change.',
+      },
     },
   },
 ]

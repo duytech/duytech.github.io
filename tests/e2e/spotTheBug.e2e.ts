@@ -35,6 +35,28 @@ test('a design question shows its diagram and description in the chosen language
   await expect(page.getByText('Call the payment gateway, which takes 2–5 seconds')).toBeVisible()
 })
 
+test('the answer stays hidden until the reader opens it', async ({ page }) => {
+  const answerSummary = page.getByText('Xem đáp án')
+  const vietnameseFix = page.getByText('xử lý xong mới ack')
+
+  await page.goto('/spot-the-bug/flash-sale-design')
+  await expect(answerSummary).toBeVisible()
+  await expect(vietnameseFix).toBeHidden()
+
+  await answerSummary.click()
+  await expect(vietnameseFix).toBeVisible()
+  await expect(page.getByText('RTO: hệ thống được phép dừng tối đa bao lâu?')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'một unit of work' })).toContainText('Transaction 1: giữ hàng')
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByText('ack only after processing')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'one unit of work' })).toContainText('Transaction 1: reserve the stock')
+
+  await page.goto('/spot-the-bug/report-worker')
+  await expect(page.getByRole('heading', { level: 1, name: 'ReportWorker (C#)' })).toBeVisible()
+  await expect(page.locator('details')).toHaveCount(0)
+})
+
 test('an unknown question shows the not found page', async ({ page }) => {
   await page.goto('/spot-the-bug/no-such-question')
   await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible()

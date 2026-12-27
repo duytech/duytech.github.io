@@ -2,7 +2,22 @@ import { useParams } from 'react-router'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { useLang, useText } from '../i18n.ts'
 import { NotFoundPage } from '../notFound/NotFoundPage.tsx'
-import { questions } from './questions.ts'
+import { questions, type Point } from './questions.ts'
+
+function PointItem({ point }: { point: Point }) {
+  return (
+    <li>
+      {point.description}
+      {point.steps && (
+        <ul>
+          {point.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
 
 export function QuestionPage() {
   const { questionId } = useParams()
@@ -15,6 +30,7 @@ export function QuestionPage() {
   }
 
   const code = typeof question.code === 'string' ? question.code : question.code[lang]
+  const answer = question.answer?.[lang]
 
   return (
     <>
@@ -32,16 +48,7 @@ export function QuestionPage() {
           <h2>{text.questionDesignHeading}</h2>
           <ol>
             {question.design[lang].map((designPoint) => (
-              <li key={designPoint.description}>
-                {designPoint.description}
-                {designPoint.steps && (
-                  <ul>
-                    {designPoint.steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
+              <PointItem key={designPoint.description} point={designPoint} />
             ))}
           </ol>
         </>
@@ -55,6 +62,42 @@ export function QuestionPage() {
             ))}
           </ul>
         </>
+      )}
+      {answer && (
+        <details>
+          <summary>{text.questionAnswerSummary}</summary>
+          <ol>
+            {answer.problems.map((problem) => (
+              <li key={problem.title}>
+                <strong>{problem.title}</strong>
+                <ul>
+                  <li>{text.questionConsequenceLabel}: {problem.consequence}</li>
+                  <li>
+                    {text.questionFixLabel}: {problem.fix}
+                    {problem.fixSteps && (
+                      <ol>
+                        {problem.fixSteps.map((fixStep) => (
+                          <li key={fixStep}>{fixStep}</li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                  {problem.notes?.map((note) => (
+                    <PointItem key={note.description} point={note} />
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <h2>{answer.example.title}</h2>
+          <p>{answer.example.introduction}</p>
+          <CodeBlock label={answer.example.title} language="csharp" code={answer.example.code} />
+          {answer.example.notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+          <h2>{text.questionPriorityHeading}</h2>
+          <p>{answer.priority}</p>
+        </details>
       )}
     </>
   )
