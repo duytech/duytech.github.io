@@ -18,6 +18,9 @@ export function CodingAdvancedPage() {
         <li>
           <Link to="/coding-advanced/multithreading">{text.multithreading.title}</Link>: {text.multithreading.description}
         </li>
+        <li>
+          <Link to="/coding-advanced/os-and-dotnet-runtime">{text.runtimeLesson.title}</Link>: {text.runtimeLesson.description}
+        </li>
       </ol>
     </>
   )
