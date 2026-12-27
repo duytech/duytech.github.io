@@ -25,6 +25,16 @@ export function QuestionPage() {
         ))}
       </ul>
       <CodeBlock label={`${text.questionCodeLabel}: ${question.title}`} language={question.language} code={question.code} />
+      {question.hints && (
+        <>
+          <h2>{text.questionHintsHeading}</h2>
+          <ul>
+            {question.hints[lang].map((hint) => (
+              <li key={hint}>{hint}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </>
   )
 }
