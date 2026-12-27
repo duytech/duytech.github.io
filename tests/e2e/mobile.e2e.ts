@@ -17,6 +17,12 @@ for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calcul
   })
 }
 
+test('/coding-advanced/os-and-dotnet-runtime fits the screen', async ({ page }) => {
+  await page.goto('/coding-advanced/os-and-dotnet-runtime')
+  await expect(page.locator('.runtime-layers')).toBeVisible()
+  await expectNoHorizontalScroll(page)
+})
+
 test('/coding-advanced/multithreading fits the screen', async ({ page }) => {
   await page.goto('/coding-advanced/multithreading')
   await expect(page.locator('.walkthrough')).toHaveCount(2)

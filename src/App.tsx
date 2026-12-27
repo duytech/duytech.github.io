@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router'
 import { CagrPage } from './cagr/CagrPage.tsx'
 import { CodingAdvancedPage } from './codingAdvanced/CodingAdvancedPage.tsx'
 import { MultithreadingPage } from './codingAdvanced/multithreading/MultithreadingPage.tsx'
+import { RuntimePage } from './codingAdvanced/runtime/RuntimePage.tsx'
 import { ConcurrencyBasicsPage } from './codingAdvanced/concurrencyBasics/ConcurrencyBasicsPage.tsx'
 import { ProcessThreadPage } from './codingAdvanced/processThread/ProcessThreadPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
@@ -38,6 +39,7 @@ function App() {
           <Route path="/coding-advanced/process-thread" element={<ProcessThreadPage />} />
           <Route path="/coding-advanced/concurrency-parallelism-async" element={<ConcurrencyBasicsPage />} />
           <Route path="/coding-advanced/multithreading" element={<MultithreadingPage />} />
+          <Route path="/coding-advanced/os-and-dotnet-runtime" element={<RuntimePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
