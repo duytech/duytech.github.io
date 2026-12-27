@@ -2092,7 +2092,7 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=38u4TQ6R00M"
   },
   {
    "idEvent": "164",
@@ -2105,7 +2105,7 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=uu24vJMDNr4"
   },
   {
    "idEvent": "165",
@@ -2118,7 +2118,7 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=wVg7yKaaRjM"
   },
   {
    "idEvent": "167",
@@ -2131,7 +2131,7 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=hLfoV9c_xtw"
   },
   {
    "idEvent": "170",
@@ -2144,7 +2144,7 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=9aBysHOLm3w"
   },
   {
    "idEvent": "166",
@@ -2157,7 +2157,7 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=vkwF2yyyL3E"
   },
   {
    "idEvent": "169",
@@ -2170,7 +2170,7 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": ""
+   "strVideo": "https://www.youtube.com/watch?v=yGCFDS5cReI"
   },
   {
    "idEvent": "162",
@@ -2179,9 +2179,9 @@
    "strAwayTeam": "Chelsea",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/uxyqys1424033798.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/pbf4ul1782638263.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "3",
+   "strStatus": "LIVE",
    "strPostponed": "no",
    "strVideo": ""
   },
