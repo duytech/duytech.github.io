@@ -452,6 +452,7 @@ await tx.CommitAsync(ct);
 // Ngoài transaction: thanh toán, idempotency key = order.Id
 
 // Transaction 2: một SaveChanges là một transaction
+// Order có RowVersion: đơn vừa bị hủy thì báo DbUpdateConcurrencyException, chuyển sang hoàn tiền
 order.Status = OrderStatus.Paid;
 db.OutboxMessages.Add(shippingMessage);
 db.EmailJobs.Add(confirmationEmail);
@@ -459,6 +460,7 @@ await db.SaveChangesAsync(ct);`,
           notes: [
             'Một job nền đọc OutboxMessages rồi gửi sang RabbitMQ.',
             'Nếu thanh toán thất bại hoặc đơn hết hạn, chạy bước bù: hủy đơn và cộng lại kho. Nếu tiền về sau khi đơn đã hủy thì hoàn tiền. Cách này gọi là Saga: không rollback được thì làm hành động ngược lại.',
+            'Order cần có RowVersion. Nếu job hết hạn hủy đơn đúng lúc khách trả tiền xong, transaction 2 có thể ghi đè đơn đã hủy thành Paid, trong khi hàng đã trả về kho. Có RowVersion thì transaction 2 báo xung đột, và bạn chuyển sang hoàn tiền.',
           ],
         },
         priority: 'Chọn trừ kho có điều kiện (mục 4) và tắt retry thanh toán (mục 5): rất dễ xảy ra khi tải cao, liên quan đến tiền, và sửa nhỏ nên kịp test. Ngoài ra, nhắn kế toán không chạy báo cáo trong giờ sale, vì việc này không cần sửa code.',
@@ -555,6 +557,7 @@ await tx.CommitAsync(ct);
 // Outside any transaction: payment, idempotency key = order.Id
 
 // Transaction 2: one SaveChanges is one transaction
+// Order has a RowVersion: if it was just cancelled, this throws DbUpdateConcurrencyException, so refund instead
 order.Status = OrderStatus.Paid;
 db.OutboxMessages.Add(shippingMessage);
 db.EmailJobs.Add(confirmationEmail);
@@ -562,6 +565,7 @@ await db.SaveChangesAsync(ct);`,
           notes: [
             'A background job reads OutboxMessages and sends them to RabbitMQ.',
             'If the payment fails or the order expires, run the compensating step: cancel the order and put the stock back. If the money arrives after the order was cancelled, refund it. This is called a Saga: when you cannot roll back, do the opposite action.',
+            'Order needs a RowVersion. If the expiry job cancels the order just as the customer finishes paying, transaction 2 can overwrite the cancelled order with Paid, although the stock was already put back. With a RowVersion, transaction 2 reports a conflict and you refund the payment instead.',
           ],
         },
         priority: 'Choose the conditional stock update (item 4) and turning off payment retries (item 5): both problems are very likely under high load, both involve money, and the fixes are small enough to test in time. Also ask the accounting team not to run the report during the sale, because that needs no code change.',
