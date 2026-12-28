@@ -17,6 +17,8 @@ import {
   singleSaveCode,
   singleSaveSql,
   type TransactionStep,
+  updateLockCode,
+  updateLockSql,
 } from './codeExamples.ts'
 
 interface TextListProps {
@@ -185,6 +187,10 @@ export function SqlServerPage() {
         <p>{text.lostUpdateFix}</p>
         <CodeWithSql heading={text.lostUpdateHeading} code={atomicUpdateCode} sql={atomicUpdateSql} />
         <p>{text.lostUpdateNote}</p>
+        <h3>{text.updateLockHeading}</h3>
+        <p>{text.updateLockIntro}</p>
+        <CodeWithSql heading={text.updateLockHeading} code={updateLockCode} sql={updateLockSql} />
+        <TextList items={text.updateLockNotes} />
       </section>
       <section>
         <h2>{text.isolationHeading}</h2>

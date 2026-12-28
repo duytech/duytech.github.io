@@ -153,6 +153,37 @@ SET [p].[Stock] = [p].[Stock] - 1
 FROM [Products] AS [p]
 WHERE [p].[Id] = 1 AND [p].[Stock] > 0`
 
+export const updateLockCode = `await using var transaction = await database.Database.BeginTransactionAsync();
+
+var product = await database.Products
+    .FromSql($"SELECT * FROM Products WITH (UPDLOCK) WHERE Id = {productId}")
+    .SingleAsync();
+
+// C# logic that SQL cannot run.
+product.Stock = stockCalculator.CalculateNewStock(product);
+await database.SaveChangesAsync();
+
+await transaction.CommitAsync();`
+
+export const updateLockSql = `BEGIN TRANSACTION
+
+SELECT TOP(2) [p].[Id], [p].[Name], [p].[Stock]
+FROM (
+    SELECT * FROM Products WITH (UPDLOCK) WHERE Id = @p0
+) AS [p]
+-- U lock on the product row starts here
+
+SAVE TRANSACTION [__EFSavePoint];
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Products] SET [Stock] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+-- the U lock becomes an X lock here
+
+COMMIT
+-- all locks are released here`
+
 export const retryCode = `var executionStrategy = database.Database.CreateExecutionStrategy();
 
 await executionStrategy.ExecuteAsync(async () =>
