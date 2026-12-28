@@ -9,7 +9,7 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(contentWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth)
 }
 
-for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', '/spot-the-bug/order-service', '/spot-the-bug/report-worker', '/spot-the-bug/email-worker', '/spot-the-bug/product-search', '/spot-the-bug/flash-sale-design', '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server']) {
+for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', '/spot-the-bug/order-service', '/spot-the-bug/report-worker', '/spot-the-bug/email-worker', '/spot-the-bug/product-search', '/spot-the-bug/flash-sale-design', '/spot-the-bug/chat-design', '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server']) {
   test(`${path} fits the screen`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()

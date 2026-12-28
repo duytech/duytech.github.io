@@ -749,4 +749,115 @@ await db.SaveChangesAsync(ct);`,
       },
     },
   },
+  {
+    id: 'chat-design',
+    title: 'Chat app (System design)',
+    prompt: {
+      vi: 'Đây là thiết kế một ứng dụng chat, có ít nhất 10 vấn đề. Bạn đóng vai senior đang review thiết kế này. Với mỗi vấn đề, bạn nêu 3 ý ngắn: sai ở đâu, hậu quả thực tế với người dùng và cách sửa.',
+      en: 'This is the design of a chat app, and it has at least 10 problems. You are the senior engineer reviewing the design. For each problem, give 3 short points: what is wrong, the real consequence for users and how to fix it.',
+    },
+    context: {
+      vi: [
+        '1 triệu người online cùng lúc, nhóm chat có tối đa 5.000 người',
+        'Người dùng chủ yếu dùng điện thoại, hay mất mạng vài giây khi di chuyển',
+        'Yêu cầu: không mất tin nhắn, không hiện trùng, mọi người trong cuộc trò chuyện thấy cùng một thứ tự',
+      ],
+      en: [
+        '1 million people online at the same time, and up to 5,000 people in a group chat',
+        'Most people use a phone and often lose the connection for a few seconds while moving',
+        'Requirements: no lost messages, no duplicates, and everyone in a conversation sees the same order',
+      ],
+    },
+    language: 'text',
+    code: {
+      vi: `     App điện thoại
+            |
+        WebSocket
+            |
+      Load Balancer
+     (round-robin)
+            |
+    Chat server x 10
+      |           |
+      |           +--> Push notification
+      |
+  SQL Server (1 máy)`,
+      en: `       Mobile app
+            |
+        WebSocket
+            |
+      Load Balancer
+     (round-robin)
+            |
+    Chat server x 10
+      |           |
+      |           +--> Push notification
+      |
+  SQL Server (1 machine)`,
+    },
+    design: {
+      vi: [
+        { description: 'Mỗi chat server giữ trong RAM danh sách người dùng đang kết nối với nó. Khi có tin nhắn, server tìm người nhận trong danh sách này; không thấy thì coi là offline và gửi push notification.' },
+        {
+          description: 'Khi nhận một tin nhắn, chat server làm lần lượt:',
+          steps: [
+            'Báo "Đã gửi" cho người gửi',
+            'Chuyển tin nhắn cho người nhận',
+            'Lưu tin nhắn vào SQL Server',
+          ],
+        },
+        { description: 'App không nhận được "Đã gửi" trong 5 giây thì tự gửi lại. Server lưu mỗi lần nhận được thành một tin nhắn mới.' },
+        { description: 'Thời gian của tin nhắn lấy từ đồng hồ điện thoại người gửi. App sắp xếp tin nhắn theo thời gian này.' },
+        { description: 'Với nhóm chat, server lưu cho mỗi thành viên một bản sao đầy đủ của tin nhắn, gửi lần lượt từng người, xong mới nhận tin nhắn tiếp theo của người gửi.' },
+        { description: 'Khi có mạng lại, app mở WebSocket mới và hiện các tin nhắn đến từ lúc đó.' },
+        { description: 'Mỗi lần deploy, cả 10 chat server restart cùng lúc. App mất kết nối thì thử lại mỗi giây một lần cho đến khi được.' },
+        { description: 'Người dùng được coi là online cho đến khi server nhận được sự kiện đóng WebSocket. Mỗi lần trạng thái đổi, server ghi vào SQL Server và báo cho tất cả bạn bè.' },
+        { description: 'Khi mở một cuộc trò chuyện, app gọi API kèm conversationId. API kiểm tra người dùng đã đăng nhập, rồi trả về toàn bộ tin nhắn của cuộc trò chuyện đó.' },
+      ],
+      en: [
+        { description: 'Each chat server keeps in RAM a list of the users connected to it. When a message comes in, the server looks for the receiver in this list. If the receiver is not there, the server treats them as offline and sends a push notification.' },
+        {
+          description: 'When a chat server gets a message, it does these steps in order:',
+          steps: [
+            'Tell the sender "Sent"',
+            'Pass the message to the receiver',
+            'Save the message to SQL Server',
+          ],
+        },
+        { description: 'If the app does not get "Sent" within 5 seconds, it sends the message again. The server saves each one it receives as a new message.' },
+        { description: 'The time of a message comes from the clock on the sender\'s phone. The app sorts messages by this time.' },
+        { description: 'For a group chat, the server saves a full copy of the message for each member and sends it to them one by one. Only then does it accept the sender\'s next message.' },
+        { description: 'When the network is back, the app opens a new WebSocket and shows the messages that arrive from then on.' },
+        { description: 'On every deploy, all 10 chat servers restart at the same time. An app that loses its connection tries again once every second until it succeeds.' },
+        { description: 'A user counts as online until the server gets the WebSocket close event. Every time the status changes, the server writes it to SQL Server and tells all of the user\'s friends.' },
+        { description: 'When a conversation is opened, the app calls the API with a conversationId. The API checks that the user is logged in, then returns all messages of that conversation.' },
+      ],
+    },
+    hints: {
+      vi: [
+        'An kết nối với server 1, Bình kết nối với server 2. An nhắn cho Bình thì sao?',
+        'Server chết ngay sau khi báo "Đã gửi" thì tin nhắn ở đâu?',
+        'Tin nhắn đã lưu nhưng thông báo "Đã gửi" bị mất trên đường về thì Bình thấy gì?',
+        'Điện thoại của An chạy chậm 5 phút thì cuộc trò chuyện hiện ra thế nào?',
+        'Một người gửi 1 tin vào nhóm 5.000 người thì có bao nhiêu lần ghi vào database?',
+        'Bình đi thang máy, mất mạng 30 giây. Tin nhắn trong 30 giây đó đi đâu?',
+        'Ngay sau khi deploy, mỗi giây có bao nhiêu kết nối mới?',
+        'Điện thoại tắt nguồn đột ngột thì server biết bằng cách nào?',
+        'Tôi đổi conversationId trong request thành số khác thì sao?',
+        'Câu thêm điểm: nếu chỉ được sửa 2 thứ trước ngày ra mắt, bạn chọn gì và vì sao?',
+      ],
+      en: [
+        'An is connected to server 1 and Binh is connected to server 2. What happens when An sends Binh a message?',
+        'If the server dies right after saying "Sent", where is the message?',
+        'The message is saved, but the "Sent" reply is lost on the way back. What does Binh see?',
+        'The clock on An\'s phone is 5 minutes slow. What does the conversation look like?',
+        'One person sends 1 message to a group of 5,000 people. How many database writes is that?',
+        'Binh is in an elevator and loses the network for 30 seconds. Where do the messages from those 30 seconds go?',
+        'Right after a deploy, how many new connections are there per second?',
+        'If a phone suddenly loses power, how does the server know?',
+        'What if I change the conversationId in the request to another number?',
+        'Bonus: if you could fix only 2 things before launch day, which would you choose and why?',
+      ],
+    },
+  },
 ]
