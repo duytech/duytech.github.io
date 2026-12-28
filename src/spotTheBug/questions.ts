@@ -38,6 +38,8 @@ export interface Question {
   code: string | Record<Lang, string>
 }
 
+const REACT_CONTEXT = 'React 19, function component'
+
 // The bugs in the code and designs are the exercise: do not fix them, and explain them only in `answer`.
 export const questions: Question[] = [
   {
@@ -272,13 +274,13 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
     },
     context: {
       vi: [
-        'React 19, function component',
+        REACT_CONTEXT,
         'Component cha đổi categoryId khi người dùng chọn danh mục khác',
         'API trả về mảng Product khi thành công, thỉnh thoảng trả lỗi 500 hoặc mất kết nối',
         'Request gửi trước có thể trả lời sau',
       ],
       en: [
-        'React 19, function component',
+        REACT_CONTEXT,
         'The parent changes categoryId when the user picks another category',
         'The API returns an array of Product on success, and sometimes returns a 500 error or drops the connection',
         'A request that was sent first can be answered last',
@@ -381,6 +383,134 @@ export function ProductSearch({ categoryId }: ProductSearchProps) {
         ))}
       </ul>
     </section>
+  )
+}`,
+  },
+  {
+    id: 'checkout-form',
+    title: 'CheckoutForm (React + TypeScript)',
+    prompt: {
+      vi: 'Form đặt hàng này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This checkout form has no TypeScript errors but has at least 7 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        REACT_CONTEXT,
+        'Component cha tải địa chỉ đã lưu từ API. Trong lúc chờ, savedAddress là chuỗi rỗng',
+        'API trả về { id } khi thành công, thỉnh thoảng trả lỗi 500 kèm JSON { message }',
+        'Mỗi request POST tạo một đơn hàng mới',
+        'Giá tính bằng đồng',
+      ],
+      en: [
+        REACT_CONTEXT,
+        'The parent loads the saved address from an API. While it is loading, savedAddress is an empty string',
+        'The API returns { id } on success, and sometimes returns a 500 error with the JSON { message }',
+        'Each POST request creates a new order',
+        'Prices are in VND',
+      ],
+    },
+    hints: {
+      vi: [
+        'Địa chỉ đã lưu tải xong rồi, vì sao ô "Address" vẫn trống?',
+        'Tiền hàng 100000 đồng, tip 20000 đồng, vì sao tổng lại là 10000020000?',
+        'Vì sao bấm "Add 2 gift bags" mà chỉ thêm 1 túi?',
+        'Khách chỉ bấm thêm túi quà, vì sao đơn hàng lại được gửi đi?',
+        'Vì sao bấm "Place order" thì cả trang tải lại?',
+        'Mạng chậm, khách bấm "Place order" hai lần thì có mấy đơn hàng?',
+        'Server trả lỗi 500 thì khách có thấy thông báo lỗi không?',
+      ],
+      en: [
+        'The saved address has finished loading. Why is the "Address" field still empty?',
+        'The items cost 100000 VND and the tip is 20000 VND. Why is the total 10000020000?',
+        'Why does clicking "Add 2 gift bags" add only 1 bag?',
+        'The customer only clicks to add gift bags. Why is the order sent?',
+        'Why does the whole page reload when you click "Place order"?',
+        'The network is slow and the customer clicks "Place order" twice. How many orders are created?',
+        'If the server returns a 500 error, does the customer see an error message?',
+      ],
+    },
+    language: 'tsx',
+    code: `import { useState } from 'react'
+
+interface CartItem {
+  productId: number
+  name: string
+  price: number
+  quantity: number
+}
+
+interface Order {
+  id: number
+}
+
+interface CheckoutFormProps {
+  items: CartItem[]
+  savedAddress: string
+  onOrderPlaced: (orderId: number) => void
+}
+
+const GIFT_BAG_PRICE = 5000
+
+export function CheckoutForm({ items, savedAddress, onOrderPlaced }: CheckoutFormProps) {
+  const [address, setAddress] = useState(savedAddress)
+  const [giftBagCount, setGiftBagCount] = useState(0)
+  const [tip, setTip] = useState('0')
+  const [errorMessage, setErrorMessage] = useState('')
+
+  const itemsTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const giftBagTotal = giftBagCount * GIFT_BAG_PRICE
+  const total = itemsTotal + giftBagTotal + tip
+
+  function addTwoGiftBags() {
+    setGiftBagCount(giftBagCount + 1)
+    setGiftBagCount(giftBagCount + 1)
+  }
+
+  async function placeOrder() {
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, address, giftBagCount, tip, total }),
+      })
+      const order = (await response.json()) as Order
+      onOrderPlaced(order.id)
+    } catch {
+      setErrorMessage('Could not place the order. Please try again.')
+    }
+  }
+
+  return (
+    <form onSubmit={placeOrder}>
+      <ul>
+        {items.map((item) => (
+          <li key={item.productId}>
+            {item.name} x {item.quantity}
+          </li>
+        ))}
+      </ul>
+
+      <label>
+        Address
+        <input value={address} onChange={(event) => setAddress(event.target.value)} />
+      </label>
+      <label>
+        Tip for the driver
+        <input
+          type="number"
+          min="0"
+          value={tip}
+          onChange={(event) => setTip(event.target.value)}
+        />
+      </label>
+
+      <p>Gift bags: {giftBagCount}</p>
+      <button onClick={addTwoGiftBags}>Add 2 gift bags</button>
+
+      <p>Total: {total} VND</p>
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+      <button type="submit">Place order</button>
+    </form>
   )
 }`,
   },
