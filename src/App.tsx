@@ -7,6 +7,8 @@ import { ConcurrencyBasicsPage } from './codingAdvanced/concurrencyBasics/Concur
 import { ProcessThreadPage } from './codingAdvanced/processThread/ProcessThreadPage.tsx'
 import { SqlServerPage } from './codingAdvanced/sqlServer/SqlServerPage.tsx'
 import { TaskPage } from './codingAdvanced/task/TaskPage.tsx'
+import { BoxingPage } from './codingFundamental/boxing/BoxingPage.tsx'
+import { CodingFundamentalPage } from './codingFundamental/CodingFundamentalPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
 import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
@@ -38,6 +40,8 @@ function App() {
           <Route path="/zombie-game" element={<ZombieGamePage />} />
           <Route path="/spot-the-bug" element={<SpotTheBugPage />} />
           <Route path="/spot-the-bug/:questionId" element={<QuestionPage />} />
+          <Route path="/coding-fundamental" element={<CodingFundamentalPage />} />
+          <Route path="/coding-fundamental/boxing-unboxing" element={<BoxingPage />} />
           <Route path="/coding-advanced" element={<CodingAdvancedPage />} />
           <Route path="/coding-advanced/process-thread" element={<ProcessThreadPage />} />
           <Route path="/coding-advanced/task" element={<TaskPage />} />

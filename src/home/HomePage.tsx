@@ -38,6 +38,9 @@ export function HomePage() {
           <Link to="/spot-the-bug">{text.navSpotTheBug}</Link>: {text.spotTheBugToolDesc}
         </li>
         <li>
+          <Link to="/coding-fundamental">{text.navCodingFundamental}</Link>: {text.codingFundamentalToolDesc}
+        </li>
+        <li>
           <Link to="/coding-advanced">{text.navCodingAdvanced}</Link>: {text.codingAdvancedToolDesc}
         </li>
       </ul>
