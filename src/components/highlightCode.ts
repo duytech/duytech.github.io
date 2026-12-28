@@ -1,12 +1,13 @@
 import { createHighlighterCoreSync } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import csharp from 'shiki/langs/csharp.mjs'
+import sql from 'shiki/langs/sql.mjs'
 import darkTheme from 'shiki/themes/dark-plus.mjs'
 import lightTheme from 'shiki/themes/light-plus.mjs'
 
 const highlighter = createHighlighterCoreSync({
   // Only the languages the pages use, to keep the download small.
-  langs: [csharp],
+  langs: [csharp, sql],
   themes: [lightTheme, darkTheme],
   engine: createJavaScriptRegexEngine(),
 })

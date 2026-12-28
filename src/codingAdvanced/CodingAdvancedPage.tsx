@@ -24,6 +24,9 @@ export function CodingAdvancedPage() {
         <li>
           <Link to="/coding-advanced/os-and-dotnet-runtime">{text.runtimeLesson.title}</Link>: {text.runtimeLesson.description}
         </li>
+        <li>
+          <Link to="/coding-advanced/sql-server">{text.sqlServerLesson.title}</Link>: {text.sqlServerLesson.description}
+        </li>
       </ol>
     </>
   )

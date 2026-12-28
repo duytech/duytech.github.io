@@ -5,6 +5,7 @@ import { MultithreadingPage } from './codingAdvanced/multithreading/Multithreadi
 import { RuntimePage } from './codingAdvanced/runtime/RuntimePage.tsx'
 import { ConcurrencyBasicsPage } from './codingAdvanced/concurrencyBasics/ConcurrencyBasicsPage.tsx'
 import { ProcessThreadPage } from './codingAdvanced/processThread/ProcessThreadPage.tsx'
+import { SqlServerPage } from './codingAdvanced/sqlServer/SqlServerPage.tsx'
 import { TaskPage } from './codingAdvanced/task/TaskPage.tsx'
 import { DayCounterPage } from './dayCounter/DayCounterPage.tsx'
 import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
@@ -42,6 +43,7 @@ function App() {
           <Route path="/coding-advanced/concurrency-parallelism-async" element={<ConcurrencyBasicsPage />} />
           <Route path="/coding-advanced/multithreading" element={<MultithreadingPage />} />
           <Route path="/coding-advanced/os-and-dotnet-runtime" element={<RuntimePage />} />
+          <Route path="/coding-advanced/sql-server" element={<SqlServerPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
