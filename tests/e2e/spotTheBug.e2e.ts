@@ -10,16 +10,20 @@ test('the list opens one question on its own page', async ({ page }) => {
   await expect(page.getByText('OrderService')).toHaveCount(0)
 })
 
-test('hints show only for a question that has them', async ({ page }) => {
-  const hintsHeading = page.getByRole('heading', { name: 'Câu hỏi gợi ý' })
+test('hints stay hidden until the reader opens them, and show only for a question that has them', async ({ page }) => {
+  const hintsSummary = page.getByText('Xem câu hỏi gợi ý')
+  const firstHint = page.getByText('Gửi lỗi 5 lần thì _limit còn mấy chỗ?')
 
   await page.goto('/spot-the-bug/email-worker')
-  await expect(hintsHeading).toBeVisible()
-  await expect(page.getByText('Gửi lỗi 5 lần thì _limit còn mấy chỗ?')).toBeVisible()
+  await expect(hintsSummary).toBeVisible()
+  await expect(firstHint).toBeHidden()
+
+  await hintsSummary.click()
+  await expect(firstHint).toBeVisible()
 
   await page.goto('/spot-the-bug/report-worker')
   await expect(page.getByRole('heading', { level: 1, name: 'ReportWorker (C#)' })).toBeVisible()
-  await expect(hintsHeading).toHaveCount(0)
+  await expect(hintsSummary).toHaveCount(0)
 })
 
 test('a design question shows its diagram and description in the chosen language', async ({ page }) => {

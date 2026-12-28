@@ -54,14 +54,14 @@ export function QuestionPage() {
         </>
       )}
       {question.hints && (
-        <>
-          <h2>{text.questionHintsHeading}</h2>
+        <details>
+          <summary>{text.questionHintsSummary}</summary>
           <ul>
             {question.hints[lang].map((hint) => (
               <li key={hint}>{hint}</li>
             ))}
           </ul>
-        </>
+        </details>
       )}
       {answer && (
         <details>
