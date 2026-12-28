@@ -515,6 +515,128 @@ export function CheckoutForm({ items, savedAddress, onOrderPlaced }: CheckoutFor
 }`,
   },
   {
+    id: 'chat-room',
+    title: 'ChatRoom (React + TypeScript)',
+    prompt: {
+      vi: 'Component chat này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This chat component has no TypeScript errors but has at least 7 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        REACT_CONTEXT,
+        'Component cha đổi roomId khi người dùng chọn phòng khác',
+        'Server gửi mỗi tin nhắn cho mọi người trong phòng, kể cả người gửi',
+        'Tin nhắn là JSON, ví dụ { "id": 1, "author": "Lan", "text": "Hi", "sentAt": "2026-12-28T09:30:00Z" }',
+        'Mở kết nối WebSocket có thể mất vài giây',
+      ],
+      en: [
+        REACT_CONTEXT,
+        'The parent changes roomId when the user picks another room',
+        'The server sends each message to everyone in the room, including the sender',
+        'A message is JSON, for example { "id": 1, "author": "Lan", "text": "Hi", "sentAt": "2026-12-28T09:30:00Z" }',
+        'Opening the WebSocket connection can take a few seconds',
+      ],
+    },
+    hints: {
+      vi: [
+        'Vì sao cả component bị lỗi ngay khi tin nhắn đầu tiên đến?',
+        'Có 3 tin nhắn đến lần lượt, vì sao màn hình chỉ còn tin cuối?',
+        'Vừa chuyển từ phòng 1 sang phòng 2, vì sao vẫn thấy các tin nhắn cũ của phòng 1?',
+        'Đã ở phòng 2 một lúc, vì sao tin nhắn mới của phòng 1 vẫn hiện ra?',
+        'Đã kết nối xong, vì sao màn hình vẫn ghi "Connecting..."?',
+        'Vì sao gõ một chữ thì ô nhập mất con trỏ?',
+        'Vừa mở phòng đã bấm "Send" ngay thì chuyện gì xảy ra?',
+      ],
+      en: [
+        'Why does the whole component crash as soon as the first message arrives?',
+        'Three messages arrive one after another. Why is only the last one on the screen?',
+        'You just moved from room 1 to room 2. Why do you still see the old messages of room 1?',
+        'You have been in room 2 for a while. Why do new messages from room 1 still appear?',
+        'The connection is open. Why does the screen still say "Connecting..."?',
+        'Why does the input lose focus after you type one letter?',
+        'What happens if you click "Send" right after opening the room?',
+      ],
+    },
+    language: 'tsx',
+    code: `import { useEffect, useRef, useState, type SubmitEvent } from 'react'
+
+interface ChatMessage {
+  id: number
+  author: string
+  text: string
+  sentAt: Date
+}
+
+interface ChatRoomProps {
+  roomId: number
+}
+
+export function ChatRoom({ roomId }: ChatRoomProps) {
+  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [draft, setDraft] = useState('')
+  const socketRef = useRef<WebSocket>(null)
+  const isConnectedRef = useRef(false)
+
+  useEffect(() => {
+    const socket = new WebSocket(\`wss://chat.example.com/rooms/\${roomId}\`)
+    socketRef.current = socket
+
+    socket.onopen = () => {
+      isConnectedRef.current = true
+    }
+    socket.onclose = () => {
+      isConnectedRef.current = false
+    }
+    socket.onmessage = (event) => {
+      const newMessage = JSON.parse(event.data) as ChatMessage
+      setMessages([...messages, newMessage])
+    }
+  }, [roomId])
+
+  function sendMessage(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const text = draft.trim()
+    if (!text) {
+      return
+    }
+
+    socketRef.current?.send(JSON.stringify({ text }))
+    setDraft('')
+  }
+
+  function MessageForm() {
+    return (
+      <form onSubmit={sendMessage}>
+        <input
+          aria-label="Message"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <button type="submit">Send</button>
+      </form>
+    )
+  }
+
+  return (
+    <section>
+      <h2>Room {roomId}</h2>
+      <p>{isConnectedRef.current ? 'Connected' : 'Connecting...'}</p>
+
+      <ul>
+        {messages.map((message) => (
+          <li key={message.id}>
+            <strong>{message.author}</strong> {message.sentAt.toLocaleTimeString()}
+            <p>{message.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <MessageForm />
+    </section>
+  )
+}`,
+  },
+  {
     id: 'flash-sale-design',
     title: 'Flash sale (System design)',
     prompt: {
