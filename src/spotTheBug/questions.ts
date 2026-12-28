@@ -264,6 +264,127 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
 }`,
   },
   {
+    id: 'product-search',
+    title: 'ProductSearch (React + TypeScript)',
+    prompt: {
+      vi: 'Component tìm sản phẩm này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This product search component has no TypeScript errors but has at least 7 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'React 19, function component',
+        'Component cha đổi categoryId khi người dùng chọn danh mục khác',
+        'API trả về mảng Product khi thành công, thỉnh thoảng trả lỗi 500 hoặc mất kết nối',
+        'Request gửi trước có thể trả lời sau',
+      ],
+      en: [
+        'React 19, function component',
+        'The parent changes categoryId when the user picks another category',
+        'The API returns an array of Product on success, and sometimes returns a 500 error or drops the connection',
+        'A request that was sent first can be answered last',
+      ],
+    },
+    hints: {
+      vi: [
+        'Vì sao đổi sang danh mục khác mà danh sách vẫn là của danh mục cũ?',
+        'Vì sao gõ nhanh "coat", đôi khi lại ra kết quả của "co"?',
+        'Server lỗi một lần thì dòng "Loading..." có biến mất không?',
+        'Vì sao dòng "Updated ... seconds ago" lên 1 rồi đứng yên?',
+        'Vì sao bấm "Sort by price" mà danh sách không đổi ngay?',
+        'Nhập số lượng 5 cho một sản phẩm rồi tìm từ khóa khác, vì sao số 5 lại nằm ở sản phẩm khác?',
+        'Khi không có sản phẩm nào, số 0 trên màn hình ở đâu ra?',
+      ],
+      en: [
+        'Why does the list still show the old category after you pick another one?',
+        'Why does typing "coat" quickly sometimes show the results for "co"?',
+        'If the server fails once, does "Loading..." ever go away?',
+        'Why does "Updated ... seconds ago" go to 1 and then stop?',
+        'Why does the list not change right away when you click "Sort by price"?',
+        'You enter a quantity of 5 for one product, then search for something else. Why is the 5 now on a different product?',
+        'When there are no products, where does the 0 on the screen come from?',
+      ],
+    },
+    language: 'tsx',
+    code: `import { useEffect, useState } from 'react'
+
+interface Product {
+  id: number
+  name: string
+  price: number
+}
+
+interface ProductSearchProps {
+  categoryId: number
+}
+
+export function ProductSearch({ categoryId }: ProductSearchProps) {
+  const [keyword, setKeyword] = useState('')
+  const [products, setProducts] = useState<Product[]>([])
+  const [isLoading, setIsLoading] = useState(false)
+  const [secondsSinceUpdate, setSecondsSinceUpdate] = useState(0)
+
+  useEffect(() => {
+    async function loadProducts() {
+      setIsLoading(true)
+      const searchParameters = new URLSearchParams({
+        category: String(categoryId),
+        keyword,
+      })
+      const response = await fetch(\`/api/products?\${searchParameters}\`)
+      const loadedProducts = (await response.json()) as Product[]
+      setProducts(loadedProducts)
+      setSecondsSinceUpdate(0)
+      setIsLoading(false)
+    }
+
+    loadProducts()
+  }, [keyword])
+
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setSecondsSinceUpdate(secondsSinceUpdate + 1)
+    }, 1000)
+
+    return () => clearInterval(timerId)
+  }, [])
+
+  function sortByPrice() {
+    products.sort((first, second) => first.price - second.price)
+    setProducts(products)
+  }
+
+  return (
+    <section>
+      <input
+        aria-label="Search products"
+        value={keyword}
+        onChange={(event) => setKeyword(event.target.value)}
+      />
+      <button type="button" onClick={sortByPrice}>
+        Sort by price
+      </button>
+
+      {isLoading && <p>Loading...</p>}
+      {products.length && <p>{products.length} products found</p>}
+      <p>Updated {secondsSinceUpdate} seconds ago</p>
+
+      <ul>
+        {products.map((product, index) => (
+          <li key={index}>
+            {product.name}: {product.price}
+            <input
+              type="number"
+              aria-label={\`Quantity of \${product.name}\`}
+              defaultValue={1}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}`,
+  },
+  {
     id: 'flash-sale-design',
     title: 'Flash sale (System design)',
     prompt: {
