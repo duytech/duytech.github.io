@@ -12,6 +12,7 @@ import { DarioGamePage } from './darioGame/DarioGamePage.tsx'
 import { Header } from './components/Header.tsx'
 import { HomePage } from './home/HomePage.tsx'
 import { LoanPage } from './loan/LoanPage.tsx'
+import { NewVersionNotice } from './newVersion/NewVersionNotice.tsx'
 import { NotFoundPage } from './notFound/NotFoundPage.tsx'
 import { PremierLeaguePage } from './premierLeague/PremierLeaguePage.tsx'
 import { SalaryPage } from './salary/SalaryPage.tsx'
@@ -47,6 +48,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <NewVersionNotice />
     </>
   )
 }

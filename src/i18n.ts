@@ -11,6 +11,11 @@ const vi = {
   homeIntro: 'Lưu trang này để theo dõi các dự án mới của mình!',
   notFoundTitle: 'Không tìm thấy trang',
   backHome: 'Về trang chủ',
+  newVersion: {
+    message: 'Trang web đã có bản mới.',
+    reload: 'Tải lại',
+    dismiss: 'Để sau',
+  },
   toolsHeading: 'Công cụ',
   salaryToolDesc: 'Tính lương Net, thuế TNCN và chi phí công ty theo quy định mới nhất.',
 
@@ -658,6 +663,11 @@ const en: typeof vi = {
   homeIntro: 'Bookmark this to keep an eye on my project updates!',
   notFoundTitle: 'Page not found',
   backHome: 'Back to home',
+  newVersion: {
+    message: 'A new version of this site is available.',
+    reload: 'Reload',
+    dismiss: 'Later',
+  },
   toolsHeading: 'Tools',
   salaryToolDesc: 'Calculate net salary, personal income tax and employer cost under current Vietnamese rules.',
 
