@@ -584,6 +584,15 @@ const vi = {
     lostUpdateProblem: 'Ở cả ba ví dụ trên, code đọc Stock lên C#, trừ đi 1 rồi ghi lại con số. Hai người cùng đọc được 10 thì cả hai cùng ghi 9: bán hai cái mà kho chỉ giảm một. Lỗi này gọi là lost update. Transaction mặc định không ngăn được, vì câu SELECT không giữ lock tới lúc UPDATE.',
     lostUpdateFix: 'Cách sửa gọn nhất là để SQL Server tự trừ trong một câu lệnh:',
     lostUpdateNote: 'Người đến sau phải chờ X lock, rồi kiểm tra Stock > 0 trên số mới nhất. ExecuteUpdateAsync chạy ngay, không cần SaveChanges. Nếu cần tạo đơn hàng cùng lúc, hãy đặt cả hai trong một transaction.',
+    updateLockHeading: 'Khi không gộp được thành một câu: UPDLOCK',
+    updateLockIntro: 'Có lúc SQL không tự tính được số mới, ví dụ công thức nằm trong code C#. Khi đó bạn vẫn phải đọc, tính rồi ghi. Hãy khóa dòng ngay từ lúc đọc bằng UPDLOCK:',
+    updateLockNotes: [
+      'U lock được giữ từ câu SELECT tới hết transaction. Người thứ hai cũng đọc bằng UPDLOCK phải chờ, nên đọc được số mới nhất.',
+      'Phải có transaction. Nếu không, lock được nhả ngay khi câu SELECT chạy xong.',
+      'Mọi chỗ đọc rồi sửa dòng này đều phải dùng UPDLOCK. Chỗ nào đọc bằng SELECT thường thì vẫn ghi đè số cũ lên được.',
+      'Người chỉ đọc để xem không bị U lock chặn.',
+      'Giữ transaction ngắn. Nếu phải chờ người dùng sửa form, hãy dùng rowversion ở phần Optimistic concurrency bên dưới.',
+    ],
     isolationHeading: 'Isolation level: đọc thì giữ lock bao lâu?',
     isolationIntro: 'Isolation level quyết định transaction của bạn thấy được thay đổi nào của người khác. Mức càng thấp thì càng dễ gặp ba lỗi sau:',
     isolationProblems: [
@@ -618,7 +627,7 @@ const vi = {
       'SQL Server thường lock từng dòng, và đổi thành lock table khi một câu lệnh giữ quá nhiều lock.',
       'X lock được giữ tới COMMIT hoặc ROLLBACK, nên transaction càng ngắn càng tốt.',
       'EF Core tự mở transaction khi SaveChanges có nhiều câu lệnh. Bạn chỉ cần tự mở khi muốn gộp nhiều lần lưu.',
-      'Transaction không tự ngăn được lost update. Hãy dùng UPDATE có điều kiện hoặc rowversion.',
+      'Transaction không tự ngăn được lost update. Hãy dùng UPDATE có điều kiện, UPDLOCK hoặc rowversion.',
     ],
   },
 
@@ -1236,6 +1245,15 @@ const en: typeof vi = {
     lostUpdateProblem: 'In all three examples above, the code reads Stock into C#, subtracts 1 and writes the number back. If two people both read 10, both write 9: two items sold, but the stock drops by one. This is called a lost update. A default transaction does not stop it, because the SELECT does not hold its lock until the UPDATE.',
     lostUpdateFix: 'The simplest fix is to let SQL Server do the subtraction in one statement:',
     lostUpdateNote: 'The second person waits for the X lock, then checks Stock > 0 against the latest number. ExecuteUpdateAsync runs right away and does not need SaveChanges. If you also create an order, put both in one transaction.',
+    updateLockHeading: 'When one statement is not enough: UPDLOCK',
+    updateLockIntro: 'Sometimes SQL cannot work out the new number, for example when the formula lives in C# code. You still have to read, calculate and write. Lock the row while reading it with UPDLOCK:',
+    updateLockNotes: [
+      'The U lock is held from the SELECT until the transaction ends. A second person who also reads with UPDLOCK has to wait, so they read the latest number.',
+      'You need a transaction. Without one, the lock is released as soon as the SELECT finishes.',
+      'Every place that reads and then changes this row must use UPDLOCK. Code that reads with a plain SELECT can still overwrite the row with an old number.',
+      'People who only read the row are not blocked by the U lock.',
+      'Keep the transaction short. If you have to wait for a user to edit a form, use rowversion from the Optimistic concurrency section below.',
+    ],
     isolationHeading: 'Isolation level: how long do reads hold locks?',
     isolationIntro: 'The isolation level decides which changes from other people your transaction can see. The lower the level, the more of these three problems you can get:',
     isolationProblems: [
@@ -1270,7 +1288,7 @@ const en: typeof vi = {
       'SQL Server usually locks single rows, and switches to a table lock when one statement holds too many locks.',
       'X locks are held until COMMIT or ROLLBACK, so shorter transactions are better.',
       'EF Core opens a transaction when SaveChanges has several statements. You only open one yourself to group several saves.',
-      'A transaction alone does not stop lost updates. Use a conditional UPDATE or rowversion.',
+      'A transaction alone does not stop lost updates. Use a conditional UPDATE, UPDLOCK or rowversion.',
     ],
   },
 
