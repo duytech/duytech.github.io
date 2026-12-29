@@ -266,6 +266,186 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
 }`,
   },
   {
+    id: 'shop-api',
+    title: 'ShopApi (ASP.NET Core)',
+    prompt: {
+      vi: 'Bài này về bảo mật. API bán hàng này compile được và chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi, nêu kẻ tấn công làm được gì và cách sửa:',
+      en: 'This one is about security. This shop API compiles and works for normal users, but has at least 8 security holes. For each one, find the line that causes it, say what an attacker can do, and how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core và EF Core, SQL Server, frontend React gọi API bằng JWT',
+        'Phần đăng nhập nằm ở service khác. Token chứa id tài khoản và Role, hết hạn sau 15 phút',
+        'Ai cũng đăng ký được tài khoản Customer. Chỉ nhân viên có Role "Admin" được hoàn tiền',
+        'Trang hồ sơ gọi GET api/accounts/me, cho sửa tên và email, rồi gửi lại cả object bằng PUT',
+        'Thư mục manuals chứa file hướng dẫn sử dụng, khách nào cũng được tải',
+      ],
+      en: [
+        'ASP.NET Core and EF Core, SQL Server, a React frontend calls the API with a JWT',
+        'Login is in another service. The token holds the account id and Role, and expires after 15 minutes',
+        'Anyone can sign up for a Customer account. Only staff with the "Admin" Role may refund an order',
+        'The profile page calls GET api/accounts/me, lets the user edit the name and email, then sends the whole object back with PUT',
+        'The manuals folder holds user manuals that every customer may download',
+      ],
+    },
+    hints: {
+      vi: [
+        'Tôi đang xem đơn 1001 của mình, đổi số trên URL thành 1002 thì sao?',
+        'Khách hàng tự gọi API hoàn tiền cho đơn của mình thì sao?',
+        'Tôi tìm sản phẩm với từ khóa %\' OR 1=1 -- thì nhận được gì?',
+        'Mở tab Network trong trình duyệt ở trang hồ sơ, bạn thấy gì mà lẽ ra không được thấy?',
+        'Tôi thêm "role": "Admin" vào request sửa hồ sơ, rồi đăng nhập lại thì sao?',
+        'Token bị lộ từ tháng trước, hôm nay còn dùng được không?',
+        'Tôi tải file hướng dẫn có tên ../appsettings.json thì sao?',
+        'Hoàn tiền cho một đơn không tồn tại, thông báo lỗi cho kẻ tấn công biết những gì?',
+      ],
+      en: [
+        'I am looking at my order 1001. What if I change the number in the URL to 1002?',
+        'What if a customer calls the refund API for their own order?',
+        'What do I get when I search for the keyword %\' OR 1=1 -- ?',
+        'Open the Network tab in the browser on the profile page. What do you see that should not be there?',
+        'What if I add "role": "Admin" to the request that updates my profile, then log in again?',
+        'A token leaked last month. Does it still work today?',
+        'What if I download a manual named ../appsettings.json?',
+        'You refund an order that does not exist. What does the error message tell an attacker?',
+      ],
+    },
+    language: 'csharp',
+    code: `// Program.cs
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Shop");
+var signingKeyBytes = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SigningKey"]!);
+
+builder.Services.AddControllers();
+builder.Services.AddDbContext<ShopDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidIssuer = "shop-login",
+            ValidAudience = "shop-api",
+            IssuerSigningKey = new SymmetricSecurityKey(signingKeyBytes),
+            ValidateLifetime = false
+        };
+    });
+
+var app = builder.Build();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+
+public class Account
+{
+    public int Id { get; set; }
+    public string Email { get; set; } = "";
+    public string DisplayName { get; set; } = "";
+    public string PasswordHash { get; set; } = "";
+    public string Role { get; set; } = "Customer";
+}
+
+public class Order
+{
+    public int Id { get; set; }
+    public int AccountId { get; set; }
+    public string ProductName { get; set; } = "";
+    public decimal Total { get; set; }
+    public bool IsRefunded { get; set; }
+}
+
+public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+{
+    public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<Order> Orders => Set<Order>();
+}
+
+[ApiController]
+[Authorize]
+[Route("api/orders")]
+public class OrdersController(ShopDbContext database) : ControllerBase
+{
+    private int CurrentAccountId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+    [HttpGet("{orderId:int}")]
+    public async Task<ActionResult<Order>> GetOrder(int orderId)
+    {
+        var order = await database.Orders.FindAsync(orderId);
+        if (order is null)
+        {
+            return NotFound();
+        }
+
+        return order;
+    }
+
+    [HttpGet("search")]
+    public async Task<List<Order>> SearchMyOrders(string keyword)
+    {
+        var query = $"SELECT * FROM Orders WHERE AccountId = {CurrentAccountId} AND ProductName LIKE N'%{keyword}%'";
+        return await database.Orders.FromSqlRaw(query).ToListAsync();
+    }
+
+    [HttpPost("{orderId:int}/refund")]
+    public async Task<IActionResult> RefundOrder(int orderId)
+    {
+        try
+        {
+            var order = await database.Orders.SingleAsync(candidate => candidate.Id == orderId);
+            order.IsRefunded = true;
+            await database.SaveChangesAsync();
+            return NoContent();
+        }
+        catch (Exception exception)
+        {
+            return StatusCode(500, exception.ToString());
+        }
+    }
+}
+
+[ApiController]
+[Authorize]
+[Route("api/accounts/me")]
+public class MyAccountController(ShopDbContext database) : ControllerBase
+{
+    private int CurrentAccountId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+    [HttpGet]
+    public async Task<Account> GetMyAccount()
+    {
+        return await database.Accounts.SingleAsync(account => account.Id == CurrentAccountId);
+    }
+
+    [HttpPut]
+    public async Task<IActionResult> UpdateMyAccount(Account changedAccount)
+    {
+        changedAccount.Id = CurrentAccountId;
+        database.Accounts.Update(changedAccount);
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+}
+
+[ApiController]
+[Authorize]
+[Route("api/manuals")]
+public class ManualsController(IWebHostEnvironment environment) : ControllerBase
+{
+    [HttpGet]
+    public IActionResult DownloadManual(string fileName)
+    {
+        var manualPath = Path.Combine(environment.ContentRootPath, "manuals", fileName);
+        if (!System.IO.File.Exists(manualPath))
+        {
+            return NotFound();
+        }
+
+        return PhysicalFile(manualPath, "application/octet-stream", Path.GetFileName(manualPath));
+    }
+}`,
+  },
+  {
     id: 'money-transfer',
     title: 'MoneyTransfer (SQL Server)',
     prompt: {
