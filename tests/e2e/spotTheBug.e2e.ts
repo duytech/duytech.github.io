@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { questions } from '../../src/spotTheBug/questions'
 
 test('the list opens one question on its own page', async ({ page }) => {
   await page.goto('/spot-the-bug')
@@ -8,6 +9,13 @@ test('the list opens one question on its own page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'ReportWorker (C#)' })).toBeVisible()
   await expect(page.getByText('public class ReportWorker')).toBeVisible()
   await expect(page.getByText('OrderService')).toHaveCount(0)
+})
+
+test('the list shows every question once, in groups', async ({ page }) => {
+  await page.goto('/spot-the-bug')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Backend', 'Frontend', 'Full stack', 'System design'])
+  await expect(page.getByRole('main').getByRole('link')).toHaveCount(questions.length)
+  await expect(page.getByRole('list', { name: 'Full stack' }).getByRole('link')).toHaveText(['AppointmentBooking (React + .NET)'])
 })
 
 test('hints stay hidden until the reader opens them, and show only for a question that has them', async ({ page }) => {
