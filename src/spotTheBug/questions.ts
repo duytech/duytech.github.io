@@ -637,6 +637,128 @@ export function ChatRoom({ roomId }: ChatRoomProps) {
 }`,
   },
   {
+    id: 'order-board',
+    title: 'OrderBoard (Angular + TypeScript)',
+    prompt: {
+      vi: 'Component xem đơn hàng của kho này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This warehouse order component has no TypeScript errors but has at least 7 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'Angular 22, standalone component, không dùng zone.js, change detection mặc định (OnPush)',
+        'Component cha đổi warehouseId khi người dùng chọn kho khác',
+        'Danh sách tự làm mới mỗi 30 giây',
+        'API trả về mảng Order khi thành công, thỉnh thoảng trả lỗi 500',
+        'Request gửi trước có thể trả lời sau',
+      ],
+      en: [
+        'Angular 22, standalone component, no zone.js, default change detection (OnPush)',
+        'The parent changes warehouseId when the user picks another warehouse',
+        'The list refreshes itself every 30 seconds',
+        'The API returns an array of Order on success, and sometimes returns a 500 error',
+        'A request that was sent first can be answered last',
+      ],
+    },
+    hints: {
+      vi: [
+        'Đổi sang kho khác, vì sao danh sách vẫn là của kho cũ, đến lần làm mới sau mới đổi?',
+        'Tìm "an" rồi tìm "anh", vì sao đôi khi lại ra kết quả của "an"?',
+        'Server lỗi một lần, vì sao sau đó gõ từ khóa khác thì không tìm ngay nữa?',
+        'Tải đơn hàng bị lỗi, vì sao thông báo lỗi không hiện ra ngay?',
+        'Mở rồi rời trang này 5 lần, vì sao request vẫn được gửi đều?',
+        'Đơn đã hiện "Packed", vì sao số đơn đã đóng gói không tăng?',
+        'Vì sao đơn vừa đánh dấu "Packed" lại trở về như cũ sau lần làm mới?',
+      ],
+      en: [
+        'You pick another warehouse. Why does the list still show the old one until the next refresh?',
+        'You search for "an" and then "anh". Why do you sometimes get the results for "an"?',
+        'The server fails once. Why does typing another keyword no longer search right away?',
+        'Loading the orders fails. Why does the error message not show right away?',
+        'You open and leave this page 5 times. Why do requests keep being sent?',
+        'The order already says "Packed". Why does the number of packed orders not go up?',
+        'You just marked an order as packed. Why does it go back after the next refresh?',
+      ],
+    },
+    language: 'tsx',
+    code: `import { HttpClient } from '@angular/common/http'
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core'
+import { BehaviorSubject, EMPTY, catchError, debounceTime, interval, mergeMap } from 'rxjs'
+
+interface Order {
+  id: number
+  customerName: string
+  isPacked: boolean
+}
+
+@Component({
+  selector: 'app-order-board',
+  template: \`
+    <h2>Warehouse {{ warehouseId() }}</h2>
+    <input aria-label="Search orders" (input)="search($event)" />
+
+    @if (errorMessage) {
+      <p role="alert">{{ errorMessage }}</p>
+    }
+    <p>{{ packedCount() }} of {{ orders().length }} orders packed</p>
+
+    <ul>
+      @for (order of orders(); track order.id) {
+        <li>
+          {{ order.customerName }}
+          @if (order.isPacked) {
+            <strong>Packed</strong>
+          } @else {
+            <button type="button" (click)="markAsPacked(order)">Mark as packed</button>
+          }
+        </li>
+      }
+    </ul>
+  \`,
+})
+export class OrderBoard implements OnInit {
+  private readonly http = inject(HttpClient)
+  private readonly keywords = new BehaviorSubject('')
+
+  readonly warehouseId = input.required<number>()
+  readonly orders = signal<Order[]>([])
+  readonly packedCount = computed(() => this.orders().filter((order) => order.isPacked).length)
+  errorMessage = ''
+
+  ngOnInit() {
+    this.keywords
+      .pipe(
+        debounceTime(300),
+        mergeMap((keyword) => this.fetchOrders(keyword)),
+        catchError(() => {
+          this.errorMessage = 'Could not load the orders.'
+          return EMPTY
+        }),
+      )
+      .subscribe((orders) => this.orders.set(orders))
+
+    interval(30_000)
+      .pipe(mergeMap(() => this.fetchOrders(this.keywords.value)))
+      .subscribe((orders) => this.orders.set(orders))
+  }
+
+  search(event: Event) {
+    const searchInput = event.target as HTMLInputElement
+    this.keywords.next(searchInput.value)
+  }
+
+  markAsPacked(order: Order) {
+    order.isPacked = true
+    this.orders.set(this.orders())
+    this.http.post(\`/api/orders/\${order.id}/pack\`, {})
+  }
+
+  private fetchOrders(keyword: string) {
+    const url = \`/api/warehouses/\${this.warehouseId()}/orders\`
+    return this.http.get<Order[]>(url, { params: { keyword } })
+  }
+}`,
+  },
+  {
     id: 'flash-sale-design',
     title: 'Flash sale (System design)',
     prompt: {
