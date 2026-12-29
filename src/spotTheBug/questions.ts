@@ -1361,6 +1361,247 @@ export function AppointmentBooking({ doctorId }: AppointmentBookingProps) {
 }`,
   },
   {
+    id: 'micro-frontend',
+    title: 'MicroFrontend (React + Module Federation)',
+    prompt: {
+      vi: 'Trang bán hàng này gồm 2 app React của 2 team: shell (khung trang, menu) và checkout (thanh toán). Mỗi team chạy riêng app của mình đều ổn, nhưng ghép lại có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao chạy riêng không thấy và nêu cách sửa:',
+      en: 'This shop has 2 React apps from 2 teams: shell (page frame, menu) and checkout (payment). Each app works when its team runs it alone, but together they have at least 8 bugs. For each bug, find the line that causes it, explain why it does not show when the app runs alone, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'React 19, TypeScript, Webpack 5 Module Federation. Hai team deploy riêng',
+        'shell ở https://shop.example.com, checkout ở https://checkout.example.com',
+        'API của checkout ở https://checkout.example.com/api, đã cho phép shell gọi (CORS)',
+        'Phần loader, file index.ts (chỉ gọi import("./bootstrap")) và khai báo kiểu cho checkout/CheckoutPage đã được lược bỏ',
+        'Người dùng luôn mở trang qua shell',
+      ],
+      en: [
+        'React 19, TypeScript, Webpack 5 Module Federation. The two teams deploy separately',
+        'shell is at https://shop.example.com, checkout is at https://checkout.example.com',
+        'The checkout API is at https://checkout.example.com/api and already allows calls from shell (CORS)',
+        'The loaders, the index.ts files (they only call import("./bootstrap")) and the type declaration of checkout/CheckoutPage are left out',
+        'Users always open the site through shell',
+      ],
+    },
+    hints: {
+      vi: [
+        'Vì sao trình duyệt tìm các file JavaScript của checkout ở shop.example.com và nhận lỗi 404?',
+        'File đã tải đủ, vì sao trang thanh toán báo "Cannot read properties of null (reading \'useState\')"?',
+        'Server của checkout bị sập, vì sao cả menu và trang chủ cũng biến mất?',
+        'Vì sao giỏ hàng luôn báo không tải được, dù API của checkout vẫn chạy?',
+        'Mở trang thanh toán, vì sao các nút trên menu của shell cũng đổi màu cam?',
+        'Xóa một món khỏi giỏ, vì sao số bên cạnh chữ "Cart" biến mất?',
+        'Đang dùng giao diện tối, nhập địa chỉ rồi tải lại trang, vì sao giao diện về lại sáng?',
+        'Đặt hàng xong, URL đã là /orders, vì sao màn hình vẫn là trang thanh toán?',
+      ],
+      en: [
+        'Why does the browser look for the JavaScript files of checkout on shop.example.com and get a 404?',
+        'All files are loaded. Why does the checkout page fail with "Cannot read properties of null (reading \'useState\')"?',
+        'The checkout server is down. Why do the menu and the home page disappear too?',
+        'Why does the cart always say it could not be loaded, although the checkout API is running?',
+        'You open the checkout page. Why do the menu buttons of shell turn orange too?',
+        'You remove one item from the cart. Why does the number next to "Cart" disappear?',
+        'You use the dark theme, type an address and reload the page. Why is the theme light again?',
+        'The order is placed and the URL is /orders. Why does the screen still show the checkout page?',
+      ],
+    },
+    language: 'tsx',
+    code: `// ===== shell/webpack.config.js =====
+const { ModuleFederationPlugin } = require('webpack').container
+
+module.exports = {
+  entry: './src/index.ts',
+  output: { publicPath: '/' },
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'shell',
+      remotes: {
+        checkout: 'checkout@https://checkout.example.com/remoteEntry.js',
+      },
+      shared: {
+        react: { singleton: true },
+        'react-dom': { singleton: true },
+      },
+    }),
+  ],
+}
+
+// ===== checkout/webpack.config.js =====
+const { ModuleFederationPlugin } = require('webpack').container
+
+module.exports = {
+  entry: './src/index.ts',
+  output: { publicPath: '/' },
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'checkout',
+      filename: 'remoteEntry.js',
+      exposes: {
+        './CheckoutPage': './src/CheckoutPage.tsx',
+      },
+    }),
+  ],
+}
+
+// ===== shell/src/Shell.tsx =====
+import { Suspense, lazy, useEffect, useState } from 'react'
+
+const CheckoutPage = lazy(() => import('checkout/CheckoutPage'))
+
+interface CartChangedDetail {
+  count: number
+}
+
+function readSavedTheme(): string {
+  const savedSettings = localStorage.getItem('settings')
+  const settings = savedSettings ? JSON.parse(savedSettings) : {}
+  return settings.theme ?? 'light'
+}
+
+export function Shell() {
+  const [path, setPath] = useState(window.location.pathname)
+  const [theme, setTheme] = useState(readSavedTheme)
+  const [cartCount, setCartCount] = useState(0)
+
+  useEffect(() => {
+    function handlePopState() {
+      setPath(window.location.pathname)
+    }
+
+    function handleCartChanged(event: Event) {
+      const cartChangedEvent = event as CustomEvent<CartChangedDetail>
+      setCartCount(cartChangedEvent.detail.count)
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    window.addEventListener('cart-changed', handleCartChanged)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+      window.removeEventListener('cart-changed', handleCartChanged)
+    }
+  }, [])
+
+  function openPage(newPath: string) {
+    window.history.pushState(null, '', newPath)
+    setPath(newPath)
+  }
+
+  function toggleTheme() {
+    const newTheme = theme === 'light' ? 'dark' : 'light'
+    setTheme(newTheme)
+    localStorage.setItem('settings', JSON.stringify({ theme: newTheme }))
+  }
+
+  return (
+    <div className={theme}>
+      <nav>
+        <button type="button" onClick={() => openPage('/')}>Home</button>
+        <button type="button" onClick={() => openPage('/checkout')}>Checkout</button>
+        <button type="button" onClick={toggleTheme}>Change theme</button>
+        <span>Cart: {cartCount}</span>
+      </nav>
+
+      {path === '/' && <h1>Welcome</h1>}
+      {path === '/orders' && <h1>Your orders</h1>}
+      {path === '/checkout' && (
+        <Suspense fallback={<p>Loading...</p>}>
+          <CheckoutPage />
+        </Suspense>
+      )}
+    </div>
+  )
+}
+
+// ===== checkout/src/CheckoutPage.tsx =====
+import { useEffect, useState } from 'react'
+
+interface CartItem {
+  productId: number
+  name: string
+}
+
+const pageStyles = \`
+  button { background: orange; }
+  .cart-item { display: flex; }
+\`
+
+function readSavedAddress(): string {
+  const savedSettings = localStorage.getItem('settings')
+  const settings = savedSettings ? JSON.parse(savedSettings) : {}
+  return settings.address ?? ''
+}
+
+export default function CheckoutPage() {
+  const [items, setItems] = useState<CartItem[]>([])
+  const [address, setAddress] = useState(readSavedAddress)
+  const [errorMessage, setErrorMessage] = useState('')
+
+  useEffect(() => {
+    async function loadCart() {
+      try {
+        const response = await fetch('/api/cart')
+        const loadedItems = (await response.json()) as CartItem[]
+        setItems(loadedItems)
+      } catch {
+        setErrorMessage('Could not load the cart.')
+      }
+    }
+
+    loadCart()
+  }, [])
+
+  function changeAddress(newAddress: string) {
+    setAddress(newAddress)
+    localStorage.setItem('settings', JSON.stringify({ address: newAddress }))
+  }
+
+  function removeItem(productId: number) {
+    const remainingItems = items.filter((item) => item.productId !== productId)
+    setItems(remainingItems)
+
+    const detail = { itemCount: remainingItems.length }
+    window.dispatchEvent(new CustomEvent('cart-changed', { detail }))
+  }
+
+  async function placeOrder() {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items, address }),
+    })
+    if (!response.ok) {
+      setErrorMessage('Could not place the order.')
+      return
+    }
+
+    window.history.pushState(null, '', '/orders')
+  }
+
+  return (
+    <main>
+      <style>{pageStyles}</style>
+      <h1>Checkout</h1>
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+
+      {items.map((item) => (
+        <div key={item.productId} className="cart-item">
+          {item.name}
+          <button type="button" onClick={() => removeItem(item.productId)}>
+            Remove {item.name}
+          </button>
+        </div>
+      ))}
+
+      <label>
+        Address
+        <input value={address} onChange={(event) => changeAddress(event.target.value)} />
+      </label>
+      <button type="button" onClick={placeOrder}>Place order</button>
+    </main>
+  )
+}`,
+  },
+  {
     id: 'order-board',
     title: 'OrderBoard (Angular + TypeScript)',
     prompt: {
