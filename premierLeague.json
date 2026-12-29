@@ -4935,13 +4935,29 @@
    "strAwayTeam": "Leeds United",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "3",
+   "strStatus": "LIVE",
    "strPostponed": "no",
    "strVideo": null,
    "homeScorers": [],
-   "awayScorers": []
+   "awayScorers": [
+    {
+     "player": "Justin",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Elvedi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "180",
@@ -4950,13 +4966,25 @@
    "strAwayTeam": "Brighton and Hove Albion",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "1",
+   "strStatus": "LIVE",
    "strPostponed": "no",
    "strVideo": null,
-   "homeScorers": [],
-   "awayScorers": []
+   "homeScorers": [
+    {
+     "player": "Marmoush",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "174",
@@ -4965,9 +4993,9 @@
    "strAwayTeam": "Manchester City",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "0",
+   "strStatus": "LIVE",
    "strPostponed": "no",
    "strVideo": null,
    "homeScorers": [],
