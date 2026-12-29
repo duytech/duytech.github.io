@@ -266,6 +266,139 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
 }`,
   },
   {
+    id: 'money-transfer',
+    title: 'MoneyTransfer (SQL Server)',
+    prompt: {
+      vi: 'Các stored procedure chuyển tiền và báo cáo này tạo được, chạy được nhưng có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'These stored procedures for money transfers and reports can be created and run, but they have at least 8 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'SQL Server, isolation level mặc định (READ COMMITTED), nhiều người chuyển tiền cùng lúc',
+        'App đã kiểm tra số tiền lớn hơn 0, và coi là chuyển thành công nếu không nhận được lỗi',
+        'Nạp tiền mặt cũng là một dòng trong Transfers, với FromAccountId là NULL',
+        'Bảng Transfers có trigger ghi thêm một dòng vào bảng AuditLog, bảng này cũng có cột IDENTITY',
+        'Bảng Transfers có 50 triệu dòng, CreatedAt lưu theo giờ UTC và báo cáo cũng tính theo giờ UTC',
+      ],
+      en: [
+        'SQL Server, default isolation level (READ COMMITTED), many people transfer money at the same time',
+        'The app already checks that the amount is greater than 0, and treats a transfer as successful if it gets no error',
+        'A cash deposit is also a row in Transfers, with NULL as FromAccountId',
+        'Transfers has a trigger that adds a row to the AuditLog table, which also has an IDENTITY column',
+        'Transfers has 50 million rows, CreatedAt is stored in UTC and the report uses UTC too',
+      ],
+    },
+    hints: {
+      vi: [
+        'Chuyển 10.50, vì sao người nhận được 11.00?',
+        'Tài khoản có 100, hai người cùng lúc chuyển đi 80, vì sao số dư xuống -60?',
+        'Tài khoản không đủ tiền, vì sao app nhận lỗi "Transaction count after EXECUTE indicates a mismatching number of BEGIN and COMMIT statements"?',
+        'An chuyển cho Bình đúng lúc Bình chuyển cho An, vì sao có lúc một trong hai lần chuyển bị hủy?',
+        'Nhập tài khoản nhận không tồn tại, vì sao app vẫn báo chuyển thành công?',
+        'Vì sao mã giao dịch trả về lại là của một giao dịch khác, hoặc không tồn tại?',
+        'Nhiều tài khoản chưa từng chuyển tiền đi, vì sao GetAccountsWithoutTransfers không trả về dòng nào?',
+        'CreatedAt đã có index, vì sao báo cáo một tháng vẫn đọc cả 50 triệu dòng?',
+      ],
+      en: [
+        'You transfer 10.50. Why does the receiver get 11.00?',
+        'An account has 100, and two people transfer 80 from it at the same time. Why does the balance drop to -60?',
+        'The account does not have enough money. Why does the app get the error "Transaction count after EXECUTE indicates a mismatching number of BEGIN and COMMIT statements"?',
+        'An transfers money to Binh just as Binh transfers money to An. Why is one of the two transfers sometimes cancelled?',
+        'The receiving account does not exist. Why does the app still say the transfer succeeded?',
+        'Why does the returned transfer id belong to another transfer, or not exist at all?',
+        'Many accounts have never sent money. Why does GetAccountsWithoutTransfers return no rows?',
+        'CreatedAt has an index. Why does the report for one month still read all 50 million rows?',
+      ],
+    },
+    language: 'sql',
+    code: `CREATE TABLE dbo.Accounts
+(
+    AccountId INT PRIMARY KEY,
+    OwnerName NVARCHAR(100) NOT NULL,
+    Balance   DECIMAL(18, 2) NOT NULL
+);
+
+CREATE TABLE dbo.Transfers
+(
+    TransferId    BIGINT IDENTITY PRIMARY KEY,
+    FromAccountId INT NULL REFERENCES dbo.Accounts (AccountId),
+    ToAccountId   INT NOT NULL REFERENCES dbo.Accounts (AccountId),
+    Amount        DECIMAL(18, 2) NOT NULL,
+    CreatedAt     DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+
+CREATE INDEX IX_Transfers_CreatedAt ON dbo.Transfers (CreatedAt) INCLUDE (Amount);
+GO
+
+CREATE PROCEDURE dbo.TransferMoney
+    @FromAccountId INT,
+    @ToAccountId   INT,
+    @Amount        DECIMAL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        DECLARE @Balance DECIMAL(18, 2);
+
+        SELECT @Balance = Balance
+        FROM dbo.Accounts
+        WHERE AccountId = @FromAccountId;
+
+        IF @Balance < @Amount
+            RETURN;
+
+        UPDATE dbo.Accounts
+        SET Balance = Balance - @Amount
+        WHERE AccountId = @FromAccountId;
+
+        UPDATE dbo.Accounts
+        SET Balance = Balance + @Amount
+        WHERE AccountId = @ToAccountId;
+
+        INSERT INTO dbo.Transfers (FromAccountId, ToAccountId, Amount)
+        VALUES (@FromAccountId, @ToAccountId, @Amount);
+
+        SELECT @@IDENTITY AS TransferId;
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+
+        PRINT ERROR_MESSAGE();
+    END CATCH
+END;
+GO
+
+CREATE PROCEDURE dbo.GetAccountsWithoutTransfers
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT AccountId, OwnerName
+    FROM dbo.Accounts
+    WHERE AccountId NOT IN (SELECT FromAccountId FROM dbo.Transfers);
+END;
+GO
+
+CREATE PROCEDURE dbo.GetMonthlyReport
+    @Year  INT,
+    @Month INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT COUNT(*) AS TransferCount, SUM(Amount) AS TotalAmount
+    FROM dbo.Transfers
+    WHERE YEAR(CreatedAt) = @Year
+      AND MONTH(CreatedAt) = @Month;
+END;`,
+  },
+  {
     id: 'product-search',
     title: 'ProductSearch (React + TypeScript)',
     prompt: {
