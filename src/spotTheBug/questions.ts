@@ -26,8 +26,14 @@ interface Answer {
   priority: string
 }
 
+const SYSTEM_DESIGN = 'System design'
+
+// In the order the list page shows them. The names are the same in both languages.
+export const questionGroups = ['Backend', 'Frontend', 'Full stack', SYSTEM_DESIGN] as const
+
 export interface Question {
   id: string
+  group: (typeof questionGroups)[number]
   title: string
   prompt: Record<Lang, string>
   context: Record<Lang, string[]>
@@ -46,6 +52,7 @@ const REACT_CONTEXT = 'React 19, function component'
 export const questions: Question[] = [
   {
     id: 'order-service',
+    group: 'Backend',
     title: 'OrderService (C#)',
     prompt: {
       vi: 'Đoạn C# này compile được nhưng có ít nhất 7 lỗi, từ dễ đến khó:',
@@ -118,6 +125,7 @@ export const questions: Question[] = [
   },
   {
     id: 'report-worker',
+    group: 'Backend',
     title: 'ReportWorker (C#)',
     prompt: {
       vi: 'Bài này kết hợp async/concurrency và EF Core performance. Code compile được nhưng có ít nhất 8 lỗi:',
@@ -195,6 +203,7 @@ public record CustomerReport(int CustomerId, string Name, decimal Total);`,
   },
   {
     id: 'email-worker',
+    group: 'Backend',
     title: 'EmailWorker (C#)',
     prompt: {
       vi: 'API đăng ký tài khoản đẩy email vào hàng đợi, worker gửi nền, tối đa 5 email cùng lúc. Code compile được nhưng có ít nhất 6 lỗi:',
@@ -269,6 +278,7 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
   },
   {
     id: 'shop-api',
+    group: 'Backend',
     title: 'ShopApi (Security, ASP.NET Core)',
     prompt: {
       vi: 'Bài này về bảo mật. API bán hàng này compile được và chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi, nêu kẻ tấn công làm được gì và cách sửa:',
@@ -449,6 +459,7 @@ public class ManualsController(IWebHostEnvironment environment) : ControllerBase
   },
   {
     id: 'money-transfer',
+    group: 'Backend',
     title: 'MoneyTransfer (SQL Server)',
     prompt: {
       vi: 'Các stored procedure chuyển tiền và báo cáo này tạo được, chạy được nhưng có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
@@ -582,6 +593,7 @@ END;`,
   },
   {
     id: 'payment-events',
+    group: 'Frontend',
     title: 'PaymentEvents (TypeScript)',
     prompt: {
       vi: 'Các hàm xử lý thanh toán này không có lỗi TypeScript dù đã bật strict, nhưng có ít nhất 8 lỗi bị kiểu dữ liệu che mất. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao TypeScript không báo, và sửa sao cho TypeScript báo được:',
@@ -739,6 +751,7 @@ export function describeLatestEvent(events: PaymentEvent[]): string {
   },
   {
     id: 'product-search',
+    group: 'Frontend',
     title: 'ProductSearch (React + TypeScript)',
     prompt: {
       vi: 'Component tìm sản phẩm này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
@@ -860,6 +873,7 @@ export function ProductSearch({ categoryId }: ProductSearchProps) {
   },
   {
     id: 'checkout-form',
+    group: 'Frontend',
     title: 'CheckoutForm (React + TypeScript)',
     prompt: {
       vi: 'Form đặt hàng này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
@@ -988,6 +1002,7 @@ export function CheckoutForm({ items, savedAddress, onOrderPlaced }: CheckoutFor
   },
   {
     id: 'chat-room',
+    group: 'Frontend',
     title: 'ChatRoom (React + TypeScript)',
     prompt: {
       vi: 'Component chat này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
@@ -1110,6 +1125,7 @@ export function ChatRoom({ roomId }: ChatRoomProps) {
   },
   {
     id: 'appointment-booking',
+    group: 'Full stack',
     title: 'AppointmentBooking (React + .NET)',
     prompt: {
       vi: 'Trang đặt lịch khám này gồm API C# và component React. Từng bên đọc riêng thì có vẻ ổn, không bên nào có lỗi compile, nhưng ghép lại có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi ở cả hai bên, giải thích vì sao và nêu cách sửa:',
@@ -1362,6 +1378,7 @@ export function AppointmentBooking({ doctorId }: AppointmentBookingProps) {
   },
   {
     id: 'micro-frontend',
+    group: 'Frontend',
     title: 'MicroFrontend (React + Module Federation)',
     prompt: {
       vi: 'Trang bán hàng này gồm 2 app React của 2 team: shell (khung trang, menu) và checkout (thanh toán). Mỗi team chạy riêng app của mình đều ổn, nhưng ghép lại có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao chạy riêng không thấy và nêu cách sửa:',
@@ -1603,6 +1620,7 @@ export default function CheckoutPage() {
   },
   {
     id: 'order-board',
+    group: 'Frontend',
     title: 'OrderBoard (Angular + TypeScript)',
     prompt: {
       vi: 'Component xem đơn hàng của kho này không có lỗi TypeScript nhưng có ít nhất 7 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
@@ -1725,6 +1743,7 @@ export class OrderBoard implements OnInit {
   },
   {
     id: 'flash-sale-design',
+    group: SYSTEM_DESIGN,
     title: 'Flash sale (System design)',
     prompt: {
       vi: 'Đây là hệ thống bán hàng có ít nhất 8 vấn đề. Bạn đóng vai senior đang review thiết kế này. Với mỗi vấn đề, bạn nêu 3 ý ngắn: sai ở đâu, hậu quả thực tế (ví dụ khách bị gì, công ty mất gì) và cách sửa.',
@@ -2090,6 +2109,7 @@ await db.SaveChangesAsync(ct);`,
   },
   {
     id: 'chat-design',
+    group: SYSTEM_DESIGN,
     title: 'Chat app (System design)',
     prompt: {
       vi: 'Đây là thiết kế một ứng dụng chat, có ít nhất 10 vấn đề. Bạn đóng vai senior đang review thiết kế này. Với mỗi vấn đề, bạn nêu 3 ý ngắn: sai ở đâu, hậu quả thực tế với người dùng và cách sửa.',
