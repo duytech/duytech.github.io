@@ -269,7 +269,7 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
   },
   {
     id: 'shop-api',
-    title: 'ShopApi (ASP.NET Core)',
+    title: 'ShopApi (Security, ASP.NET Core)',
     prompt: {
       vi: 'Bài này về bảo mật. API bán hàng này compile được và chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi, nêu kẻ tấn công làm được gì và cách sửa:',
       en: 'This one is about security. This shop API compiles and works for normal users, but has at least 8 security holes. For each one, find the line that causes it, say what an attacker can do, and how to fix it:',
