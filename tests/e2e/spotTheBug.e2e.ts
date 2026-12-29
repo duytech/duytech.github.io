@@ -64,6 +64,14 @@ test('the answer stays hidden until the reader opens it', async ({ page }) => {
   await expect(page.locator('details')).toHaveCount(0)
 })
 
+test('a full stack question shows the C# code and the React code', async ({ page }) => {
+  await page.goto('/spot-the-bug/appointment-booking')
+  const codeBlocks = page.getByRole('region', { name: 'AppointmentBooking' })
+  await expect(codeBlocks).toHaveCount(2)
+  await expect(codeBlocks.first()).toContainText('public class AppointmentsController')
+  await expect(codeBlocks.last()).toContainText('export function AppointmentBooking')
+})
+
 test('an unknown question shows the not found page', async ({ page }) => {
   await page.goto('/spot-the-bug/no-such-question')
   await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible()

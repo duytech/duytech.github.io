@@ -42,6 +42,9 @@ export function QuestionPage() {
           <li key={contextLine}>{contextLine}</li>
         ))}
       </ul>
+      {question.csharpCode && (
+        <CodeBlock label={`${text.questionCodeLabel} C#: ${question.title}`} language="csharp" code={question.csharpCode} />
+      )}
       <CodeBlock label={`${text.questionCodeLabel}: ${question.title}`} language={question.language} code={code} />
       {question.design && (
         <>

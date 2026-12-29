@@ -34,6 +34,8 @@ export interface Question {
   design?: Record<Lang, Point[]>
   hints?: Record<Lang, string[]>
   answer?: Record<Lang, Answer>
+  /** The API side of a full stack question, shown above `code`. */
+  csharpCode?: string
   language: string
   code: string | Record<Lang, string>
 }
@@ -1102,6 +1104,258 @@ export function ChatRoom({ roomId }: ChatRoomProps) {
       </ul>
 
       <MessageForm />
+    </section>
+  )
+}`,
+  },
+  {
+    id: 'appointment-booking',
+    title: 'AppointmentBooking (React + .NET)',
+    prompt: {
+      vi: 'Trang đặt lịch khám này gồm API C# và component React. Từng bên đọc riêng thì có vẻ ổn, không bên nào có lỗi compile, nhưng ghép lại có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi ở cả hai bên, giải thích vì sao và nêu cách sửa:',
+      en: 'This appointment page has a C# API and a React component. Each side looks fine on its own and neither has compile errors, but together they have at least 8 bugs. For each bug, find the lines that cause it on both sides, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core với cấu hình JSON mặc định, EF Core, SQL Server lưu DateTime bằng cột datetime2',
+        'React 19, frontend và API cùng một domain',
+        'Người dùng ở Việt Nam (UTC+7)',
+        'idGenerator sinh id có 19 chữ số, không trùng nhau',
+        'Phần đăng nhập và phân quyền đã được lược bỏ, không tính là lỗi',
+      ],
+      en: [
+        'ASP.NET Core with the default JSON settings, EF Core, SQL Server stores DateTime in datetime2 columns',
+        'React 19, the frontend and the API are on the same domain',
+        'The users are in Vietnam (UTC+7)',
+        'idGenerator creates unique ids with 19 digits',
+        'Login and access control are left out and do not count as bugs',
+      ],
+    },
+    hints: {
+      vi: [
+        'Chọn bác sĩ số 2, vì sao vẫn thấy lịch của mọi bác sĩ?',
+        'Đặt lịch lúc 15:00, vì sao trang ghi là đặt lúc 8:00?',
+        'Chọn ngày 30, vì sao lịch được lưu vào ngày 29?',
+        'Lịch đã hủy rồi, vì sao vẫn còn nút "Cancel"?',
+        'Một bệnh nhân không nhập ghi chú, vì sao cả trang bị lỗi?',
+        'Vì sao bấm "Cancel" lại báo không tìm thấy lịch, dù lịch đang hiện trên màn hình?',
+        'Lịch đã lưu vào database, vì sao trang vẫn báo không đặt được?',
+        'Nhập sai số điện thoại, API có trả về lỗi, vì sao form không hiện gì?',
+      ],
+      en: [
+        'You pick doctor 2. Why do you still see the appointments of every doctor?',
+        'You book at 15:00. Why does the page say it was booked at 8:00?',
+        'You pick the 30th. Why is the appointment saved for the 29th?',
+        'The appointment is already cancelled. Why is the "Cancel" button still there?',
+        'One patient leaves the note empty. Why does the whole page crash?',
+        'Why does clicking "Cancel" say the appointment was not found, although it is on the screen?',
+        'The appointment is in the database. Why does the page still say it could not be booked?',
+        'The phone number is wrong and the API returns an error. Why does the form show nothing?',
+      ],
+    },
+    csharpCode: `public enum AppointmentStatus
+{
+    Booked,
+    Cancelled
+}
+
+public class Appointment
+{
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public long Id { get; set; }
+    public int DoctorId { get; set; }
+    public string PatientName { get; set; } = "";
+    public string PhoneNumber { get; set; } = "";
+    public string? Note { get; set; }
+    public DateTime AppointmentDate { get; set; }
+    public AppointmentStatus Status { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class BookAppointmentRequest
+{
+    public int DoctorId { get; set; }
+
+    [Required]
+    public string PatientName { get; set; } = "";
+
+    [RegularExpression(@"^0\\d{9}$", ErrorMessage = "The phone number must have 10 digits and start with 0.")]
+    public string PhoneNumber { get; set; } = "";
+
+    public string? Note { get; set; }
+    public DateTime AppointmentDate { get; set; }
+}
+
+[ApiController]
+[Route("api/appointments")]
+public class AppointmentsController(ClinicDbContext database, IIdGenerator idGenerator) : ControllerBase
+{
+    [HttpGet]
+    public async Task<List<Appointment>> GetAppointments(int? doctorId)
+    {
+        return await database.Appointments
+            .Where(appointment => doctorId == null || appointment.DoctorId == doctorId)
+            .OrderBy(appointment => appointment.AppointmentDate)
+            .ToListAsync();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> BookAppointment(BookAppointmentRequest request)
+    {
+        var appointment = new Appointment
+        {
+            Id = idGenerator.NextId(),
+            DoctorId = request.DoctorId,
+            PatientName = request.PatientName,
+            PhoneNumber = request.PhoneNumber,
+            Note = request.Note,
+            AppointmentDate = request.AppointmentDate.Date,
+            Status = AppointmentStatus.Booked,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        database.Appointments.Add(appointment);
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+
+    [HttpDelete("{appointmentId:long}")]
+    public async Task<IActionResult> CancelAppointment(long appointmentId)
+    {
+        var appointment = await database.Appointments.FindAsync(appointmentId);
+        if (appointment is null)
+        {
+            return NotFound();
+        }
+
+        appointment.Status = AppointmentStatus.Cancelled;
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+}`,
+    language: 'tsx',
+    code: `import { useEffect, useState, type SubmitEvent } from 'react'
+
+interface Appointment {
+  id: number
+  patientName: string
+  note: string
+  appointmentDate: string
+  status: 'Booked' | 'Cancelled'
+  createdAt: string
+}
+
+interface ValidationProblem {
+  errors: { patientName?: string[]; phoneNumber?: string[] }
+}
+
+interface AppointmentBookingProps {
+  doctorId: number
+}
+
+export function AppointmentBooking({ doctorId }: AppointmentBookingProps) {
+  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [reloadCount, setReloadCount] = useState(0)
+  const [phoneNumberError, setPhoneNumberError] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
+
+  useEffect(() => {
+    let isCurrent = true
+
+    async function loadAppointments() {
+      try {
+        const response = await fetch(\`/api/appointments?doctor=\${doctorId}\`)
+        const loadedAppointments = (await response.json()) as Appointment[]
+        if (isCurrent) {
+          setAppointments(loadedAppointments)
+        }
+      } catch {
+        if (isCurrent) {
+          setErrorMessage('Could not load the appointments.')
+        }
+      }
+    }
+
+    loadAppointments()
+    return () => {
+      isCurrent = false
+    }
+  }, [doctorId, reloadCount])
+
+  async function bookAppointment(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setPhoneNumberError('')
+    setErrorMessage('')
+
+    const formData = new FormData(event.currentTarget)
+    const appointmentDate = new Date(\`\${formData.get('appointmentDate')}T00:00\`)
+    const request = {
+      doctorId,
+      patientName: formData.get('patientName'),
+      phoneNumber: formData.get('phoneNumber'),
+      note: formData.get('note') || null,
+      appointmentDate,
+    }
+
+    try {
+      const response = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      })
+      if (response.status === 400) {
+        const problem = (await response.json()) as ValidationProblem
+        setPhoneNumberError(problem.errors.phoneNumber?.[0] ?? '')
+        return
+      }
+
+      const newAppointment = (await response.json()) as Appointment
+      setAppointments((current) => [...current, newAppointment])
+    } catch {
+      setErrorMessage('Could not book the appointment.')
+    }
+  }
+
+  async function cancelAppointment(appointmentId: number) {
+    setErrorMessage('')
+    const response = await fetch(\`/api/appointments/\${appointmentId}\`, { method: 'DELETE' })
+    if (!response.ok) {
+      setErrorMessage('The appointment was not found.')
+      return
+    }
+
+    setReloadCount((current) => current + 1)
+  }
+
+  return (
+    <section>
+      <form onSubmit={bookAppointment}>
+        <input name="patientName" aria-label="Patient name" required />
+        <input name="phoneNumber" aria-label="Phone number" required />
+        {phoneNumberError && <p role="alert">{phoneNumberError}</p>}
+        <input name="appointmentDate" aria-label="Date" type="date" required />
+        <input name="note" aria-label="Note" />
+        <button type="submit">Book</button>
+      </form>
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+
+      <ul>
+        {appointments.map((appointment) => (
+          <li key={appointment.id}>
+            <strong>{appointment.patientName}</strong>
+            <p>Date: {new Date(appointment.appointmentDate).toLocaleDateString()}</p>
+            <p>Booked at: {new Date(appointment.createdAt).toLocaleString()}</p>
+            {appointment.note.trim() !== '' && <p>Note: {appointment.note}</p>}
+            {appointment.status === 'Cancelled' ? (
+              <p>Cancelled</p>
+            ) : (
+              <button type="button" onClick={() => cancelAppointment(appointment.id)}>
+                Cancel
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }`,
