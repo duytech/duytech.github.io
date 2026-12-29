@@ -41,6 +41,20 @@ const ROUND_16 = [
   },
 ]
 
+// Only the football data has scorers, and it has its own match ids.
+const ROUND_16_WITH_SCORERS = ROUND_16.map((match) => {
+  if (match.strHomeTeam !== 'Chelsea') {
+    return match
+  }
+  const homeScorers = [
+    { player: 'Palmer', goals: 1, isOwnGoal: false },
+    { player: 'Konsa', goals: 1, isOwnGoal: true },
+  ]
+  const awayScorers = [{ player: 'Watkins', goals: 1, isOwnGoal: false }]
+
+  return { ...match, idEvent: '16', homeScorers, awayScorers }
+})
+
 // Not in kick-off order, like the API may send them.
 const ROUND_17 = [
   {
@@ -74,7 +88,7 @@ export async function mockMatches(page: Page) {
   await page.route(NEXT_MATCH_URL, (route) => route.fulfill({ json: roundOfMatch(17) }))
   await page.route(LAST_MATCH_URL, (route) => route.fulfill({ json: roundOfMatch(38) }))
   await page.route(FOOTBALL_DATA_URL, (route) => {
-    const matches = [...ROUND_16, ...ROUND_17]
+    const matches = [...ROUND_16_WITH_SCORERS, ...ROUND_17]
 
     return route.fulfill({ json: { season: '2026-2027', matches } })
   })

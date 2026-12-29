@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useText } from '../i18n.ts'
-import { FIRST_ROUND, LAST_ROUND, matchesOfTeam, teamNames } from './matches.ts'
+import { addScorers, FIRST_ROUND, LAST_ROUND, matchesOfTeam, teamNames } from './matches.ts'
 import type { SeasonRound } from './matchesApi.ts'
 import { MatchTable } from './MatchTable.tsx'
 import { TeamSelect } from './TeamSelect.tsx'
@@ -14,7 +14,9 @@ export function PremierLeaguePage() {
   const footballData = useFootballData()
   const [team, setTeam] = useState<string>()
   const seasonRound = selection.seasonRound ?? loaded?.seasonRound
-  const matches = loaded?.matches
+  const isSameSeason = footballData?.season === seasonRound?.season
+  const matchesWithScorers = isSameSeason ? footballData?.matches : undefined
+  const matches = loaded?.matches && addScorers(loaded.matches, matchesWithScorers ?? [])
 
   function chooseRound({ season }: SeasonRound, round: number) {
     setSelection({ seasonRound: { season, round } })
@@ -38,7 +40,6 @@ export function PremierLeaguePage() {
           <div className="salary-results">
             <MatchTable matches={matchesOfTeam(footballData.matches, team)} />
           </div>
-          <p className="hint">{text.premierLeague.teamHint}</p>
         </>
       ) : (
         <>
@@ -86,10 +87,11 @@ export function PremierLeaguePage() {
         </>
       )}
 
+      {footballData && <p className="hint">{text.premierLeague.footballDataHint}</p>}
       <p className="hint">{text.premierLeague.kickoffHint}</p>
       <p className="hint">
         {text.premierLeague.credit} <a href="https://www.thesportsdb.com/">TheSportsDB</a>
-        {team && (
+        {footballData && (
           <>
             , <a href="https://fantasy.premierleague.com/">Fantasy Premier League</a>
           </>
