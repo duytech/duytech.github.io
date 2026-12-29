@@ -579,6 +579,163 @@ BEGIN
 END;`,
   },
   {
+    id: 'payment-events',
+    title: 'PaymentEvents (TypeScript)',
+    prompt: {
+      vi: 'Các hàm xử lý thanh toán này không có lỗi TypeScript dù đã bật strict, nhưng có ít nhất 8 lỗi bị kiểu dữ liệu che mất. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao TypeScript không báo, và sửa sao cho TypeScript báo được:',
+      en: 'These payment functions have no TypeScript errors, even in strict mode, but have at least 8 bugs that the types hide. For each bug, find the line that causes it, explain why TypeScript does not report it, and fix it so that TypeScript would:',
+    },
+    context: {
+      vi: [
+        'TypeScript bật strict, không bật noUncheckedIndexedAccess',
+        'Dữ liệu từ API đã được kiểm tra, luôn đúng với PaymentEvent, Customer và RawSettings',
+        'Loại "disputed" mới được thêm tuần trước: khách khiếu nại và ngân hàng lấy lại tiền từ cửa hàng',
+        'Khách xóa tài khoản thì không còn trong danh sách customers, nhưng các thanh toán cũ vẫn còn',
+        'refundAmount là ô nhập số trong form hoàn tiền, đã kiểm tra là không để trống',
+      ],
+      en: [
+        'TypeScript with strict on and noUncheckedIndexedAccess off',
+        'Data from the API is already checked and always matches PaymentEvent, Customer and RawSettings',
+        'The "disputed" type was added last week: the customer complains and the bank takes the money back from the shop',
+        'Customers who delete their account are no longer in customers, but their old payments are still there',
+        'refundAmount is a number field in the refund form, already checked to be filled in',
+      ],
+    },
+    hints: {
+      vi: [
+        'Vì sao phí giao dịch luôn là NaN?',
+        'Cài đặt chỉ cho hoàn tối đa 1000000, vì sao hoàn 5000000 vẫn được?',
+        'Hoàn 50000, phí ngân hàng 2000, vì sao tổng là 500002000?',
+        'Vì sao trang lịch sử bị lỗi với một số thanh toán cũ?',
+        'Cửa hàng mới mở, chưa có thanh toán nào, vì sao trang tổng quan bị lỗi?',
+        'Ngân hàng đã lấy lại tiền, vì sao số dư không giảm?',
+        'Chưa hoàn tiền cho ai, vì sao tổng tiền đã hoàn lại lớn hơn 0?',
+        'Vì sao trên màn hình có dòng "undefined: order 12"?',
+      ],
+      en: [
+        'Why is the transaction fee always NaN?',
+        'The settings allow a refund of at most 1000000. Why can you still refund 5000000?',
+        'You refund 50000 and the bank fee is 2000. Why is the total 500002000?',
+        'Why does the history page crash for some old payments?',
+        'A new shop has no payments yet. Why does the overview page crash?',
+        'The bank took the money back. Why does the balance not go down?',
+        'Nobody got a refund yet. Why is the refunded total greater than 0?',
+        'Why does the screen show "undefined: order 12"?',
+      ],
+    },
+    language: 'tsx',
+    code: `interface PaymentDetails {
+  orderId: number
+  customerId: number
+  amount: number
+  occurredAt: number
+}
+
+interface PaidEvent extends PaymentDetails {
+  type: 'paid'
+}
+
+interface RefundedEvent extends PaymentDetails {
+  type: 'refunded'
+  reason: string
+}
+
+interface DisputedEvent extends PaymentDetails {
+  type: 'disputed'
+}
+
+export type PaymentEvent = PaidEvent | RefundedEvent | DisputedEvent
+
+export interface Customer {
+  id: number
+  name: string
+}
+
+export interface RawSettings {
+  fee_rate: number
+  bank_fee: number
+  maximum_refund: number
+}
+
+export interface PaymentSettings {
+  feeRate: number
+  bankFee: number
+  maximumRefund: number
+}
+
+const EVENT_LABELS: Record<string, string> = {
+  paid: 'Paid',
+  refunded: 'Refunded',
+}
+
+export function toPaymentSettings(rawSettings: RawSettings): PaymentSettings {
+  const settings = {} as PaymentSettings
+  settings.feeRate = rawSettings.fee_rate
+  settings.bankFee = rawSettings.bank_fee
+  return settings
+}
+
+export function calculateFee(amount: number, settings: any): number {
+  return amount * settings.feeRatio
+}
+
+export function readRefundAmount(formData: FormData): number {
+  return formData.get('refundAmount') as unknown as number
+}
+
+export function isRefundAllowed(refundAmount: number, settings: PaymentSettings): boolean {
+  if (refundAmount > settings.maximumRefund) {
+    return false
+  }
+
+  return true
+}
+
+export function calculateRefundCost(refundAmount: number, settings: PaymentSettings): number {
+  return refundAmount + settings.bankFee
+}
+
+export function getCustomerName(event: PaymentEvent, customers: Customer[]): string {
+  const customer = customers.find((candidate) => candidate.id === event.customerId)
+  return customer!.name
+}
+
+function isRefundedEvent(event: PaymentEvent): event is RefundedEvent {
+  return 'amount' in event
+}
+
+export function calculateRefundedTotal(events: PaymentEvent[]): number {
+  const refundedEvents = events.filter(isRefundedEvent)
+  return refundedEvents.reduce((total, event) => total + event.amount, 0)
+}
+
+function getBalanceChange(event: PaymentEvent): number {
+  switch (event.type) {
+    case 'paid':
+      return event.amount
+    case 'refunded':
+      return -event.amount
+    default:
+      return 0
+  }
+}
+
+export function calculateBalance(events: PaymentEvent[]): number {
+  return events.reduce((balance, event) => balance + getBalanceChange(event), 0)
+}
+
+export function describeEvent(event: PaymentEvent): string {
+  const label = EVENT_LABELS[event.type]
+  return \`\${label}: order \${event.orderId}\`
+}
+
+export function describeLatestEvent(events: PaymentEvent[]): string {
+  const newestFirst = events.toSorted((first, second) => second.occurredAt - first.occurredAt)
+  const latestEvent = newestFirst[0]
+  return describeEvent(latestEvent)
+}`,
+  },
+  {
     id: 'product-search',
     title: 'ProductSearch (React + TypeScript)',
     prompt: {
