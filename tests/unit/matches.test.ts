@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import {
+  addScorers,
   highlightsUrl,
   kickoffDate,
   matchesOfTeam,
@@ -65,6 +66,15 @@ test('teamNames lists each team once, and matchesOfTeam finds its home and away 
   const matches = [awayMatch, homeMatch, otherMatch]
   expect(teamNames(matches)).toEqual(['Aston Villa', 'Leeds United'])
   expect(matchesOfTeam(matches, 'Aston Villa')).toEqual([awayMatch, homeMatch])
+})
+
+test('addScorers finds the match by its teams, not by its id or the return match', () => {
+  const homeScorers = [{ player: 'Watkins', goals: 2, isOwnGoal: false }]
+  const sameMatch = { ...SCHEDULED_MATCH, idEvent: '20', homeScorers, awayScorers: [] }
+  const returnMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
+  const [match, matchWithoutScorers] = addScorers([SCHEDULED_MATCH, returnMatch], [sameMatch])
+  expect(match).toEqual({ ...SCHEDULED_MATCH, homeScorers, awayScorers: [] })
+  expect(matchWithoutScorers.homeScorers).toBeUndefined()
 })
 
 test('sortByKickoff puts the earliest first and unknown times last', () => {

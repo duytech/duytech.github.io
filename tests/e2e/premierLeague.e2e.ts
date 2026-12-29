@@ -69,6 +69,24 @@ test('a finished match links to its Vietnamese highlights, and to the English on
   await expect(vietnameseLink).toHaveAttribute('target', '_blank')
 })
 
+test('lists the scorers under their team, for a round and for a team', async ({ page }) => {
+  await page.goto('/premier-league')
+  await expect(roundHeading(page, 17)).toBeVisible()
+  await expect(page.locator('.scorer-list')).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Vòng trước' }).click()
+  const chelseaMatch = matchRows(page).filter({ hasText: 'Chelsea' })
+  const homeScorers = chelseaMatch.locator('td').nth(1).getByRole('listitem')
+  const awayScorers = chelseaMatch.locator('td').nth(3).getByRole('listitem')
+  await expect(homeScorers).toHaveText(['Palmer', 'Konsa (phản lưới)'])
+  await expect(awayScorers).toHaveText(['Watkins'])
+
+  await page.getByLabel('Đội', { exact: true }).selectOption('Aston Villa')
+  await expect(page.getByRole('heading', { name: 'Aston Villa (2026-2027)' })).toBeVisible()
+  await expect(homeScorers).toHaveText(['Palmer', 'Konsa (phản lưới)'])
+  await expect(awayScorers).toHaveText(['Watkins'])
+})
+
 test('choosing a team shows only its matches, and all teams goes back to the same round', async ({ page }) => {
   await page.goto('/premier-league')
   await page.getByRole('button', { name: 'Vòng trước' }).click()

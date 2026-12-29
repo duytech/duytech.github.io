@@ -6,7 +6,14 @@ import { fetchJson } from '../src/apiUtils.ts'
 import type { FootballData } from '../src/premierLeague/footballDataApi.ts'
 import type { Match } from '../src/premierLeague/matches.ts'
 import { fetchMatches } from '../src/premierLeague/matchesApi.ts'
-import { createFootballData, roundsToFetch, seasonOf, type FantasyFixture, type FantasyTeam } from './footballData.ts'
+import {
+  createFootballData,
+  roundsToFetch,
+  seasonOf,
+  type FantasyFixture,
+  type FantasyPlayer,
+  type FantasyTeam,
+} from './footballData.ts'
 
 const FANTASY_URL = 'https://fantasy.premierleague.com/api'
 const REQUEST_TIMEOUT = 30_000
@@ -28,7 +35,7 @@ async function readKnownMatches(season: string): Promise<Match[]> {
   return previousData.season === season ? previousData.matches : []
 }
 
-const overview = await fetchJson<{ teams: FantasyTeam[] }>(
+const overview = await fetchJson<{ teams: FantasyTeam[]; elements: FantasyPlayer[] }>(
   `${FANTASY_URL}/bootstrap-static/`,
   {},
   AbortSignal.timeout(REQUEST_TIMEOUT),
@@ -50,7 +57,7 @@ for (const round of rounds) {
   }
 }
 
-const footballData = createFootballData(overview.teams, fixtures, sportsDbMatches)
+const footballData = createFootballData(overview.teams, overview.elements, fixtures, sportsDbMatches)
 await writeFile(dataFile, `${JSON.stringify(footballData, null, 1)}\n`)
 const videoCount = footballData.matches.filter((match) => match.strVideo).length
 console.log(`Saved ${footballData.matches.length} matches of ${season}, ${videoCount} with a video; rounds without all videos before this run: ${rounds.join(', ')}`)

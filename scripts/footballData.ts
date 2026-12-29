@@ -1,10 +1,32 @@
 import type { FootballData } from '../src/premierLeague/footballDataApi.ts'
-import { sortByKickoff, type Match } from '../src/premierLeague/matches.ts'
+import { sortByKickoff, type Match, type Scorer } from '../src/premierLeague/matches.ts'
 
 /** A team as Fantasy Premier League sends it, only the fields the script uses. */
 export interface FantasyTeam {
   id: number
   name: string
+}
+
+/** A player as Fantasy Premier League sends it, only the fields the script uses. */
+export interface FantasyPlayer {
+  id: number
+  /** The short name, e.g. "Havertz". */
+  web_name: string
+}
+
+interface FantasyPlayerCount {
+  /** The id of the player. */
+  element: number
+  value: number
+}
+
+interface FantasyStatistic {
+  /** E.g. "goals_scored" or "own_goals". */
+  identifier: string
+  /** The players of the home team. */
+  h: FantasyPlayerCount[]
+  /** The players of the away team. */
+  a: FantasyPlayerCount[]
 }
 
 /** A match as Fantasy Premier League sends it, only the fields the script uses. */
@@ -21,6 +43,8 @@ export interface FantasyFixture {
   team_a_score: number | null
   /** True from the final whistle; "finished" only follows when the fantasy points are final. */
   finished_provisional: boolean
+  /** Empty until the match starts. */
+  stats: FantasyStatistic[]
 }
 
 // The other teams have the same name in TheSportsDB, or the start of it, e.g. "Brighton".
@@ -71,8 +95,31 @@ function scoreText(score: number | null): string | null {
   return score === null ? null : String(score)
 }
 
-/** Fixtures and scores from Fantasy Premier League, with the team names, badges and videos of TheSportsDB. */
-export function createFootballData(teams: FantasyTeam[], fixtures: FantasyFixture[], sportsDbMatches: Match[]): FootballData {
+function scorersOf(
+  fixture: FantasyFixture,
+  identifier: 'goals_scored' | 'own_goals',
+  side: 'h' | 'a',
+  playerNames: Map<number, string>,
+): Scorer[] {
+  const statistic = fixture.stats.find((candidate) => candidate.identifier === identifier)
+  const playerCounts = statistic?.[side] ?? []
+  const isOwnGoal = identifier === 'own_goals'
+
+  return playerCounts.flatMap(({ element, value }) => {
+    const player = playerNames.get(element)
+
+    // One unknown player should not stop the whole update.
+    return player ? [{ player, goals: value, isOwnGoal }] : []
+  })
+}
+
+/** Fixtures, scores and scorers from Fantasy Premier League, with the team names, badges and videos of TheSportsDB. */
+export function createFootballData(
+  teams: FantasyTeam[],
+  players: FantasyPlayer[],
+  fixtures: FantasyFixture[],
+  sportsDbMatches: Match[],
+): FootballData {
   const badges = new Map<string, string | null>()
   const videos = new Map<string, string | null>()
   for (const match of sportsDbMatches) {
@@ -83,12 +130,17 @@ export function createFootballData(teams: FantasyTeam[], fixtures: FantasyFixtur
 
   const fullNames = [...badges.keys()]
   const nameById = new Map(teams.map((team) => [team.id, findFullName(team.name, fullNames)]))
+  const playerNames = new Map(players.map((player) => [player.id, player.web_name]))
 
   const matches = fixtures.map((fixture): Match => {
     const homeTeam = nameById.get(fixture.team_h)!
     const awayTeam = nameById.get(fixture.team_a)!
     const hasStarted = fixture.team_h_score !== null
     const startedStatus = fixture.finished_provisional ? 'FT' : 'LIVE'
+    const homeGoals = scorersOf(fixture, 'goals_scored', 'h', playerNames)
+    const awayGoals = scorersOf(fixture, 'goals_scored', 'a', playerNames)
+    const homeOwnGoals = scorersOf(fixture, 'own_goals', 'h', playerNames)
+    const awayOwnGoals = scorersOf(fixture, 'own_goals', 'a', playerNames)
 
     return {
       idEvent: String(fixture.id),
@@ -102,6 +154,8 @@ export function createFootballData(teams: FantasyTeam[], fixtures: FantasyFixtur
       strStatus: hasStarted ? startedStatus : 'NS',
       strPostponed: 'no',
       strVideo: videos.get(`${homeTeam} - ${awayTeam}`) ?? null,
+      homeScorers: [...homeGoals, ...awayOwnGoals],
+      awayScorers: [...awayGoals, ...homeOwnGoals],
     }
   })
 
