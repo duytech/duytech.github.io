@@ -12,7 +12,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=J4334NsIoCs"
+   "strVideo": "https://www.youtube.com/watch?v=J4334NsIoCs",
+   "homeScorers": [
+    {
+     "player": "Saka",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ødegaard",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "4",
@@ -25,7 +43,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=xHYYKDFBPl4"
+   "strVideo": "https://www.youtube.com/watch?v=xHYYKDFBPl4",
+   "homeScorers": [
+    {
+     "player": "Ajayi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mendy",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "3",
@@ -38,7 +69,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=PYOxC2Xv6pQ"
+   "strVideo": "https://www.youtube.com/watch?v=PYOxC2Xv6pQ",
+   "homeScorers": [
+    {
+     "player": "Dewsbury-Hall",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Barry",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "5",
@@ -51,7 +95,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=OaCFl209QX0"
+   "strVideo": "https://www.youtube.com/watch?v=OaCFl209QX0",
+   "homeScorers": [
+    {
+     "player": "Clarke",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Emersonn",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "N.Angulo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "6",
@@ -64,7 +127,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=cVd7Al7rYa8"
+   "strVideo": "https://www.youtube.com/watch?v=cVd7Al7rYa8",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Stach",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "2",
@@ -77,7 +148,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=CnXy2ILOXcI"
+   "strVideo": "https://www.youtube.com/watch?v=CnXy2ILOXcI",
+   "homeScorers": [
+    {
+     "player": "Lewis-Potter",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kayode",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Janelt",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "7",
@@ -90,7 +179,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7R5X-dY1ndw"
+   "strVideo": "https://www.youtube.com/watch?v=7R5X-dY1ndw",
+   "homeScorers": [
+    {
+     "player": "Hinshelwood",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "De Cuyper",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Lindelöf",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "8",
@@ -103,7 +210,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=UlL-GwuyMsw"
+   "strVideo": "https://www.youtube.com/watch?v=UlL-GwuyMsw",
+   "homeScorers": [
+    {
+     "player": "Guéhi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gvardiol",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "9",
@@ -116,7 +242,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=1UCwnQ35las"
+   "strVideo": "https://www.youtube.com/watch?v=1UCwnQ35las",
+   "homeScorers": [
+    {
+     "player": "Elanga",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Willock",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Gakpo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Szoboszlai",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "10",
@@ -129,7 +279,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7g4Gh3SVAeo"
+   "strVideo": "https://www.youtube.com/watch?v=7g4Gh3SVAeo",
+   "homeScorers": [
+    {
+     "player": "King",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gonzalo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Palmer",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "11",
@@ -142,7 +321,26 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=LuVCELWM0BM"
+   "strVideo": "https://www.youtube.com/watch?v=LuVCELWM0BM",
+   "homeScorers": [
+    {
+     "player": "Donnarumma",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Cherki",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "14",
@@ -155,7 +353,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=y7KqSjvN_5s"
+   "strVideo": "https://www.youtube.com/watch?v=y7KqSjvN_5s",
+   "homeScorers": [
+    {
+     "player": "Munoz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Isak",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Gibbs-White",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ndoye",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "12",
@@ -168,7 +390,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=D10x1VG9W04"
+   "strVideo": "https://www.youtube.com/watch?v=D10x1VG9W04",
+   "homeScorers": [
+    {
+     "player": "Scott",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Tarkowski",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "13",
@@ -181,7 +417,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=4Q5tquPhHyw"
+   "strVideo": "https://www.youtube.com/watch?v=4Q5tquPhHyw",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Millar",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "15",
@@ -194,7 +438,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=uwx9nMb_GMA"
+   "strVideo": "https://www.youtube.com/watch?v=uwx9nMb_GMA",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Elanga",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Wissa",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "16",
@@ -207,7 +464,46 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=z4anPQnlAQk"
+   "strVideo": "https://www.youtube.com/watch?v=z4anPQnlAQk",
+   "homeScorers": [
+    {
+     "player": "Palmer",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Neto",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Lavia",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Yalcouyé",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "17",
@@ -220,7 +516,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=IL2JpncBtTk"
+   "strVideo": "https://www.youtube.com/watch?v=IL2JpncBtTk",
+   "homeScorers": [
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Schade",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "19",
@@ -233,7 +543,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=eYe4knZHuxc"
+   "strVideo": "https://www.youtube.com/watch?v=eYe4knZHuxc",
+   "homeScorers": [
+    {
+     "player": "Isidor",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "18",
@@ -246,7 +564,36 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=oKtHiXM1KPA"
+   "strVideo": "https://www.youtube.com/watch?v=oKtHiXM1KPA",
+   "homeScorers": [
+    {
+     "player": "B.Fernandes",
+     "goals": 3,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mbeumo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Greaves",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Davis",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Akpom",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "20",
@@ -259,7 +606,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=9ogC38l8nTU"
+   "strVideo": "https://www.youtube.com/watch?v=9ogC38l8nTU",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Saka",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "21",
@@ -272,7 +627,15 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=P6ZdGvsJ1WM"
+   "strVideo": "https://www.youtube.com/watch?v=P6ZdGvsJ1WM",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Isak",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "27",
@@ -285,7 +648,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=y98uYSsiIpg"
+   "strVideo": "https://www.youtube.com/watch?v=y98uYSsiIpg",
+   "homeScorers": [
+    {
+     "player": "Barnes",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "J.Ramsey",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Thiaw",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "22",
@@ -298,7 +685,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=vHUjlKnvX5o"
+   "strVideo": "https://www.youtube.com/watch?v=vHUjlKnvX5o",
+   "homeScorers": [
+    {
+     "player": "Janelt",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "E.Le Fée",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "23",
@@ -311,7 +712,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=X5r_zwWT2q0"
+   "strVideo": "https://www.youtube.com/watch?v=X5r_zwWT2q0",
+   "homeScorers": [
+    {
+     "player": "Vuskovic",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Bogle",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "24",
@@ -324,7 +739,31 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=p9tM-hHFmoo"
+   "strVideo": "https://www.youtube.com/watch?v=p9tM-hHFmoo",
+   "homeScorers": [
+    {
+     "player": "King",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Palacios",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mitchell",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Chilwell",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "26",
@@ -337,7 +776,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Ey-cQQuvV1g"
+   "strVideo": "https://www.youtube.com/watch?v=Ey-cQQuvV1g",
+   "homeScorers": [
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "28",
@@ -350,7 +797,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=3pY1VaN7j00"
+   "strVideo": "https://www.youtube.com/watch?v=3pY1VaN7j00",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "25",
@@ -363,7 +812,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=GQjR6xYOBHE"
+   "strVideo": "https://www.youtube.com/watch?v=GQjR6xYOBHE",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "30",
@@ -376,7 +827,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Qn1UCyqzzBI"
+   "strVideo": "https://www.youtube.com/watch?v=Qn1UCyqzzBI",
+   "homeScorers": [
+    {
+     "player": "George",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Maitland-Niles",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mbeumo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Šeško",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "29",
@@ -389,7 +864,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=af99CJ4f_yc"
+   "strVideo": "https://www.youtube.com/watch?v=af99CJ4f_yc",
+   "homeScorers": [
+    {
+     "player": "Ødegaard",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "31",
@@ -402,7 +896,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Q9UCBCgrHvk"
+   "strVideo": "https://www.youtube.com/watch?v=Q9UCBCgrHvk",
+   "homeScorers": [
+    {
+     "player": "Alysson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Delap",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Igor Jesus",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "32",
@@ -415,7 +928,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=l6xGfxVKQRU"
+   "strVideo": "https://www.youtube.com/watch?v=l6xGfxVKQRU",
+   "homeScorers": [
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kluivert",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Schade",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "33",
@@ -428,7 +960,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=J42n6v_Nhac"
+   "strVideo": "https://www.youtube.com/watch?v=J42n6v_Nhac",
+   "homeScorers": [
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Belloumi",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "34",
@@ -441,7 +992,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=ojLgWcx1-LQ"
+   "strVideo": "https://www.youtube.com/watch?v=ojLgWcx1-LQ",
+   "homeScorers": [
+    {
+     "player": "Strand Larsen",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Khalaili",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Davis",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Emersonn",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Flemming",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "35",
@@ -454,7 +1034,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=a1cCAEH0McE"
+   "strVideo": "https://www.youtube.com/watch?v=a1cCAEH0McE",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "37",
@@ -467,7 +1049,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=2vIfl_dQIZc"
+   "strVideo": "https://www.youtube.com/watch?v=2vIfl_dQIZc",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "36",
@@ -480,7 +1064,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=qSCuGCI2eZQ"
+   "strVideo": "https://www.youtube.com/watch?v=qSCuGCI2eZQ",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Saka",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Bruno G.",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "38",
@@ -493,7 +1090,35 @@
    "intAwayScore": "5",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=2wpPngasWjE"
+   "strVideo": "https://www.youtube.com/watch?v=2wpPngasWjE",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Dunk",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ayari",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Yalcouyé",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "39",
@@ -506,7 +1131,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=De2YdZcJgy0"
+   "strVideo": "https://www.youtube.com/watch?v=De2YdZcJgy0",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "40",
@@ -519,7 +1152,36 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=T6SVDM4MMK4"
+   "strVideo": "https://www.youtube.com/watch?v=T6SVDM4MMK4",
+   "homeScorers": [
+    {
+     "player": "Bogle",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Okafor",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "L.Miley",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Touré",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "41",
@@ -532,7 +1194,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=1wWUI5Kl-N0"
+   "strVideo": "https://www.youtube.com/watch?v=1wWUI5Kl-N0",
+   "homeScorers": [
+    {
+     "player": "Carvalho",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Anthony",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Thiago",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "48",
@@ -545,7 +1225,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=AgVaYZbzkpE"
+   "strVideo": "https://www.youtube.com/watch?v=AgVaYZbzkpE",
+   "homeScorers": [
+    {
+     "player": "Van Hecke",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gallagher",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Buendía",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Manzambi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "N.Jackson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "42",
@@ -558,7 +1267,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=wxLAoSyE0AE"
+   "strVideo": "https://www.youtube.com/watch?v=wxLAoSyE0AE",
+   "homeScorers": [
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Andrés",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "43",
@@ -571,7 +1298,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=4xiaCi2rf78"
+   "strVideo": "https://www.youtube.com/watch?v=4xiaCi2rf78",
+   "homeScorers": [
+    {
+     "player": "Barry",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "46",
@@ -584,7 +1319,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=_PE26PHNNTU"
+   "strVideo": "https://www.youtube.com/watch?v=_PE26PHNNTU",
+   "homeScorers": [
+    {
+     "player": "Hall",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Willock",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Cho",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "47",
@@ -597,7 +1351,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=XCti2JxZmDk"
+   "strVideo": "https://www.youtube.com/watch?v=XCti2JxZmDk",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Dasilva",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "49",
@@ -610,7 +1372,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=IlmSPd_LxQI"
+   "strVideo": "https://www.youtube.com/watch?v=IlmSPd_LxQI",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Isak",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "44",
@@ -623,7 +1393,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=0py0BrSoADQ"
+   "strVideo": "https://www.youtube.com/watch?v=0py0BrSoADQ",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "45",
@@ -636,7 +1408,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=hgIaOCoVsDQ"
+   "strVideo": "https://www.youtube.com/watch?v=hgIaOCoVsDQ",
+   "homeScorers": [
+    {
+     "player": "Semenyo",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Enzo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Cherki",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Brobbey",
+     "goals": 3,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "50",
@@ -649,7 +1450,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Iw-n4AhB960"
+   "strVideo": "https://www.youtube.com/watch?v=Iw-n4AhB960",
+   "homeScorers": [
+    {
+     "player": "Martinez",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Cunha",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "51",
@@ -662,7 +1477,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=h4GvSktI1BI"
+   "strVideo": "https://www.youtube.com/watch?v=h4GvSktI1BI",
+   "homeScorers": [
+    {
+     "player": "Calafiori",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Bruno G.",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Justin",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "52",
@@ -675,7 +1509,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7JCkPn7J-y4"
+   "strVideo": "https://www.youtube.com/watch?v=7JCkPn7J-y4",
+   "homeScorers": [
+    {
+     "player": "McGinn",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "N.Jackson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Ajer",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Yarmoliuk",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "53",
@@ -688,7 +1546,31 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=mL-qGgJf6Ug"
+   "strVideo": "https://www.youtube.com/watch?v=mL-qGgJf6Ug",
+   "homeScorers": [
+    {
+     "player": "Henderson",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "57",
@@ -701,7 +1583,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=l4Nqsz7MIig"
+   "strVideo": "https://www.youtube.com/watch?v=l4Nqsz7MIig",
+   "homeScorers": [
+    {
+     "player": "O'Shea",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ouattara",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Sessegnon",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "60",
@@ -714,7 +1615,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=B6PiVZOGOXc"
+   "strVideo": "https://www.youtube.com/watch?v=B6PiVZOGOXc",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "De Cuyper",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Hadjam",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "59",
@@ -727,7 +1641,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=28S9RO6OhnY"
+   "strVideo": "https://www.youtube.com/watch?v=28S9RO6OhnY",
+   "homeScorers": [
+    {
+     "player": "Mbeumo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Solanke",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "55",
@@ -740,7 +1668,31 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=rHDpxdbZOrs"
+   "strVideo": "https://www.youtube.com/watch?v=rHDpxdbZOrs",
+   "homeScorers": [
+    {
+     "player": "Yeremy",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Lerma",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kamada",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Ndoye",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "56",
@@ -753,7 +1705,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=nSkWXRgkjCI"
+   "strVideo": "https://www.youtube.com/watch?v=nSkWXRgkjCI",
+   "homeScorers": [
+    {
+     "player": "Belloumi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gelhardt",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Dewsbury-Hall",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Barry",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "58",
@@ -766,7 +1742,25 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=E-Rr8TvJSC4"
+   "strVideo": "https://www.youtube.com/watch?v=E-Rr8TvJSC4",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Cherki",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Doku",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "54",
@@ -779,7 +1773,36 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=6kFtwvfrIIA"
+   "strVideo": "https://www.youtube.com/watch?v=6kFtwvfrIIA",
+   "homeScorers": [
+    {
+     "player": "Rudoni",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Simms",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Cherif",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mfuni",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Botman",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "64",
@@ -792,7 +1815,15 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=tFaw7Qhkh6Q"
+   "strVideo": "https://www.youtube.com/watch?v=tFaw7Qhkh6Q",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Neto",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "62",
@@ -805,7 +1836,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=hPSVl8MxITI"
+   "strVideo": "https://www.youtube.com/watch?v=hPSVl8MxITI",
+   "homeScorers": [
+    {
+     "player": "Lewis-Potter",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Munoz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Isak",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "65",
@@ -818,7 +1868,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=ZoT4QMx2_ys"
+   "strVideo": "https://www.youtube.com/watch?v=ZoT4QMx2_ys",
+   "homeScorers": [
+    {
+     "player": "Iwobi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "67",
@@ -831,7 +1889,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=9Bd8gb6k7hE"
+   "strVideo": "https://www.youtube.com/watch?v=9Bd8gb6k7hE",
+   "homeScorers": [
+    {
+     "player": "Haaland",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Foden",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Maeda",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Flemming",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "68",
@@ -844,7 +1926,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=gxCAKjl_irk"
+   "strVideo": "https://www.youtube.com/watch?v=gxCAKjl_irk",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Manzambi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "61",
@@ -857,7 +1947,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=5uV-0ZX9KKk"
+   "strVideo": "https://www.youtube.com/watch?v=5uV-0ZX9KKk",
+   "homeScorers": [
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "63",
@@ -870,7 +1973,35 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=s4hvAfEs8rE"
+   "strVideo": "https://www.youtube.com/watch?v=s4hvAfEs8rE",
+   "homeScorers": [
+    {
+     "player": "Hinshelwood",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gomez",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ayari",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Canvot",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "66",
@@ -883,7 +2014,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=vZ3d7cuu3rs"
+   "strVideo": "https://www.youtube.com/watch?v=vZ3d7cuu3rs",
+   "homeScorers": [
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mbeumo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "69",
@@ -896,7 +2041,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=5rR7NWafSS4"
+   "strVideo": "https://www.youtube.com/watch?v=5rR7NWafSS4",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Madueke",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "70",
@@ -909,7 +2062,31 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=pDyaurLPeko"
+   "strVideo": "https://www.youtube.com/watch?v=pDyaurLPeko",
+   "homeScorers": [
+    {
+     "player": "Marmoush",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Davies",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Maddison",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Rudoni",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "77",
@@ -922,7 +2099,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=wQAczphZCok"
+   "strVideo": "https://www.youtube.com/watch?v=wQAczphZCok",
+   "homeScorers": [
+    {
+     "player": "Enciso",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "N.Williams",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "72",
@@ -935,7 +2126,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=DceKecuCkKM"
+   "strVideo": "https://www.youtube.com/watch?v=DceKecuCkKM",
+   "homeScorers": [
+    {
+     "player": "N.Jackson",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "71",
@@ -948,7 +2153,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=GTLPc85qrp4"
+   "strVideo": "https://www.youtube.com/watch?v=GTLPc85qrp4",
+   "homeScorers": [
+    {
+     "player": "Gabriel",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Konsa",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "74",
@@ -961,7 +2179,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=xJZ53nV8t1Q"
+   "strVideo": "https://www.youtube.com/watch?v=xJZ53nV8t1Q",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Bobb",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "73",
@@ -974,7 +2200,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=TPKlbCGbDP8"
+   "strVideo": "https://www.youtube.com/watch?v=TPKlbCGbDP8",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Tel",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Penders",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "75",
@@ -987,7 +2226,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=kwlvbl7okEE"
+   "strVideo": "https://www.youtube.com/watch?v=kwlvbl7okEE",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Barnes",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Osula",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "76",
@@ -1000,7 +2252,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=zodn4FJfdng"
+   "strVideo": "https://www.youtube.com/watch?v=zodn4FJfdng",
+   "homeScorers": [
+    {
+     "player": "McBurnie",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "O.Dango",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "78",
@@ -1013,7 +2279,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Ju2qucCkEYI"
+   "strVideo": "https://www.youtube.com/watch?v=Ju2qucCkEYI",
+   "homeScorers": [
+    {
+     "player": "Isak",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "79",
@@ -1026,7 +2305,25 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=wwFPqhC51oY"
+   "strVideo": "https://www.youtube.com/watch?v=wwFPqhC51oY",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Rayan",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "80",
@@ -1039,7 +2336,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=S7xGnHvT8Vo"
+   "strVideo": "https://www.youtube.com/watch?v=S7xGnHvT8Vo",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "84",
@@ -1052,7 +2351,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=OI58_-4ezU8"
+   "strVideo": "https://www.youtube.com/watch?v=OI58_-4ezU8",
+   "homeScorers": [
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Palmer",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "82",
@@ -1065,7 +2377,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=RDmurKN7uJo"
+   "strVideo": "https://www.youtube.com/watch?v=RDmurKN7uJo",
+   "homeScorers": [
+    {
+     "player": "Adli",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "83",
@@ -1078,7 +2403,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=JYed_SWxHaQ"
+   "strVideo": "https://www.youtube.com/watch?v=JYed_SWxHaQ",
+   "homeScorers": [
+    {
+     "player": "Thiago",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Milenković",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "85",
@@ -1091,7 +2429,31 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=0XdKLPbHm-c"
+   "strVideo": "https://www.youtube.com/watch?v=0XdKLPbHm-c",
+   "homeScorers": [
+    {
+     "player": "Rudoni",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Sakamoto",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Awoniyi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "E.Le Fée",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "86",
@@ -1104,7 +2466,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=uY9HSEBuJ98"
+   "strVideo": "https://www.youtube.com/watch?v=uY9HSEBuJ98",
+   "homeScorers": [
+    {
+     "player": "Iroegbunam",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "McBurnie",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Florentino",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Enciso",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "88",
@@ -1117,7 +2503,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=kfkJYSDWNLA"
+   "strVideo": "https://www.youtube.com/watch?v=kfkJYSDWNLA",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Ayari",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "90",
@@ -1130,7 +2524,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=-HLgn5JpE6Y"
+   "strVideo": "https://www.youtube.com/watch?v=-HLgn5JpE6Y",
+   "homeScorers": [
+    {
+     "player": "Van Hecke",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gray",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "81",
@@ -1143,7 +2550,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=EtHymllACi0"
+   "strVideo": "https://www.youtube.com/watch?v=EtHymllACi0",
+   "homeScorers": [
+    {
+     "player": "N.Jackson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Suzuki",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "87",
@@ -1156,7 +2577,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=sjase4s7R0I"
+   "strVideo": "https://www.youtube.com/watch?v=sjase4s7R0I",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "89",
@@ -1169,7 +2598,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=dUKL-nkjzVI"
+   "strVideo": "https://www.youtube.com/watch?v=dUKL-nkjzVI",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Barry",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "94",
@@ -1182,7 +2619,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=I0JRZ49r7Sw"
+   "strVideo": "https://www.youtube.com/watch?v=I0JRZ49r7Sw",
+   "homeScorers": [
+    {
+     "player": "Barry",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Dewsbury-Hall",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Gboho",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "97",
@@ -1195,7 +2651,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=rTZF9PtcZYE"
+   "strVideo": "https://www.youtube.com/watch?v=rTZF9PtcZYE",
+   "homeScorers": [
+    {
+     "player": "Okafor",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "91",
@@ -1208,7 +2672,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=5jq0WWOQr-U"
+   "strVideo": "https://www.youtube.com/watch?v=5jq0WWOQr-U",
+   "homeScorers": [
+    {
+     "player": "Ødegaard",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "95",
@@ -1221,7 +2693,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=W0mJ8IcsSSY"
+   "strVideo": "https://www.youtube.com/watch?v=W0mJ8IcsSSY",
+   "homeScorers": [
+    {
+     "player": "Muniz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "J.Murphy",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "99",
@@ -1234,7 +2720,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=jGW0vt6rMLM"
+   "strVideo": "https://www.youtube.com/watch?v=jGW0vt6rMLM",
+   "homeScorers": [
+    {
+     "player": "Delap",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Jair Cunha",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Cherki",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "92",
@@ -1247,7 +2752,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7eUjJEXlcGE"
+   "strVideo": "https://www.youtube.com/watch?v=7eUjJEXlcGE",
+   "homeScorers": [
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gomez",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "93",
@@ -1260,7 +2778,31 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=RdejiWAqcBQ"
+   "strVideo": "https://www.youtube.com/watch?v=RdejiWAqcBQ",
+   "homeScorers": [
+    {
+     "player": "Nketiah",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Wirtz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mac Allister",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Isak",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "96",
@@ -1273,7 +2815,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=NZputnEo6Gs"
+   "strVideo": "https://www.youtube.com/watch?v=NZputnEo6Gs",
+   "homeScorers": [
+    {
+     "player": "Clarke",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Davis",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "100",
@@ -1286,7 +2847,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=8jYftFpe_tY"
+   "strVideo": "https://www.youtube.com/watch?v=8jYftFpe_tY",
+   "homeScorers": [
+    {
+     "player": "E.Le Fée",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "98",
@@ -1299,7 +2868,51 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=hxkxteCB62k"
+   "strVideo": "https://www.youtube.com/watch?v=hxkxteCB62k",
+   "homeScorers": [
+    {
+     "player": "Tielemans",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Dorgu",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "B.Fernandes",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Zirkzee",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "McGinn",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Alysson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "N.Jackson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Goretzka",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "108",
@@ -1312,7 +2925,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=1uF4loZpNlY"
+   "strVideo": "https://www.youtube.com/watch?v=1uF4loZpNlY",
+   "homeScorers": [
+    {
+     "player": "Anderson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Muniz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "101",
@@ -1325,7 +2952,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=TZSf2qjSAX4"
+   "strVideo": "https://www.youtube.com/watch?v=TZSf2qjSAX4",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "102",
@@ -1338,7 +2967,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=p0YI3gesOH4"
+   "strVideo": "https://www.youtube.com/watch?v=p0YI3gesOH4",
+   "homeScorers": [
+    {
+     "player": "Kluivert",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Evanilson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "104",
@@ -1351,7 +2993,31 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7FO9vPbudn4"
+   "strVideo": "https://www.youtube.com/watch?v=7FO9vPbudn4",
+   "homeScorers": [
+    {
+     "player": "Emegha",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Okafor",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Aaronson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "105",
@@ -1364,7 +3030,36 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=BjRRRrrTGkc"
+   "strVideo": "https://www.youtube.com/watch?v=BjRRRrrTGkc",
+   "homeScorers": [
+    {
+     "player": "Sakamoto",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Awoniyi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "McNeil",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Yeremy",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Strand Larsen",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "110",
@@ -1377,7 +3072,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=-f5rhR4zQiY"
+   "strVideo": "https://www.youtube.com/watch?v=-f5rhR4zQiY",
+   "homeScorers": [
+    {
+     "player": "Solanke",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Williams-Barnett",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "109",
@@ -1390,7 +3098,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=R_680r02Lio"
+   "strVideo": "https://www.youtube.com/watch?v=R_680r02Lio",
+   "homeScorers": [
+    {
+     "player": "Thiaw",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Barnes",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Eze",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Madueke",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "106",
@@ -1403,7 +3135,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=FKCFZFOT3Tc"
+   "strVideo": "https://www.youtube.com/watch?v=FKCFZFOT3Tc",
+   "homeScorers": [
+    {
+     "player": "McBurnie",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "107",
@@ -1416,7 +3156,30 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=9bLh_lq4SrI"
+   "strVideo": "https://www.youtube.com/watch?v=9bLh_lq4SrI",
+   "homeScorers": [
+    {
+     "player": "Wirtz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Szoboszlai",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ngumoha",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Munoz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "103",
@@ -1429,7 +3192,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=wiQR6Nx28ik"
+   "strVideo": "https://www.youtube.com/watch?v=wiQR6Nx28ik",
+   "homeScorers": [
+    {
+     "player": "Lewis-Potter",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Janelt",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Carvalho",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "119",
@@ -1442,7 +3223,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=cPUBveTIYZI"
+   "strVideo": "https://www.youtube.com/watch?v=cPUBveTIYZI",
+   "homeScorers": [
+    {
+     "player": "Gibbs-White",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Igor Jesus",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Emegha",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "117",
@@ -1455,7 +3255,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=u2PYghses3k"
+   "strVideo": "https://www.youtube.com/watch?v=u2PYghses3k",
+   "homeScorers": [
+    {
+     "player": "Longstaff",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Calvert-Lewin",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "118",
@@ -1468,7 +3281,25 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=-eYtIrrHYos"
+   "strVideo": "https://www.youtube.com/watch?v=-eYtIrrHYos",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Wilson",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ajer",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Schade",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "116",
@@ -1481,7 +3312,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=ftHGdZaoano"
+   "strVideo": "https://www.youtube.com/watch?v=ftHGdZaoano",
+   "homeScorers": [
+    {
+     "player": "Davis",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Emersonn",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Alysson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gomes",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "114",
@@ -1494,7 +3349,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=9ER5bjZ4UO0"
+   "strVideo": "https://www.youtube.com/watch?v=9ER5bjZ4UO0",
+   "homeScorers": [
+    {
+     "player": "Frimpong",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Szoboszlai",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "112",
@@ -1507,7 +3376,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=rtr_aDWDIzI"
+   "strVideo": "https://www.youtube.com/watch?v=rtr_aDWDIzI",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Barnes",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "113",
@@ -1520,7 +3397,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Gk4bumI_m0c"
+   "strVideo": "https://www.youtube.com/watch?v=Gk4bumI_m0c",
+   "homeScorers": [
+    {
+     "player": "Wharton",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Strand Larsen",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Slater",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "McBurnie",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Thomas",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "115",
@@ -1533,7 +3439,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=d6R2f9Qq8QM"
+   "strVideo": "https://www.youtube.com/watch?v=d6R2f9Qq8QM",
+   "homeScorers": [
+    {
+     "player": "Muniz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Tavernier",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kluivert",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "120",
@@ -1546,7 +3471,15 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=-maE2V49pIU"
+   "strVideo": "https://www.youtube.com/watch?v=-maE2V49pIU",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Maddison",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "111",
@@ -1559,7 +3492,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=XDmHFmGl5zI"
+   "strVideo": "https://www.youtube.com/watch?v=XDmHFmGl5zI",
+   "homeScorers": [
+    {
+     "player": "J.Timber",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Enzo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "125",
@@ -1572,7 +3529,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=sCAw5wK2wNk"
+   "strVideo": "https://www.youtube.com/watch?v=sCAw5wK2wNk",
+   "homeScorers": [
+    {
+     "player": "Thomas-Asante",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "124",
@@ -1585,7 +3550,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=4n0TIK2XJ3Q"
+   "strVideo": "https://www.youtube.com/watch?v=4n0TIK2XJ3Q",
+   "homeScorers": [
+    {
+     "player": "Colwill",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Estêvão",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mateta",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "126",
@@ -1598,7 +3582,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=7qk4ydBQURs"
+   "strVideo": "https://www.youtube.com/watch?v=7qk4ydBQURs",
+   "homeScorers": [
+    {
+     "player": "McBurnie",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Yates",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "127",
@@ -1611,7 +3609,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=VKA8pnZ0Mic"
+   "strVideo": "https://www.youtube.com/watch?v=VKA8pnZ0Mic",
+   "homeScorers": [
+    {
+     "player": "Wirtz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Barcola",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Isidor",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "128",
@@ -1624,7 +3641,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=xOC1zR6wsB4"
+   "strVideo": "https://www.youtube.com/watch?v=xOC1zR6wsB4",
+   "homeScorers": [
+    {
+     "player": "Enzo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "121",
@@ -1637,7 +3667,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=WPz5uBx1exk"
+   "strVideo": "https://www.youtube.com/watch?v=WPz5uBx1exk",
+   "homeScorers": [
+    {
+     "player": "Gomes",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Madjo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "O'Brien",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "122",
@@ -1650,7 +3699,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=baILuh9H2eU"
+   "strVideo": "https://www.youtube.com/watch?v=baILuh9H2eU",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "123",
@@ -1663,7 +3714,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=tWxsBjjSBqg"
+   "strVideo": "https://www.youtube.com/watch?v=tWxsBjjSBqg",
+   "homeScorers": [
+    {
+     "player": "O.Dango",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Eze",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "129",
@@ -1676,7 +3741,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=1h0SAeSTQoI"
+   "strVideo": "https://www.youtube.com/watch?v=1h0SAeSTQoI",
+   "homeScorers": [
+    {
+     "player": "Barnes",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Shaw",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "130",
@@ -1689,7 +3768,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=OCzxxniQ1Zw"
+   "strVideo": "https://www.youtube.com/watch?v=OCzxxniQ1Zw",
+   "homeScorers": [
+    {
+     "player": "Bergvall",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Muniz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "134",
@@ -1702,7 +3795,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=UA3rj-xqeVg"
+   "strVideo": "https://www.youtube.com/watch?v=UA3rj-xqeVg",
+   "homeScorers": [
+    {
+     "player": "Estêvão",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Caicedo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Emegha",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "131",
@@ -1715,7 +3826,36 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=TcUFYtRaqjU"
+   "strVideo": "https://www.youtube.com/watch?v=TcUFYtRaqjU",
+   "homeScorers": [
+    {
+     "player": "Alysson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Madjo",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mbaye",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mateta",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Yeremy",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "132",
@@ -1728,7 +3868,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=AxuvzuP3k_E"
+   "strVideo": "https://www.youtube.com/watch?v=AxuvzuP3k_E",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Belloumi",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gourna-Douath",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "136",
@@ -1741,7 +3894,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=lhodVnPYiNM"
+   "strVideo": "https://www.youtube.com/watch?v=lhodVnPYiNM",
+   "homeScorers": [
+    {
+     "player": "Calvert-Lewin",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Florentino",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "137",
@@ -1754,7 +3921,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=0Qy_G8K1xbM"
+   "strVideo": "https://www.youtube.com/watch?v=0Qy_G8K1xbM",
+   "homeScorers": [
+    {
+     "player": "Cunha",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "B.Fernandes",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Rudoni",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "139",
@@ -1767,7 +3953,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=pHBbYX_jGIM"
+   "strVideo": "https://www.youtube.com/watch?v=pHBbYX_jGIM",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "133",
@@ -1780,7 +3968,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=n9Q2G1GPM2Q"
+   "strVideo": "https://www.youtube.com/watch?v=n9Q2G1GPM2Q",
+   "homeScorers": [
+    {
+     "player": "Thiago",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "135",
@@ -1793,7 +3995,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=sr6WBgan4-c"
+   "strVideo": "https://www.youtube.com/watch?v=sr6WBgan4-c",
+   "homeScorers": [
+    {
+     "player": "Dewsbury-Hall",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Barry",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Tete",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Larsson",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "138",
@@ -1806,7 +4032,15 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=2GB_zbDeDew"
+   "strVideo": "https://www.youtube.com/watch?v=2GB_zbDeDew",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Hume",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "140",
@@ -1819,7 +4053,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=GS6lpBFoaK0"
+   "strVideo": "https://www.youtube.com/watch?v=GS6lpBFoaK0",
+   "homeScorers": [
+    {
+     "player": "Kudus",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Gabriel",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "145",
@@ -1832,7 +4080,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=BA1TEAcJRaE"
+   "strVideo": "https://www.youtube.com/watch?v=BA1TEAcJRaE",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Lewis-Potter",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Anthony",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "147",
@@ -1845,7 +4106,20 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=fkllJpTk5Gk"
+   "strVideo": "https://www.youtube.com/watch?v=fkllJpTk5Gk",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Fernandez-Pardo",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "O'Shea",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ]
   },
   {
    "idEvent": "148",
@@ -1858,7 +4132,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=z3wZz6T5z3A"
+   "strVideo": "https://www.youtube.com/watch?v=z3wZz6T5z3A",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "149",
@@ -1871,7 +4147,41 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=vzFtX1wyCSA"
+   "strVideo": "https://www.youtube.com/watch?v=vzFtX1wyCSA",
+   "homeScorers": [
+    {
+     "player": "Ndiaye",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Colwill",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Colwill",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Palmer",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "141",
@@ -1884,7 +4194,31 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=uwP_SngAgT4"
+   "strVideo": "https://www.youtube.com/watch?v=uwP_SngAgT4",
+   "homeScorers": [
+    {
+     "player": "Ødegaard",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Bruno G.",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Hill",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "142",
@@ -1897,7 +4231,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=hGsFZ80C-50"
+   "strVideo": "https://www.youtube.com/watch?v=hGsFZ80C-50",
+   "homeScorers": [
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Dibling",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "150",
@@ -1910,7 +4263,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=P_h-9-l0O-A"
+   "strVideo": "https://www.youtube.com/watch?v=P_h-9-l0O-A",
+   "homeScorers": [
+    {
+     "player": "O'Nien",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Isidor",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Delap",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ndoye",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "143",
@@ -1923,7 +4300,25 @@
    "intAwayScore": "6",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=TwVZKb6l3XU"
+   "strVideo": "https://www.youtube.com/watch?v=TwVZKb6l3XU",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "N.Jackson",
+     "goals": 3,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Alysson",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Manzambi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "144",
@@ -1936,7 +4331,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=bscki_jMkq8"
+   "strVideo": "https://www.youtube.com/watch?v=bscki_jMkq8",
+   "homeScorers": [
+    {
+     "player": "Mateta",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mbeumo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "146",
@@ -1949,7 +4358,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=T_Ge1iCc_9M"
+   "strVideo": "https://www.youtube.com/watch?v=T_Ge1iCc_9M",
+   "homeScorers": [
+    {
+     "player": "McBurnie",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kinsky",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "153",
@@ -1962,7 +4384,31 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=b1yMLYz7RPk"
+   "strVideo": "https://www.youtube.com/watch?v=b1yMLYz7RPk",
+   "homeScorers": [
+    {
+     "player": "O.Dango",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Barnes",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Joelinton",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Fernandez-Pardo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "152",
@@ -1975,7 +4421,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=bDaKEiU2zO4"
+   "strVideo": "https://www.youtube.com/watch?v=bDaKEiU2zO4",
+   "homeScorers": [
+    {
+     "player": "Silva",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Sakamoto",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "156",
@@ -1988,7 +4448,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=11SEUgriauI"
+   "strVideo": "https://www.youtube.com/watch?v=11SEUgriauI",
+   "homeScorers": [
+    {
+     "player": "Calvert-Lewin",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "James",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "158",
@@ -2001,7 +4474,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=UPop31DHwVY"
+   "strVideo": "https://www.youtube.com/watch?v=UPop31DHwVY",
+   "homeScorers": [
+    {
+     "player": "Haaland",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Ansah",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "157",
@@ -2014,7 +4501,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=sIfT_GD4nZ4"
+   "strVideo": "https://www.youtube.com/watch?v=sIfT_GD4nZ4",
+   "homeScorers": [
+    {
+     "player": "Gakpo",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Maddison",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "154",
@@ -2027,7 +4528,25 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=egZvZl2DN3A"
+   "strVideo": "https://www.youtube.com/watch?v=egZvZl2DN3A",
+   "homeScorers": [
+    {
+     "player": "Gomez",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Minteh",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Groß",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "159",
@@ -2040,7 +4559,26 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=43uuCk_vPQg"
+   "strVideo": "https://www.youtube.com/watch?v=43uuCk_vPQg",
+   "homeScorers": [
+    {
+     "player": "Delap",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ndoye",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Armstrong",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "160",
@@ -2053,7 +4591,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=xXnedSH0xzE"
+   "strVideo": "https://www.youtube.com/watch?v=xXnedSH0xzE",
+   "homeScorers": [
+    {
+     "player": "Danso",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mukiele",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Osorio",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "151",
@@ -2066,7 +4623,31 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Fj83CVU-wnY"
+   "strVideo": "https://www.youtube.com/watch?v=Fj83CVU-wnY",
+   "homeScorers": [
+    {
+     "player": "Hincapie",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Tzolis",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "B.Fernandes",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "155",
@@ -2079,7 +4660,15 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Bok8A8zRau0"
+   "strVideo": "https://www.youtube.com/watch?v=Bok8A8zRau0",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Alysson",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "161",
@@ -2092,7 +4681,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=38u4TQ6R00M"
+   "strVideo": "https://www.youtube.com/watch?v=38u4TQ6R00M",
+   "homeScorers": [
+    {
+     "player": "N.Jackson",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gruev",
+     "goals": 1,
+     "isOwnGoal": true
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "164",
@@ -2105,7 +4707,20 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=uu24vJMDNr4"
+   "strVideo": "https://www.youtube.com/watch?v=uu24vJMDNr4",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Sadiki",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "N.Angulo",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "165",
@@ -2118,7 +4733,25 @@
    "intAwayScore": "4",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=wVg7yKaaRjM"
+   "strVideo": "https://www.youtube.com/watch?v=wVg7yKaaRjM",
+   "homeScorers": [],
+   "awayScorers": [
+    {
+     "player": "Hinshelwood",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Ayari",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Kostoulas",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "167",
@@ -2131,7 +4764,9 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=hLfoV9c_xtw"
+   "strVideo": "https://www.youtube.com/watch?v=hLfoV9c_xtw",
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "170",
@@ -2144,7 +4779,15 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=9aBysHOLm3w"
+   "strVideo": "https://www.youtube.com/watch?v=9aBysHOLm3w",
+   "homeScorers": [
+    {
+     "player": "Maddison",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "166",
@@ -2157,7 +4800,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=vkwF2yyyL3E"
+   "strVideo": "https://www.youtube.com/watch?v=vkwF2yyyL3E",
+   "homeScorers": [
+    {
+     "player": "Egan",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Mac Allister",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "169",
@@ -2170,7 +4827,26 @@
    "intAwayScore": "2",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=yGCFDS5cReI"
+   "strVideo": "https://www.youtube.com/watch?v=yGCFDS5cReI",
+   "homeScorers": [
+    {
+     "player": "J.Murphy",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Doku",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Haaland",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "162",
@@ -2183,7 +4859,21 @@
    "intAwayScore": "3",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=Nu9nbWH9OVA"
+   "strVideo": "https://www.youtube.com/watch?v=Nu9nbWH9OVA",
+   "homeScorers": [
+    {
+     "player": "Mason-Clark",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "João Pedro",
+     "goals": 3,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "168",
@@ -2196,7 +4886,20 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=ndTP6hbgmmY"
+   "strVideo": "https://www.youtube.com/watch?v=ndTP6hbgmmY",
+   "homeScorers": [
+    {
+     "player": "Tielemans",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Rashford",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": []
   },
   {
    "idEvent": "163",
@@ -2209,7 +4912,21 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "https://www.youtube.com/watch?v=QXABracOe8s"
+   "strVideo": "https://www.youtube.com/watch?v=QXABracOe8s",
+   "homeScorers": [
+    {
+     "player": "Disasi",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Havertz",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "176",
@@ -2222,7 +4939,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "180",
@@ -2235,7 +4954,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "174",
@@ -2248,7 +4969,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "172",
@@ -2261,7 +4984,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "173",
@@ -2274,7 +4999,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "175",
@@ -2287,7 +5014,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "178",
@@ -2300,7 +5029,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "179",
@@ -2313,7 +5044,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "171",
@@ -2326,7 +5059,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "177",
@@ -2339,7 +5074,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "186",
@@ -2352,7 +5089,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "184",
@@ -2365,7 +5104,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "181",
@@ -2378,7 +5119,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "183",
@@ -2391,7 +5134,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "187",
@@ -2404,7 +5149,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "189",
@@ -2417,7 +5164,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "190",
@@ -2430,7 +5179,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "182",
@@ -2443,7 +5194,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "185",
@@ -2456,7 +5209,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "188",
@@ -2469,7 +5224,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "191",
@@ -2482,7 +5239,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "192",
@@ -2495,7 +5254,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "194",
@@ -2508,7 +5269,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "199",
@@ -2521,7 +5284,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "200",
@@ -2534,7 +5299,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "193",
@@ -2547,7 +5314,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "195",
@@ -2560,7 +5329,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "196",
@@ -2573,7 +5344,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "197",
@@ -2586,7 +5359,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "198",
@@ -2599,7 +5374,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "205",
@@ -2612,7 +5389,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "204",
@@ -2625,7 +5404,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "206",
@@ -2638,7 +5419,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "207",
@@ -2651,7 +5434,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "208",
@@ -2664,7 +5449,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "209",
@@ -2677,7 +5464,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "201",
@@ -2690,7 +5479,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "202",
@@ -2703,7 +5494,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "210",
@@ -2716,7 +5509,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "203",
@@ -2729,7 +5524,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "215",
@@ -2742,7 +5539,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "216",
@@ -2755,7 +5554,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "211",
@@ -2768,7 +5569,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "212",
@@ -2781,7 +5584,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "213",
@@ -2794,7 +5599,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "214",
@@ -2807,7 +5614,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "219",
@@ -2820,7 +5629,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "220",
@@ -2833,7 +5644,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "218",
@@ -2846,7 +5659,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "217",
@@ -2859,7 +5674,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "227",
@@ -2872,7 +5689,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "221",
@@ -2885,7 +5704,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "229",
@@ -2898,7 +5719,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "224",
@@ -2911,7 +5734,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "222",
@@ -2924,7 +5749,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "225",
@@ -2937,7 +5764,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "226",
@@ -2950,7 +5779,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "230",
@@ -2963,7 +5794,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "228",
@@ -2976,7 +5809,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "223",
@@ -2989,7 +5824,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "237",
@@ -3002,7 +5839,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "236",
@@ -3015,7 +5854,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "232",
@@ -3028,7 +5869,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "233",
@@ -3041,7 +5884,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "239",
@@ -3054,7 +5899,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "240",
@@ -3067,7 +5914,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "238",
@@ -3080,7 +5929,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "234",
@@ -3093,7 +5944,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "235",
@@ -3106,7 +5959,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "231",
@@ -3119,7 +5974,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "241",
@@ -3132,7 +5989,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "243",
@@ -3145,7 +6004,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "246",
@@ -3158,7 +6019,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "248",
@@ -3171,7 +6034,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "242",
@@ -3184,7 +6049,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "244",
@@ -3197,7 +6064,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "245",
@@ -3210,7 +6079,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "249",
@@ -3223,7 +6094,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "250",
@@ -3236,7 +6109,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "247",
@@ -3249,7 +6124,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "251",
@@ -3262,7 +6139,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "252",
@@ -3275,7 +6154,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "253",
@@ -3288,7 +6169,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "255",
@@ -3301,7 +6184,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "256",
@@ -3314,7 +6199,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "260",
@@ -3327,7 +6214,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "258",
@@ -3340,7 +6229,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "257",
@@ -3353,7 +6244,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "259",
@@ -3366,7 +6259,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "254",
@@ -3379,7 +6274,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "265",
@@ -3392,7 +6289,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "266",
@@ -3405,7 +6304,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "262",
@@ -3418,7 +6319,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "263",
@@ -3431,7 +6334,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "264",
@@ -3444,7 +6349,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "267",
@@ -3457,7 +6364,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "269",
@@ -3470,7 +6379,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "270",
@@ -3483,7 +6394,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "261",
@@ -3496,7 +6409,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "268",
@@ -3509,7 +6424,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "271",
@@ -3522,7 +6439,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "272",
@@ -3535,7 +6454,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "273",
@@ -3548,7 +6469,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "274",
@@ -3561,7 +6484,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "275",
@@ -3574,7 +6499,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "276",
@@ -3587,7 +6514,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "277",
@@ -3600,7 +6529,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "278",
@@ -3613,7 +6544,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "279",
@@ -3626,7 +6559,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "280",
@@ -3639,7 +6574,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "281",
@@ -3652,7 +6589,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "282",
@@ -3665,7 +6604,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "283",
@@ -3678,7 +6619,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "284",
@@ -3691,7 +6634,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "285",
@@ -3704,7 +6649,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "286",
@@ -3717,7 +6664,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "287",
@@ -3730,7 +6679,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "288",
@@ -3743,7 +6694,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "290",
@@ -3756,7 +6709,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "289",
@@ -3769,7 +6724,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "291",
@@ -3782,7 +6739,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "292",
@@ -3795,7 +6754,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "293",
@@ -3808,7 +6769,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "294",
@@ -3821,7 +6784,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "295",
@@ -3834,7 +6799,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "296",
@@ -3847,7 +6814,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "297",
@@ -3860,7 +6829,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "298",
@@ -3873,7 +6844,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "299",
@@ -3886,7 +6859,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "300",
@@ -3899,7 +6874,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "301",
@@ -3912,7 +6889,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "302",
@@ -3925,7 +6904,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "303",
@@ -3938,7 +6919,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "304",
@@ -3951,7 +6934,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "305",
@@ -3964,7 +6949,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "306",
@@ -3977,7 +6964,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "307",
@@ -3990,7 +6979,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "308",
@@ -4003,7 +6994,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "310",
@@ -4016,7 +7009,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "309",
@@ -4029,7 +7024,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "311",
@@ -4042,7 +7039,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "312",
@@ -4055,7 +7054,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "313",
@@ -4068,7 +7069,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "314",
@@ -4081,7 +7084,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "315",
@@ -4094,7 +7099,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "316",
@@ -4107,7 +7114,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "317",
@@ -4120,7 +7129,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "318",
@@ -4133,7 +7144,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "319",
@@ -4146,7 +7159,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "320",
@@ -4159,7 +7174,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "321",
@@ -4172,7 +7189,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "322",
@@ -4185,7 +7204,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "323",
@@ -4198,7 +7219,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "324",
@@ -4211,7 +7234,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "325",
@@ -4224,7 +7249,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "326",
@@ -4237,7 +7264,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "327",
@@ -4250,7 +7279,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "328",
@@ -4263,7 +7294,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "329",
@@ -4276,7 +7309,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "330",
@@ -4289,7 +7324,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "331",
@@ -4302,7 +7339,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "332",
@@ -4315,7 +7354,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "333",
@@ -4328,7 +7369,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "334",
@@ -4341,7 +7384,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "335",
@@ -4354,7 +7399,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "336",
@@ -4367,7 +7414,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "337",
@@ -4380,7 +7429,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "338",
@@ -4393,7 +7444,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "339",
@@ -4406,7 +7459,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "340",
@@ -4419,7 +7474,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "341",
@@ -4432,7 +7489,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "342",
@@ -4445,7 +7504,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "343",
@@ -4458,7 +7519,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "344",
@@ -4471,7 +7534,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "345",
@@ -4484,7 +7549,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "346",
@@ -4497,7 +7564,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "347",
@@ -4510,7 +7579,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "348",
@@ -4523,7 +7594,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "349",
@@ -4536,7 +7609,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "350",
@@ -4549,7 +7624,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "351",
@@ -4562,7 +7639,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "352",
@@ -4575,7 +7654,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "353",
@@ -4588,7 +7669,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "354",
@@ -4601,7 +7684,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "355",
@@ -4614,7 +7699,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "356",
@@ -4627,7 +7714,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "357",
@@ -4640,7 +7729,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "358",
@@ -4653,7 +7744,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "359",
@@ -4666,7 +7759,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "360",
@@ -4679,7 +7774,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "361",
@@ -4692,7 +7789,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "362",
@@ -4705,7 +7804,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "363",
@@ -4718,7 +7819,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "364",
@@ -4731,7 +7834,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "365",
@@ -4744,7 +7849,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "366",
@@ -4757,7 +7864,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "367",
@@ -4770,7 +7879,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "368",
@@ -4783,7 +7894,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "369",
@@ -4796,7 +7909,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "370",
@@ -4809,7 +7924,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "371",
@@ -4822,7 +7939,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "372",
@@ -4835,7 +7954,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "373",
@@ -4848,7 +7969,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "374",
@@ -4861,7 +7984,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "375",
@@ -4874,7 +7999,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "376",
@@ -4887,7 +8014,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "377",
@@ -4900,7 +8029,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "378",
@@ -4913,7 +8044,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "379",
@@ -4926,7 +8059,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   },
   {
    "idEvent": "380",
@@ -4939,7 +8074,9 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null
+   "strVideo": null,
+   "homeScorers": [],
+   "awayScorers": []
   }
  ]
 }
