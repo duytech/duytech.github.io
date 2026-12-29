@@ -277,6 +277,182 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
 }`,
   },
   {
+    id: 'photo-importer',
+    group: 'Backend',
+    title: 'PhotoImporter (C#, Thread + Task)',
+    prompt: {
+      vi: 'Class này nhập ảnh bằng cả Thread và Task. Code compile được nhưng có ít nhất 8 lỗi, có lỗi chỉ thỉnh thoảng mới xảy ra. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This class imports photos with both threads and tasks. The code compiles but has at least 8 bugs, and some of them happen only from time to time. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'App console .NET, máy có 8 nhân CPU, mỗi lần nhập hàng nghìn ảnh',
+        'Các hàm public có thể được gọi từ nhiều thread cùng lúc',
+        'IPhotoTools an toàn khi nhiều thread cùng gọi, và dừng lại khi cancellationToken bị hủy',
+        'Tải và upload thỉnh thoảng bị lỗi mạng',
+        'OnPhotoAdded được gọi mỗi khi có ảnh mới trong thư mục',
+      ],
+      en: [
+        '.NET console app on a machine with 8 CPU cores, thousands of photos per import',
+        'The public methods can be called from many threads at the same time',
+        'IPhotoTools is safe to call from many threads, and stops when cancellationToken is cancelled',
+        'Downloads and uploads sometimes fail because of the network',
+        'OnPhotoAdded is called each time a new photo appears in the folder',
+      ],
+    },
+    hints: {
+      vi: [
+        'Vì sao có ảnh được resize nhiều lần, có ảnh không được resize lần nào?',
+        'Đã resize xong 100000 ảnh, vì sao FinishedCount lại nhỏ hơn 100000?',
+        'Cả hai hàm đều có lock, vì sao GetFailedReport vẫn báo "Collection was modified"?',
+        'Đã gọi Stop, vì sao bản Release vẫn chạy mãi trong WaitForStop, còn bản Debug thì dừng?',
+        'ImportAll đã chạy xong, vì sao chưa có ảnh nào được lưu?',
+        'Đã báo hết giờ, vì sao ảnh vẫn tiếp tục được tải?',
+        'Một ảnh mới bị lỗi mạng, vì sao cả app bị tắt?',
+        '3 ảnh upload lỗi, vì sao báo cáo chỉ ghi 1 lỗi?',
+      ],
+      en: [
+        'Why are some photos resized several times and others not at all?',
+        '100000 photos were resized. Why is FinishedCount less than 100000?',
+        'Both methods use a lock. Why does GetFailedReport still throw "Collection was modified"?',
+        'Stop was called. Why does the Release build stay in WaitForStop forever, while the Debug build stops?',
+        'ImportAll has finished. Why is no photo saved yet?',
+        'The timeout was reported. Why is the photo still downloading?',
+        'One new photo has a network error. Why does the whole app shut down?',
+        '3 photos fail to upload. Why does the report show only 1 error?',
+      ],
+    },
+    language: 'csharp',
+    code: `public interface IPhotoTools
+{
+    void Resize(string photoPath);
+    Task<byte[]> DownloadAsync(string photoUrl, CancellationToken cancellationToken);
+    Task SaveAsync(string photoUrl, byte[] content);
+    Task UploadAsync(string photoPath);
+}
+
+public class PhotoImporter(IPhotoTools photoTools)
+{
+    private const int WorkerCount = 4;
+    private static readonly TimeSpan DownloadTimeout = TimeSpan.FromSeconds(5);
+
+    private readonly object _addLock = new();
+    private readonly object _reportLock = new();
+    private readonly List<string> _failures = new();
+    private int _finishedCount;
+    private bool _isStopped;
+
+    public int FinishedCount => _finishedCount;
+
+    public void ResizeAll(string[] photoPaths)
+    {
+        var workers = new List<Thread>();
+        for (var workerIndex = 0; workerIndex < WorkerCount; workerIndex++)
+        {
+            var worker = new Thread(() => ResizePart(photoPaths, workerIndex));
+            worker.Start();
+            workers.Add(worker);
+        }
+
+        foreach (var worker in workers)
+        {
+            worker.Join();
+        }
+    }
+
+    private void ResizePart(string[] photoPaths, int firstIndex)
+    {
+        for (var i = firstIndex; i < photoPaths.Length; i += WorkerCount)
+        {
+            photoTools.Resize(photoPaths[i]);
+            _finishedCount++;
+        }
+    }
+
+    public void AddFailure(string message)
+    {
+        lock (_addLock)
+        {
+            _failures.Add(message);
+        }
+    }
+
+    public string GetFailedReport()
+    {
+        lock (_reportLock)
+        {
+            var report = new StringBuilder();
+            foreach (var failure in _failures)
+            {
+                report.AppendLine(failure);
+            }
+
+            return report.ToString();
+        }
+    }
+
+    public void Stop()
+    {
+        _isStopped = true;
+    }
+
+    public void WaitForStop()
+    {
+        while (!_isStopped)
+        {
+        }
+    }
+
+    public void ImportAll(string[] photoUrls)
+    {
+        Parallel.ForEach(photoUrls, async photoUrl =>
+        {
+            try
+            {
+                var content = await DownloadWithTimeoutAsync(photoUrl);
+                await photoTools.SaveAsync(photoUrl, content);
+            }
+            catch (Exception exception)
+            {
+                AddFailure(exception.Message);
+            }
+        });
+    }
+
+    public async Task<byte[]> DownloadWithTimeoutAsync(string photoUrl)
+    {
+        var downloadTask = photoTools.DownloadAsync(photoUrl, CancellationToken.None);
+        var timeoutTask = Task.Delay(DownloadTimeout);
+
+        var firstFinishedTask = await Task.WhenAny(downloadTask, timeoutTask);
+        if (firstFinishedTask == timeoutTask)
+        {
+            throw new TimeoutException($"Downloading {photoUrl} took too long.");
+        }
+
+        return await downloadTask;
+    }
+
+    public async void OnPhotoAdded(string photoPath)
+    {
+        await photoTools.UploadAsync(photoPath);
+    }
+
+    public async Task UploadAllAsync(string[] photoPaths)
+    {
+        try
+        {
+            var uploadTasks = photoPaths.Select(photoTools.UploadAsync);
+            await Task.WhenAll(uploadTasks);
+        }
+        catch (Exception exception)
+        {
+            AddFailure(exception.Message);
+        }
+    }
+}`,
+  },
+  {
     id: 'shop-api',
     group: 'Backend',
     title: 'ShopApi (Security, ASP.NET Core)',
