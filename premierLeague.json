@@ -4939,7 +4939,7 @@
    "intAwayScore": "5",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "",
+   "strVideo": "https://www.youtube.com/watch?v=8h4jz9ScGDw",
    "homeScorers": [],
    "awayScorers": [
     {
@@ -4975,7 +4975,7 @@
    "intAwayScore": "1",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "",
+   "strVideo": "https://www.youtube.com/watch?v=UMA3ALFxkQI",
    "homeScorers": [
     {
      "player": "Marmoush",
@@ -5002,7 +5002,7 @@
    "intAwayScore": "0",
    "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": "",
+   "strVideo": "https://www.youtube.com/watch?v=lcSZO1QaA3o",
    "homeScorers": [],
    "awayScorers": []
   },
