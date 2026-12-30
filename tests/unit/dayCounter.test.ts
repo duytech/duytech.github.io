@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { countDays, nextHolidayDate, todayIsoDate } from '../../src/dayCounter/dayCounter'
 
 describe('countDays', () => {
@@ -17,8 +17,15 @@ describe('countDays', () => {
   })
 })
 
-test('todayIsoDate is YYYY-MM-DD', () => {
-  expect(todayIsoDate()).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+test('todayIsoDate is the local date as YYYY-MM-DD', () => {
+  onTestFinished(() => {
+    vi.useRealTimers()
+  })
+  // Half past midnight: east of UTC, such as in Vietnam, the UTC date is still the day before.
+  const localNow = new Date(2026, 0, 5, 0, 30)
+  vi.setSystemTime(localNow)
+
+  expect(todayIsoDate()).toBe('2026-01-05')
 })
 
 describe('nextHolidayDate', () => {
