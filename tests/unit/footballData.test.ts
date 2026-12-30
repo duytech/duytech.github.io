@@ -100,14 +100,21 @@ test('createFootballData leaves out a scorer it does not know', () => {
   expect(footballData.matches[0].awayScorers).toEqual([{ player: 'Welbeck', goals: 1, isOwnGoal: false }])
 })
 
-test('createFootballData knows live matches and matches without a date', () => {
+test('createFootballData knows a live match', () => {
   const liveFixture = { ...FINISHED_FIXTURE, finished_provisional: false }
-  const postponedFixture = { ...NEXT_FIXTURE, event: null, kickoff_time: null }
 
-  const footballData = createFootballData(TEAMS, PLAYERS, [liveFixture, postponedFixture], [SPORTS_DB_MATCH])
-  const [liveMatch, postponedMatch] = footballData.matches
+  const footballData = createFootballData(TEAMS, PLAYERS, [liveFixture], [SPORTS_DB_MATCH])
+  const [liveMatch] = footballData.matches
 
   expect(matchStatus(liveMatch)).toBe('live')
+})
+
+test('createFootballData keeps a match without a date', () => {
+  const postponedFixture = { ...NEXT_FIXTURE, event: null, kickoff_time: null }
+
+  const footballData = createFootballData(TEAMS, PLAYERS, [FINISHED_FIXTURE, postponedFixture], [SPORTS_DB_MATCH])
+  const [, postponedMatch] = footballData.matches
+
   expect(postponedMatch.strTimestamp).toBeNull()
 })
 
