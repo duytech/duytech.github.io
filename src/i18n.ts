@@ -7,6 +7,7 @@ export const DEFAULT_LANG: Lang = 'vi'
 const vi = {
   navHome: 'Trang chủ',
   switchLanguage: 'Chọn ngôn ngữ',
+  darkTheme: 'Giao diện tối',
   homeTitle: 'Trang chủ của Duy Pham',
   homeIntro: 'Lưu trang này để theo dõi các dự án mới của mình!',
   notFoundTitle: 'Không tìm thấy trang',
@@ -701,6 +702,7 @@ const vi = {
 const en: typeof vi = {
   navHome: 'Home',
   switchLanguage: 'Choose language',
+  darkTheme: 'Dark theme',
   homeTitle: 'Duy Pham homepage',
   homeIntro: 'Bookmark this to keep an eye on my project updates!',
   notFoundTitle: 'Page not found',

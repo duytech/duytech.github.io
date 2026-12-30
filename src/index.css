@@ -1,6 +1,8 @@
 :root {
   font-family: system-ui, sans-serif;
   color-scheme: light dark;
+  /* Left to the browser, the background can change a moment after the text when the theme switches. */
+  background: Canvas;
 }
 
 body {
@@ -27,6 +29,7 @@ main {
   padding-top: 32px;
 }
 
+.header-controls,
 .lang-switcher {
   display: flex;
   gap: 8px;
@@ -51,6 +54,17 @@ main {
   border-color: currentColor;
 }
 
+.theme-button {
+  padding: 2px 6px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font-size: 1.1rem;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.theme-button:focus-visible,
 .flag-button:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: 2px;
