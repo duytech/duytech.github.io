@@ -31,6 +31,27 @@
       // Translations may repeat the same sentence; each one stays readable in place.
       "files": ["src/i18n.ts"],
       "rules": { "sonarjs/no-duplicate-string": "off" }
+    },
+    {
+      // A blank line above the first `expect` of a group, with or without `.not`.
+      // An override replaces the options above, so the `return` rule is repeated.
+      "files": ["tests/unit/**/*.test.ts"],
+      "rules": {
+        "@stylistic/padding-line-between-statements": [
+          "error",
+          { "blankLine": "always", "prev": "*", "next": "return" },
+          {
+            "blankLine": "always",
+            "prev": "*",
+            "next": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" }
+          },
+          {
+            "blankLine": "any",
+            "prev": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" },
+            "next": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" }
+          }
+        ]
+      }
     }
   ]
 }
