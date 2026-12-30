@@ -12,18 +12,24 @@ describe('calculatePersonalIncomeTax', () => {
     [30_000_000, 2_500_000],
     [100_000_000, 20_500_000],
     [101_000_000, 20_850_000],
-  ])('taxable %i → %i', (taxable, tax) => {
-    expect(calculatePersonalIncomeTax(taxable)).toBe(tax)
+  ])('taxable %i → %i', (taxable, expectedTax) => {
+    const tax = calculatePersonalIncomeTax(taxable)
+
+    expect(tax).toBe(expectedTax)
   })
 })
 
 describe('calculateTaxBrackets', () => {
   test('no taxable income: no brackets', () => {
-    expect(calculateTaxBrackets(0)).toEqual([])
+    const rows = calculateTaxBrackets(0)
+
+    expect(rows).toEqual([])
   })
 
   test('11.35M reaches 2 brackets', () => {
-    expect(calculateTaxBrackets(11_350_000)).toEqual([
+    const rows = calculateTaxBrackets(11_350_000)
+
+    expect(rows).toEqual([
       { level: 1, lower: 0, upper: 10_000_000, rate: 0.05, taxedAmount: 10_000_000, tax: 500_000 },
       { level: 2, lower: 10_000_000, upper: 30_000_000, rate: 0.1, taxedAmount: 1_350_000, tax: 135_000 },
     ])

@@ -10,7 +10,9 @@ describe('calculateCagr', () => {
   })
 
   test('no change is 0%', () => {
-    expect(calculateCagr(100_000_000, 100_000_000, 3)).toEqual({ cagr: 0, totalGrowth: 0 })
+    const result = calculateCagr(100_000_000, 100_000_000, 3)
+
+    expect(result).toEqual({ cagr: 0, totalGrowth: 0 })
   })
 
   test('halving in 2 years is ~-29.29% per year', () => {
@@ -21,13 +23,17 @@ describe('calculateCagr', () => {
   })
 
   test('losing everything is -100%', () => {
-    expect(calculateCagr(100_000_000, 0, 4)).toEqual({ cagr: -1, totalGrowth: -1 })
+    const result = calculateCagr(100_000_000, 0, 4)
+
+    expect(result).toEqual({ cagr: -1, totalGrowth: -1 })
   })
 
   test.each([
     [121, 2, 0.1],
     [110, 0.5, 0.21],
   ])('100 growing to %i in %d years is %d per year', (endValue, years, expectedCagr) => {
-    expect(calculateCagr(100, endValue, years).cagr).toBeCloseTo(expectedCagr, 10)
+    const result = calculateCagr(100, endValue, years)
+
+    expect(result.cagr).toBeCloseTo(expectedCagr, 10)
   })
 })

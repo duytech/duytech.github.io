@@ -19,7 +19,9 @@ function view(changes: Partial<BotView> = {}): BotView {
 
 describe('Dario bot', () => {
   test('runs right on open ground without jumping or firing', () => {
-    expect(decideBotMove(view())).toEqual({ direction: 1, jump: false, fire: false, sense: undefined })
+    const move = decideBotMove(view())
+
+    expect(move).toEqual({ direction: 1, jump: false, fire: false, sense: undefined })
   })
 
   test('jumps at a gap ahead', () => {

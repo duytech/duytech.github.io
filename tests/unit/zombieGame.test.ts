@@ -58,7 +58,9 @@ describe('gates', () => {
     [4, { operation: 'multiply', amount: 3 }, 12],
     [5, { operation: 'multiply', amount: 0.5 }, 2],
   ])('%i soldiers through %o become %i', (soldierCount, gate, expectedCount) => {
-    expect(applyGate(soldierCount, gate)).toBe(expectedCount)
+    const newCount = applyGate(soldierCount, gate)
+
+    expect(newCount).toBe(expectedCount)
   })
 
   test.each([
@@ -200,8 +202,9 @@ describe('bosses', () => {
     state.enemies.push(bossAt('spider', 3.49))
 
     advanceGame(state, STEP_SECONDS, 0)
+    const zombies = state.enemies.filter(({ kind }) => kind === 'zombie')
 
-    expect(state.enemies.filter(({ kind }) => kind === 'zombie')).toHaveLength(6)
+    expect(zombies).toHaveLength(6)
   })
 
   test('the slime of the toad flies through bullets and can be dodged', () => {
