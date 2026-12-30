@@ -27,6 +27,11 @@ const SCHEDULED_MATCH: Match = {
 
 const FINISHED_MATCH: Match = { ...SCHEDULED_MATCH, intHomeScore: '2', intAwayScore: '1', strStatus: 'FT' }
 
+/** The same teams as SCHEDULED_MATCH, with home and away swapped. */
+const RETURN_MATCH: Match = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
+
+const OTHER_MATCH: Match = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Arsenal' }
+
 const VIDEO_URL = 'https://www.youtube.com/watch?v=abc'
 
 test('kickoffDate reads the time as UTC', () => {
@@ -82,26 +87,18 @@ test.each([
 })
 
 test('teamNames lists each team once', () => {
-  const awayMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
-  const otherMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Arsenal' }
-
-  expect(teamNames([awayMatch, SCHEDULED_MATCH, otherMatch])).toEqual(['Aston Villa', 'Leeds United'])
+  expect(teamNames([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH])).toEqual(['Aston Villa', 'Leeds United'])
 })
 
 test('matchesOfTeam finds the home and away matches of a team', () => {
-  const homeMatch = SCHEDULED_MATCH
-  const awayMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
-  const otherMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Arsenal' }
-
-  expect(matchesOfTeam([awayMatch, homeMatch, otherMatch], 'Aston Villa')).toEqual([awayMatch, homeMatch])
+  expect(matchesOfTeam([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH], 'Aston Villa')).toEqual([RETURN_MATCH, SCHEDULED_MATCH])
 })
 
 test('addScorers finds the match by its teams, not by its id or the return match', () => {
   const homeScorers = [{ player: 'Watkins', goals: 2, isOwnGoal: false }]
   const sameMatch = { ...SCHEDULED_MATCH, idEvent: '20', homeScorers, awayScorers: [] }
-  const returnMatch = { ...SCHEDULED_MATCH, strHomeTeam: 'Leeds United', strAwayTeam: 'Aston Villa' }
 
-  const [match, matchWithoutScorers] = addScorers([SCHEDULED_MATCH, returnMatch], [sameMatch])
+  const [match, matchWithoutScorers] = addScorers([SCHEDULED_MATCH, RETURN_MATCH], [sameMatch])
 
   expect(match).toEqual({ ...SCHEDULED_MATCH, homeScorers, awayScorers: [] })
   expect(matchWithoutScorers.homeScorers).toBeUndefined()

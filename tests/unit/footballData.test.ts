@@ -37,6 +37,10 @@ const NEXT_FIXTURE: FantasyFixture = {
   stats: [],
 }
 
+const OLDER_FIXTURE: FantasyFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
+
+const ROUND_FIXTURES = [OLDER_FIXTURE, FINISHED_FIXTURE, NEXT_FIXTURE]
+
 const SPORTS_DB_MATCH: Match = {
   idEvent: '99',
   strTimestamp: '2026-09-12T14:00:00',
@@ -114,26 +118,19 @@ test('createFootballData refuses a team TheSportsDB does not know', () => {
 })
 
 test('roundsToFetch lists the finished rounds, latest first, after the first round', () => {
-  const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
-  const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
-
-  expect(roundsToFetch(fixtures, [])).toEqual([1, 3, 2])
+  expect(roundsToFetch(ROUND_FIXTURES, [])).toEqual([1, 3, 2])
 })
 
 test('roundsToFetch leaves out a round that has its video', () => {
-  const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
-  const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
   const matchWithVideo = { ...SPORTS_DB_MATCH, idEvent: '10' }
 
-  expect(roundsToFetch(fixtures, [matchWithVideo])).toEqual([2])
+  expect(roundsToFetch(ROUND_FIXTURES, [matchWithVideo])).toEqual([2])
 })
 
 test('roundsToFetch keeps a round whose match has no video', () => {
-  const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
-  const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
   const matchWithoutVideo = { ...SPORTS_DB_MATCH, idEvent: '10', strVideo: null }
 
-  expect(roundsToFetch(fixtures, [matchWithoutVideo])).toEqual([3, 2])
+  expect(roundsToFetch(ROUND_FIXTURES, [matchWithoutVideo])).toEqual([3, 2])
 })
 
 test('createFootballData keeps the badges and videos of the previous file', () => {
