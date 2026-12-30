@@ -11,6 +11,7 @@ function codeLineAt(code: string, lineNumber: number | undefined): string {
 
 test.each(walkthroughs)('$title: every output points at the line that prints it', ({ code, steps }) => {
   const outputSteps = steps.filter((step) => step.output)
+
   for (const step of outputSteps) {
     const expectedText = step.mainLine ? step.output!.replace(/\d$/, '') : '{workerName} passes'
     const codeLine = codeLineAt(code, outputLineNumber(step))
@@ -21,6 +22,7 @@ test.each(walkthroughs)('$title: every output points at the line that prints it'
 
 test.each(walkthroughs)('$title: the gate opens on Set() and waiting workers stand on WaitOne()', ({ code, steps }) => {
   let wasOpen = false
+
   for (const step of steps) {
     if (step.gateOpen && !wasOpen) {
       expect(codeLineAt(code, step.mainLine)).toContain('.Set()')
@@ -32,8 +34,10 @@ test.each(walkthroughs)('$title: the gate opens on Set() and waiting workers sta
   }
 })
 
-test('worker states build up step by step', () => {
-  expect(workerStatesAt(autoResetEventWalkthrough, 0)).toEqual(['notStarted', 'notStarted', 'notStarted'])
-  expect(workerStatesAt(autoResetEventWalkthrough, 4)).toEqual(['waiting', 'passed', 'waiting'])
-  expect(workerStatesAt(manualResetEventWalkthrough, 11)).toEqual(['passed', 'passed', 'passed', 'passed', 'waiting'])
+test.each([
+  { walkthrough: autoResetEventWalkthrough, stepIndex: 0, expectedStates: ['notStarted', 'notStarted', 'notStarted'] },
+  { walkthrough: autoResetEventWalkthrough, stepIndex: 4, expectedStates: ['waiting', 'passed', 'waiting'] },
+  { walkthrough: manualResetEventWalkthrough, stepIndex: 11, expectedStates: ['passed', 'passed', 'passed', 'passed', 'waiting'] },
+])('$walkthrough.title: worker states at step $stepIndex', ({ walkthrough, stepIndex, expectedStates }) => {
+  expect(workerStatesAt(walkthrough, stepIndex)).toEqual(expectedStates)
 })

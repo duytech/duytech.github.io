@@ -111,14 +111,17 @@ test.each([
   expect(feelsLikeLevelFromTemperature(apparentTemperature)).toBe(level)
 })
 
-test('roundCoordinate keeps two decimals', () => {
-  expect(roundCoordinate(10.776889)).toBe(10.78)
-  expect(roundCoordinate(-33.868819)).toBe(-33.87)
+test.each([
+  [10.776889, 10.78],
+  [-33.868819, -33.87],
+])('roundCoordinate keeps two decimals: %d is %d', (coordinate, roundedCoordinate) => {
+  expect(roundCoordinate(coordinate)).toBe(roundedCoordinate)
 })
 
 describe('parseStoredPlace', () => {
   test('a stored place', () => {
     const place = { label: 'Đà Nẵng, Việt Nam', latitude: 16.07, longitude: 108.22 }
+
     expect(parseStoredPlace(JSON.stringify(place))).toEqual(place)
   })
 

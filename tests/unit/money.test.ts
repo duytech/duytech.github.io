@@ -17,9 +17,11 @@ describe('parseMoney', () => {
 })
 
 describe('formatMoneyInput', () => {
-  test('uses locale separators', () => {
-    expect(formatMoneyInput(30_000_000, 'vi-VN')).toBe('30.000.000')
-    expect(formatMoneyInput(30_000_000, 'en-US')).toBe('30,000,000')
+  test.each([
+    ['vi-VN', '30.000.000'],
+    ['en-US', '30,000,000'],
+  ])('uses the separators of %s', (locale, expectedText) => {
+    expect(formatMoneyInput(30_000_000, locale)).toBe(expectedText)
   })
 
   test('empty for undefined', () => {

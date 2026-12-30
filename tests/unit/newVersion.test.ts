@@ -7,10 +7,15 @@ test('the same build files mean no new version', () => {
   expect(hasNewVersion(runningHtml, runningHtml)).toBe(false)
 })
 
-test('a changed JS or CSS file means a new version', () => {
+test('a changed JS file means a new version', () => {
   const newScriptHtml = runningHtml.replace('DUa_gXFT', 'NewCode-1')
-  const newStyleHtml = runningHtml.replace('B49E6g1X', 'NewStyle')
+
   expect(hasNewVersion(newScriptHtml, runningHtml)).toBe(true)
+})
+
+test('a changed CSS file means a new version', () => {
+  const newStyleHtml = runningHtml.replace('B49E6g1X', 'NewStyle')
+
   expect(hasNewVersion(newStyleHtml, runningHtml)).toBe(true)
 })
 
