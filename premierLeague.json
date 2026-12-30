@@ -4936,12 +4936,17 @@
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png",
    "intHomeScore": "0",
-   "intAwayScore": "3",
-   "strStatus": "LIVE",
+   "intAwayScore": "5",
+   "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": [
+    {
+     "player": "Stach",
+     "goals": 2,
+     "isOwnGoal": false
+    },
     {
      "player": "Justin",
      "goals": 1,
@@ -4968,9 +4973,9 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png",
    "intHomeScore": "1",
    "intAwayScore": "1",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [
     {
      "player": "Marmoush",
@@ -4995,9 +5000,9 @@
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png",
    "intHomeScore": "0",
    "intAwayScore": "0",
-   "strStatus": "LIVE",
+   "strStatus": "FT",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5012,7 +5017,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5027,7 +5032,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5042,7 +5047,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5057,7 +5062,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5072,7 +5077,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5087,7 +5092,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
@@ -5102,7 +5107,7 @@
    "intAwayScore": null,
    "strStatus": "NS",
    "strPostponed": "no",
-   "strVideo": null,
+   "strVideo": "",
    "homeScorers": [],
    "awayScorers": []
   },
