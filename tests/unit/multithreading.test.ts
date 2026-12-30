@@ -9,28 +9,45 @@ function codeLineAt(code: string, lineNumber: number | undefined): string {
   return codeLines[Number(lineNumber) - 1]
 }
 
-test.each(walkthroughs)('$title: every output points at the line that prints it', ({ code, steps }) => {
-  const outputSteps = steps.filter((step) => step.output)
+test.each(walkthroughs)('$title: every output of the main thread points at the line that prints it', ({ code, steps }) => {
+  const mainOutputSteps = steps.filter((step) => step.output && step.mainLine)
 
-  for (const step of outputSteps) {
-    const expectedText = step.mainLine ? step.output!.replace(/\d$/, '') : '{workerName} passes'
+  expect(mainOutputSteps).not.toHaveLength(0)
+  for (const step of mainOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
+    // The code prints the turn number from a variable, so leave it out.
+    const outputWithoutNumber = step.output!.replace(/\d$/, '')
     expect(codeLine).toContain('Console.WriteLine')
-    expect(codeLine).toContain(expectedText)
+    expect(codeLine).toContain(outputWithoutNumber)
   }
 })
 
-test.each(walkthroughs)('$title: the gate opens on Set() and waiting workers stand on WaitOne()', ({ code, steps }) => {
-  let wasOpen = false
+test.each(walkthroughs)('$title: every output of a worker points at the line that prints it', ({ code, steps }) => {
+  const workerOutputSteps = steps.filter((step) => step.output && !step.mainLine)
 
-  for (const step of steps) {
-    if (step.gateOpen && !wasOpen) {
-      expect(codeLineAt(code, step.mainLine)).toContain('.Set()')
-    }
-    if (step.mainLine && step.workerLine) {
-      expect(codeLineAt(code, step.workerLine)).toContain('.WaitOne()')
-    }
-    wasOpen = step.gateOpen
+  expect(workerOutputSteps).not.toHaveLength(0)
+  for (const step of workerOutputSteps) {
+    const codeLine = codeLineAt(code, outputLineNumber(step))
+    expect(codeLine).toContain('Console.WriteLine')
+    expect(codeLine).toContain('{workerName} passes')
+  }
+})
+
+test.each(walkthroughs)('$title: the gate opens on Set()', ({ code, steps }) => {
+  const openingSteps = steps.filter((step, index) => step.gateOpen && !steps[index - 1]?.gateOpen)
+
+  expect(openingSteps).not.toHaveLength(0)
+  for (const step of openingSteps) {
+    expect(codeLineAt(code, step.mainLine)).toContain('.Set()')
+  }
+})
+
+test.each(walkthroughs)('$title: waiting workers stand on WaitOne()', ({ code, steps }) => {
+  const waitingSteps = steps.filter((step) => step.mainLine && step.workerLine)
+
+  expect(waitingSteps).not.toHaveLength(0)
+  for (const step of waitingSteps) {
+    expect(codeLineAt(code, step.workerLine)).toContain('.WaitOne()')
   }
 })
 

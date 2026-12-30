@@ -153,5 +153,5 @@ test('seasonOf reads the season from the kick-off times', () => {
 })
 
 test('seasonOf refuses fixtures without a kick-off time', () => {
-  expect(() => seasonOf([])).toThrow()
+  expect(() => seasonOf([])).toThrow('no kick-off times')
 })

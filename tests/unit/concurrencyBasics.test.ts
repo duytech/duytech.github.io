@@ -1,7 +1,17 @@
 import { describe, expect, test } from 'vitest'
-import { scenarios, totalDuration, type Segment } from '../../src/codingAdvanced/concurrencyBasics/scenarios'
+import { scenarios, totalDuration, type Scenario, type Segment } from '../../src/codingAdvanced/concurrencyBasics/scenarios'
+
+const TASKS = ['A', 'B', 'C']
 
 const allScenarios = Object.values(scenarios)
+const cpuScenarios = allScenarios.filter((scenario) => scenario.workload === 'cpu')
+const ioScenarios = allScenarios.filter((scenario) => scenario.workload === 'io')
+
+function segmentsOfTask(scenario: Scenario, task: string): Segment[] {
+  const segments = scenario.lanes.flatMap((lane) => lane.segments)
+
+  return segments.filter((segment) => segment.task === task)
+}
 
 function expectNoOverlap(segments: Segment[]) {
   const sortedSegments = segments.toSorted((first, second) => first.start - second.start)
@@ -31,15 +41,25 @@ describe('concurrency scenarios', () => {
     }
   })
 
-  test.each(allScenarios)('$id: every task is in one place at a time and does its full work', (scenario) => {
-    const segments = scenario.lanes.flatMap((lane) => lane.segments)
-    const expectedDurations = scenario.workload === 'cpu' ? { work: 4, wait: 0 } : { work: 2, wait: 2 }
+  test.each(allScenarios)('$id: every task is in one place at a time', (scenario) => {
+    for (const task of TASKS) {
+      expectNoOverlap(segmentsOfTask(scenario, task))
+    }
+  })
 
-    for (const task of ['A', 'B', 'C']) {
-      const taskSegments = segments.filter((segment) => segment.task === task)
-      expectNoOverlap(taskSegments)
-      const actualDurations = { work: sumDurations(taskSegments, 'work'), wait: sumDurations(taskSegments, 'wait') }
-      expect(actualDurations).toEqual(expectedDurations)
+  test.each(cpuScenarios)('$id: every CPU task works for 4 and never waits', (scenario) => {
+    for (const task of TASKS) {
+      const taskSegments = segmentsOfTask(scenario, task)
+      const durations = { work: sumDurations(taskSegments, 'work'), wait: sumDurations(taskSegments, 'wait') }
+      expect(durations).toEqual({ work: 4, wait: 0 })
+    }
+  })
+
+  test.each(ioScenarios)('$id: every I/O task works for 2 and waits for 2', (scenario) => {
+    for (const task of TASKS) {
+      const taskSegments = segmentsOfTask(scenario, task)
+      const durations = { work: sumDurations(taskSegments, 'work'), wait: sumDurations(taskSegments, 'wait') }
+      expect(durations).toEqual({ work: 2, wait: 2 })
     }
   })
 })
