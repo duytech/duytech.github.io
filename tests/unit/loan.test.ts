@@ -25,6 +25,7 @@ describe('calculateLoan', () => {
     for (const row of result.rows) {
       expect(Math.abs(row.payment - 8_884_879)).toBeLessThanOrEqual(12)
     }
+
     expect(result.rows[11].remainingLoan).toBe(0)
     expect(totalLoanRepaid).toBe(100_000_000)
   })

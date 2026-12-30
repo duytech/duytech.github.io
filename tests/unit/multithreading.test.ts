@@ -17,6 +17,7 @@ test.each(walkthroughs)('$title: every output of the main thread points at the l
     const codeLine = codeLineAt(code, outputLineNumber(step))
     // The code prints the turn number from a variable, so leave it out.
     const outputWithoutNumber = step.output!.replace(/\d$/, '')
+
     expect(codeLine).toContain('Console.WriteLine')
     expect(codeLine).toContain(outputWithoutNumber)
   }
@@ -28,6 +29,7 @@ test.each(walkthroughs)('$title: every output of a worker points at the line tha
   expect(workerOutputSteps).not.toHaveLength(0)
   for (const step of workerOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
+
     expect(codeLine).toContain('Console.WriteLine')
     expect(codeLine).toContain('{workerName} passes')
   }

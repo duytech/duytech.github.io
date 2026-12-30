@@ -51,6 +51,7 @@ describe('concurrency scenarios', () => {
     for (const task of TASKS) {
       const taskSegments = segmentsOfTask(scenario, task)
       const durations = { work: sumDurations(taskSegments, 'work'), wait: sumDurations(taskSegments, 'wait') }
+
       expect(durations).toEqual({ work: 4, wait: 0 })
     }
   })
@@ -59,6 +60,7 @@ describe('concurrency scenarios', () => {
     for (const task of TASKS) {
       const taskSegments = segmentsOfTask(scenario, task)
       const durations = { work: sumDurations(taskSegments, 'work'), wait: sumDurations(taskSegments, 'wait') }
+
       expect(durations).toEqual({ work: 2, wait: 2 })
     }
   })
