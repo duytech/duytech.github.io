@@ -25,8 +25,10 @@ test.each([
   [95, 'thunderstorm'],
   [42, 'unknown'],
   [null, 'unknown'],
-])('weather code %s is %s', (weatherCode, condition) => {
-  expect(weatherConditionFromCode(weatherCode)).toBe(condition)
+])('weather code %s is %s', (weatherCode, expectedCondition) => {
+  const condition = weatherConditionFromCode(weatherCode)
+
+  expect(condition).toBe(expectedCondition)
 })
 
 test.each([
@@ -41,8 +43,10 @@ test.each([
   [201, 'veryUnhealthy'],
   [300, 'veryUnhealthy'],
   [301, 'hazardous'],
-])('air quality index %s is %s', (airQualityIndex, level) => {
-  expect(airQualityLevelFromIndex(airQualityIndex)).toBe(level)
+])('air quality index %s is %s', (airQualityIndex, expectedLevel) => {
+  const level = airQualityLevelFromIndex(airQualityIndex)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
@@ -56,8 +60,10 @@ test.each([
   [125.5, 'veryUnhealthy'],
   [225.4, 'veryUnhealthy'],
   [225.5, 'hazardous'],
-])('PM2.5 of %s is %s', (fineDust, level) => {
-  expect(airQualityLevelFromFineDust(fineDust)).toBe(level)
+])('PM2.5 of %s is %s', (fineDust, expectedLevel) => {
+  const level = airQualityLevelFromFineDust(fineDust)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
@@ -70,8 +76,10 @@ test.each([
   [38.1, 'strong'],
   [61, 'strong'],
   [61.1, 'veryStrong'],
-])('wind speed %s is %s', (windSpeed, level) => {
-  expect(windLevelFromSpeed(windSpeed)).toBe(level)
+])('wind speed %s is %s', (windSpeed, expectedLevel) => {
+  const level = windLevelFromSpeed(windSpeed)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
@@ -81,8 +89,10 @@ test.each([
   [61, 'humid'],
   [80, 'humid'],
   [81, 'veryHumid'],
-])('humidity %s is %s', (humidityPercent, level) => {
-  expect(humidityLevelFromPercent(humidityPercent)).toBe(level)
+])('humidity %s is %s', (humidityPercent, expectedLevel) => {
+  const level = humidityLevelFromPercent(humidityPercent)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
@@ -93,8 +103,10 @@ test.each([
   [61, 'likely'],
   [80, 'likely'],
   [81, 'veryLikely'],
-])('rain chance %s is %s', (rainChancePercent, level) => {
-  expect(rainChanceLevelFromPercent(rainChancePercent)).toBe(level)
+])('rain chance %s is %s', (rainChancePercent, expectedLevel) => {
+  const level = rainChanceLevelFromPercent(rainChancePercent)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
@@ -107,28 +119,37 @@ test.each([
   [29.1, 'hot'],
   [35, 'hot'],
   [35.1, 'veryHot'],
-])('feels-like temperature %s is %s', (apparentTemperature, level) => {
-  expect(feelsLikeLevelFromTemperature(apparentTemperature)).toBe(level)
+])('feels-like temperature %s is %s', (apparentTemperature, expectedLevel) => {
+  const level = feelsLikeLevelFromTemperature(apparentTemperature)
+
+  expect(level).toBe(expectedLevel)
 })
 
 test.each([
   [10.776889, 10.78],
   [-33.868819, -33.87],
-])('roundCoordinate keeps two decimals: %d is %d', (coordinate, roundedCoordinate) => {
-  expect(roundCoordinate(coordinate)).toBe(roundedCoordinate)
+])('roundCoordinate keeps two decimals: %d is %d', (coordinate, expectedCoordinate) => {
+  const roundedCoordinate = roundCoordinate(coordinate)
+
+  expect(roundedCoordinate).toBe(expectedCoordinate)
 })
 
 describe('parseStoredPlace', () => {
   test('a stored place', () => {
     const place = { label: 'Đà Nẵng, Việt Nam', latitude: 16.07, longitude: 108.22 }
+    const storedText = JSON.stringify(place)
 
-    expect(parseStoredPlace(JSON.stringify(place))).toEqual(place)
+    const parsedPlace = parseStoredPlace(storedText)
+
+    expect(parsedPlace).toEqual(place)
   })
 
   test.each([null, '', 'not json', 'null', '{}', '{"label":"A","latitude":"16","longitude":108}'])(
     'falls back to the default for %s',
     (storedText) => {
-      expect(parseStoredPlace(storedText)).toBe(DEFAULT_PLACE)
+      const place = parseStoredPlace(storedText)
+
+      expect(place).toBe(DEFAULT_PLACE)
     },
   )
 })

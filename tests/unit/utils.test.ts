@@ -8,7 +8,9 @@ test.each([
 ])('formatMeasurement shows %s in %s as "%s"', (value, unit, expectedText) => {
   const numberFormatter = new Intl.NumberFormat('vi-VN')
 
-  expect(formatMeasurement(value, unit, numberFormatter, 'Không có dữ liệu')).toBe(expectedText)
+  const measurementText = formatMeasurement(value, unit, numberFormatter, 'Không có dữ liệu')
+
+  expect(measurementText).toBe(expectedText)
 })
 
 test('createKickoffFormatter shows the day and time in the local time zone', () => {

@@ -11,8 +11,10 @@ describe('parseMoney', () => {
     ['-5', 5],
     ['0', 0],
     ['12345678901234567', 1_234_567_890_123],
-  ])('%j → %j', (text, value) => {
-    expect(parseMoney(text)).toBe(value)
+  ])('%j → %j', (text, expectedValue) => {
+    const value = parseMoney(text)
+
+    expect(value).toBe(expectedValue)
   })
 })
 
@@ -21,14 +23,21 @@ describe('formatMoneyInput', () => {
     ['vi-VN', '30.000.000'],
     ['en-US', '30,000,000'],
   ])('uses the separators of %s', (locale, expectedText) => {
-    expect(formatMoneyInput(30_000_000, locale)).toBe(expectedText)
+    const text = formatMoneyInput(30_000_000, locale)
+
+    expect(text).toBe(expectedText)
   })
 
   test('empty for undefined', () => {
-    expect(formatMoneyInput(undefined, 'vi-VN')).toBe('')
+    const text = formatMoneyInput(undefined, 'vi-VN')
+
+    expect(text).toBe('')
   })
 
   test('round-trips through parseMoney', () => {
-    expect(parseMoney(formatMoneyInput(1_234_567, 'vi-VN'))).toBe(1_234_567)
+    const text = formatMoneyInput(1_234_567, 'vi-VN')
+    const value = parseMoney(text)
+
+    expect(value).toBe(1_234_567)
   })
 })

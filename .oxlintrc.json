@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc", "vitest"],
-  "jsPlugins": ["eslint-plugin-sonarjs", "@stylistic/eslint-plugin"],
+  "jsPlugins": [
+    "eslint-plugin-sonarjs",
+    "@stylistic/eslint-plugin",
+    // Has rules that oxlint's own "vitest" plugin lacks. That name is taken, so it gets another one.
+    { "name": "vitest-js", "specifier": "@vitest/eslint-plugin" }
+  ],
   "categories": { "correctness": "error" },
   "rules": {
     "curly": ["error", "all"],
@@ -33,25 +38,9 @@
       "rules": { "sonarjs/no-duplicate-string": "off" }
     },
     {
-      // A blank line above the first `expect` of a group, with or without `.not`.
-      // An override replaces the options above, so the `return` rule is repeated.
+      // A blank line above and below each group of expects.
       "files": ["tests/unit/**/*.test.ts"],
-      "rules": {
-        "@stylistic/padding-line-between-statements": [
-          "error",
-          { "blankLine": "always", "prev": "*", "next": "return" },
-          {
-            "blankLine": "always",
-            "prev": "*",
-            "next": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" }
-          },
-          {
-            "blankLine": "any",
-            "prev": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" },
-            "next": { "selector": "ExpressionStatement:matches([expression.callee.object.callee.name='expect'], [expression.callee.object.object.callee.name='expect'])" }
-          }
-        ]
-      }
+      "rules": { "vitest-js/padding-around-expect-groups": "error" }
     }
   ]
 }

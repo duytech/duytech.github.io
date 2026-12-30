@@ -13,7 +13,9 @@ describe('countDays', () => {
     ['end before start', '2026-12-31', '2026-01-01', false, -364],
     ['end before start, end day included', '2026-12-31', '2026-01-01', true, -365],
   ])('%s: %s to %s (%s) is %i', (_caseName, startDate, endDate, includeEndDay, expectedDays) => {
-    expect(countDays(startDate, endDate, includeEndDay)).toBe(expectedDays)
+    const days = countDays(startDate, endDate, includeEndDay)
+
+    expect(days).toBe(expectedDays)
   })
 })
 
@@ -25,7 +27,9 @@ test('todayIsoDate is the local date as YYYY-MM-DD', () => {
   const localNow = new Date(2026, 0, 5, 0, 30)
   vi.setSystemTime(localNow)
 
-  expect(todayIsoDate()).toBe('2026-01-05')
+  const today = todayIsoDate()
+
+  expect(today).toBe('2026-01-05')
 })
 
 describe('nextHolidayDate', () => {
@@ -34,11 +38,15 @@ describe('nextHolidayDate', () => {
     ['reunificationDay', '2026-12-12', '2027-04-30'],
     ['newYear', '2026-12-12', '2027-01-01'],
   ] as const)('fixed holiday %s after %s is %s', (holiday, fromDate, expectedDate) => {
-    expect(nextHolidayDate(holiday, fromDate)).toBe(expectedDate)
+    const holidayDate = nextHolidayDate(holiday, fromDate)
+
+    expect(holidayDate).toBe(expectedDate)
   })
 
   test('on the holiday itself it is today', () => {
-    expect(nextHolidayDate('christmas', '2026-12-25')).toBe('2026-12-25')
+    const holidayDate = nextHolidayDate('christmas', '2026-12-25')
+
+    expect(holidayDate).toBe('2026-12-25')
   })
 
   test.each([
@@ -48,13 +56,17 @@ describe('nextHolidayDate', () => {
     // Vietnam (UTC+7) celebrates a day before China in 2030.
     ['2030-01-01', '2030-02-02'],
   ])('lunar new year from the list after %s is %s', (fromDate, expectedDate) => {
-    expect(nextHolidayDate('lunarNewYear', fromDate)).toBe(expectedDate)
+    const holidayDate = nextHolidayDate('lunarNewYear', fromDate)
+
+    expect(holidayDate).toBe(expectedDate)
   })
 
   test.each([
     ['2026-12-12', '2027-04-16'],
     ['2026-04-26', '2026-04-26'],
   ])('Hung Kings Day from the list, from %s, is %s', (fromDate, expectedDate) => {
-    expect(nextHolidayDate('hungKingsDay', fromDate)).toBe(expectedDate)
+    const holidayDate = nextHolidayDate('hungKingsDay', fromDate)
+
+    expect(holidayDate).toBe(expectedDate)
   })
 })

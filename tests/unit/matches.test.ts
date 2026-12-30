@@ -43,7 +43,9 @@ test('kickoffDate reads the time as UTC', () => {
 test('kickoffDate is undefined for a match without a time', () => {
   const matchWithoutTime = { ...SCHEDULED_MATCH, strTimestamp: null }
 
-  expect(kickoffDate(matchWithoutTime)).toBeUndefined()
+  const kickoff = kickoffDate(matchWithoutTime)
+
+  expect(kickoff).toBeUndefined()
 })
 
 test.each([
@@ -51,14 +53,20 @@ test.each([
   [{ intHomeScore: '0', intAwayScore: '0', strStatus: '1H' }, 'live'],
   [{ intHomeScore: '0', intAwayScore: '0', strStatus: 'FT' }, 'finished'],
   [{ strPostponed: 'yes' }, 'postponed'],
-])('a match with %o is %s', (changes, status) => {
-  expect(matchStatus({ ...SCHEDULED_MATCH, ...changes })).toBe(status)
+])('a match with %o is %s', (changes, expectedStatus) => {
+  const match = { ...SCHEDULED_MATCH, ...changes }
+
+  const status = matchStatus(match)
+
+  expect(status).toBe(expectedStatus)
 })
 
 test('highlightsUrl is the YouTube video of a finished match', () => {
   const finishedMatch = { ...FINISHED_MATCH, strVideo: VIDEO_URL }
 
-  expect(highlightsUrl(finishedMatch)).toBe(VIDEO_URL)
+  const url = highlightsUrl(finishedMatch)
+
+  expect(url).toBe(VIDEO_URL)
 })
 
 test.each([
@@ -69,11 +77,15 @@ test.each([
 ])('highlightsUrl is undefined for a finished match changed by %o', (changes) => {
   const match = { ...FINISHED_MATCH, strVideo: VIDEO_URL, ...changes }
 
-  expect(highlightsUrl(match)).toBeUndefined()
+  const url = highlightsUrl(match)
+
+  expect(url).toBeUndefined()
 })
 
 test('vietnameseHighlightsSearchUrl searches for both teams of a finished match', () => {
-  expect(vietnameseHighlightsSearchUrl(FINISHED_MATCH)).toBe(
+  const searchUrl = vietnameseHighlightsSearchUrl(FINISHED_MATCH)
+
+  expect(searchUrl).toBe(
     'https://www.youtube.com/@FPTBongDaOfficial/search?query=highlights+Aston+Villa+-+Leeds+United',
   )
 })
@@ -83,15 +95,21 @@ test.each([
   ['live', { ...FINISHED_MATCH, strStatus: '2H' }],
   ['postponed', { ...FINISHED_MATCH, strPostponed: 'yes' }],
 ])('vietnameseHighlightsSearchUrl is undefined for a %s match', (_status, match) => {
-  expect(vietnameseHighlightsSearchUrl(match)).toBeUndefined()
+  const searchUrl = vietnameseHighlightsSearchUrl(match)
+
+  expect(searchUrl).toBeUndefined()
 })
 
 test('teamNames lists each team once', () => {
-  expect(teamNames([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH])).toEqual(['Aston Villa', 'Leeds United'])
+  const names = teamNames([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH])
+
+  expect(names).toEqual(['Aston Villa', 'Leeds United'])
 })
 
 test('matchesOfTeam finds the home and away matches of a team', () => {
-  expect(matchesOfTeam([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH], 'Aston Villa')).toEqual([RETURN_MATCH, SCHEDULED_MATCH])
+  const villaMatches = matchesOfTeam([RETURN_MATCH, SCHEDULED_MATCH, OTHER_MATCH], 'Aston Villa')
+
+  expect(villaMatches).toEqual([RETURN_MATCH, SCHEDULED_MATCH])
 })
 
 test('addScorers finds the match by its teams, not by its id or the return match', () => {

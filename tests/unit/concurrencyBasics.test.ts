@@ -18,6 +18,7 @@ function expectNoOverlap(segments: Segment[]) {
   let previousEnd = 0
   for (const segment of sortedSegments) {
     expect(segment.start).toBeGreaterThanOrEqual(previousEnd)
+
     previousEnd = segment.start + segment.duration
   }
 }
@@ -31,8 +32,9 @@ function sumDurations(segments: Segment[], kind: Segment['kind']): number {
 describe('concurrency scenarios', () => {
   test('total durations', () => {
     const totals = allScenarios.map((scenario) => [scenario.id, totalDuration(scenario)])
+    const durationById = Object.fromEntries(totals)
 
-    expect(Object.fromEntries(totals)).toEqual({ sequential: 12, concurrent: 12, parallel: 4, blocking: 12, asynchronous: 6 })
+    expect(durationById).toEqual({ sequential: 12, concurrent: 12, parallel: 4, blocking: 12, asynchronous: 6 })
   })
 
   test.each(allScenarios)('$id: a lane does one thing at a time', (scenario) => {

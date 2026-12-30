@@ -13,6 +13,7 @@ test.each(walkthroughs)('$title: every output of the main thread points at the l
   const mainOutputSteps = steps.filter((step) => step.output && step.mainLine)
 
   expect(mainOutputSteps).not.toHaveLength(0)
+
   for (const step of mainOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
     // The code prints the turn number from a variable, so leave it out.
@@ -27,6 +28,7 @@ test.each(walkthroughs)('$title: every output of a worker points at the line tha
   const workerOutputSteps = steps.filter((step) => step.output && !step.mainLine)
 
   expect(workerOutputSteps).not.toHaveLength(0)
+
   for (const step of workerOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
 
@@ -39,8 +41,11 @@ test.each(walkthroughs)('$title: the gate opens on Set()', ({ code, steps }) => 
   const openingSteps = steps.filter((step, index) => step.gateOpen && !steps[index - 1]?.gateOpen)
 
   expect(openingSteps).not.toHaveLength(0)
+
   for (const step of openingSteps) {
-    expect(codeLineAt(code, step.mainLine)).toContain('.Set()')
+    const codeLine = codeLineAt(code, step.mainLine)
+
+    expect(codeLine).toContain('.Set()')
   }
 })
 
@@ -48,8 +53,11 @@ test.each(walkthroughs)('$title: waiting workers stand on WaitOne()', ({ code, s
   const waitingSteps = steps.filter((step) => step.mainLine && step.workerLine)
 
   expect(waitingSteps).not.toHaveLength(0)
+
   for (const step of waitingSteps) {
-    expect(codeLineAt(code, step.workerLine)).toContain('.WaitOne()')
+    const codeLine = codeLineAt(code, step.workerLine)
+
+    expect(codeLine).toContain('.WaitOne()')
   }
 })
 
@@ -58,5 +66,7 @@ test.each([
   { walkthrough: autoResetEventWalkthrough, stepIndex: 4, expectedStates: ['waiting', 'passed', 'waiting'] },
   { walkthrough: manualResetEventWalkthrough, stepIndex: 11, expectedStates: ['passed', 'passed', 'passed', 'passed', 'waiting'] },
 ])('$walkthrough.title: worker states at step $stepIndex', ({ walkthrough, stepIndex, expectedStates }) => {
-  expect(workerStatesAt(walkthrough, stepIndex)).toEqual(expectedStates)
+  const workerStates = workerStatesAt(walkthrough, stepIndex)
+
+  expect(workerStates).toEqual(expectedStates)
 })
