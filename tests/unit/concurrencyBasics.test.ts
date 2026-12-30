@@ -21,6 +21,7 @@ function sumDurations(segments: Segment[], kind: Segment['kind']): number {
 describe('concurrency scenarios', () => {
   test('total durations', () => {
     const totals = allScenarios.map((scenario) => [scenario.id, totalDuration(scenario)])
+
     expect(Object.fromEntries(totals)).toEqual({ sequential: 12, concurrent: 12, parallel: 4, blocking: 12, asynchronous: 6 })
   })
 
@@ -33,6 +34,7 @@ describe('concurrency scenarios', () => {
   test.each(allScenarios)('$id: every task is in one place at a time and does its full work', (scenario) => {
     const segments = scenario.lanes.flatMap((lane) => lane.segments)
     const expectedDurations = scenario.workload === 'cpu' ? { work: 4, wait: 0 } : { work: 2, wait: 2 }
+
     for (const task of ['A', 'B', 'C']) {
       const taskSegments = segments.filter((segment) => segment.task === task)
       expectNoOverlap(taskSegments)

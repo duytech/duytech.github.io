@@ -2,28 +2,18 @@ import { describe, expect, test } from 'vitest'
 import { countDays, nextHolidayDate, todayIsoDate } from '../../src/dayCounter/dayCounter'
 
 describe('countDays', () => {
-  test('same day is 0, or 1 when the end day counts', () => {
-    expect(countDays('2026-05-10', '2026-05-10', false)).toBe(0)
-    expect(countDays('2026-05-10', '2026-05-10', true)).toBe(1)
-  })
-
-  test('whole year', () => {
-    expect(countDays('2026-01-01', '2026-12-31', false)).toBe(364)
-    expect(countDays('2026-01-01', '2026-12-31', true)).toBe(365)
-  })
-
-  test('across a leap day', () => {
-    expect(countDays('2028-02-28', '2028-03-01', false)).toBe(2)
-  })
-
-  test('across a daylight saving change', () => {
-    expect(countDays('2026-03-08', '2026-03-09', false)).toBe(1)
-    expect(countDays('2026-10-25', '2026-10-26', false)).toBe(1)
-  })
-
-  test('end before start is negative', () => {
-    expect(countDays('2026-12-31', '2026-01-01', false)).toBe(-364)
-    expect(countDays('2026-12-31', '2026-01-01', true)).toBe(-365)
+  test.each([
+    ['same day', '2026-05-10', '2026-05-10', false, 0],
+    ['same day, end day included', '2026-05-10', '2026-05-10', true, 1],
+    ['whole year', '2026-01-01', '2026-12-31', false, 364],
+    ['whole year, end day included', '2026-01-01', '2026-12-31', true, 365],
+    ['across a leap day', '2028-02-28', '2028-03-01', false, 2],
+    ['across the start of daylight saving', '2026-03-08', '2026-03-09', false, 1],
+    ['across the end of daylight saving', '2026-10-25', '2026-10-26', false, 1],
+    ['end before start', '2026-12-31', '2026-01-01', false, -364],
+    ['end before start, end day included', '2026-12-31', '2026-01-01', true, -365],
+  ])('%s: %s to %s (%s) is %i', (_caseName, startDate, endDate, includeEndDay, expectedDays) => {
+    expect(countDays(startDate, endDate, includeEndDay)).toBe(expectedDays)
   })
 })
 
@@ -32,26 +22,32 @@ test('todayIsoDate is YYYY-MM-DD', () => {
 })
 
 describe('nextHolidayDate', () => {
-  test('fixed holiday later this year, or next year once it has passed', () => {
-    expect(nextHolidayDate('nationalDay', '2026-03-01')).toBe('2026-09-02')
-    expect(nextHolidayDate('reunificationDay', '2026-12-12')).toBe('2027-04-30')
-    expect(nextHolidayDate('newYear', '2026-12-12')).toBe('2027-01-01')
+  test.each([
+    ['nationalDay', '2026-03-01', '2026-09-02'],
+    ['reunificationDay', '2026-12-12', '2027-04-30'],
+    ['newYear', '2026-12-12', '2027-01-01'],
+  ] as const)('fixed holiday %s after %s is %s', (holiday, fromDate, expectedDate) => {
+    expect(nextHolidayDate(holiday, fromDate)).toBe(expectedDate)
   })
 
   test('on the holiday itself it is today', () => {
     expect(nextHolidayDate('christmas', '2026-12-25')).toBe('2026-12-25')
   })
 
-  test('lunar new year from the list', () => {
-    expect(nextHolidayDate('lunarNewYear', '2026-12-12')).toBe('2027-02-06')
-    expect(nextHolidayDate('lunarNewYear', '2027-02-07')).toBe('2028-01-26')
-    expect(nextHolidayDate('lunarNewYear', '2035-02-09')).toBeUndefined()
+  test.each([
+    ['2026-12-12', '2027-02-06'],
+    ['2027-02-07', '2028-01-26'],
+    ['2035-02-09', undefined],
     // Vietnam (UTC+7) celebrates a day before China in 2030.
-    expect(nextHolidayDate('lunarNewYear', '2030-01-01')).toBe('2030-02-02')
+    ['2030-01-01', '2030-02-02'],
+  ])('lunar new year from the list after %s is %s', (fromDate, expectedDate) => {
+    expect(nextHolidayDate('lunarNewYear', fromDate)).toBe(expectedDate)
   })
 
-  test('Hung Kings Day from the list', () => {
-    expect(nextHolidayDate('hungKingsDay', '2026-12-12')).toBe('2027-04-16')
-    expect(nextHolidayDate('hungKingsDay', '2026-04-26')).toBe('2026-04-26')
+  test.each([
+    ['2026-12-12', '2027-04-16'],
+    ['2026-04-26', '2026-04-26'],
+  ])('Hung Kings Day from the list, from %s, is %s', (fromDate, expectedDate) => {
+    expect(nextHolidayDate('hungKingsDay', fromDate)).toBe(expectedDate)
   })
 })

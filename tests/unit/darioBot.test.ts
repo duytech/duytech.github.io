@@ -24,39 +24,62 @@ describe('Dario bot', () => {
 
   test('jumps at a gap ahead', () => {
     const move = decideBotMove(view({ hasTile: (x, y) => y >= GROUND_Y && x < 200 + PLAYER_WIDTH }))
+
     expect(move.jump).toBe(true)
     expect(move.sense?.kind).toBe('gap')
   })
 
   test('jumps at a wall ahead', () => {
     const wallX = 200 + PLAYER_WIDTH + 40
+
     const move = decideBotMove(view({ hasTile: (x, y) => y >= GROUND_Y || x >= wallX }))
+
     expect(move.sense?.kind).toBe('wall')
   })
 
-  test('jumps at a near enemy and fires at a far one', () => {
-    const front = 200 + PLAYER_WIDTH
-    expect(decideBotMove(view({ enemyXs: [front + 100] }))).toMatchObject({ jump: true, fire: true, sense: { kind: 'enemy' } })
-    expect(decideBotMove(view({ enemyXs: [front + 300] }))).toMatchObject({ jump: false, fire: true })
-    expect(decideBotMove(view({ enemyXs: [front - 100] }))).toMatchObject({ jump: false, fire: false })
+  test.each([
+    ['jumps and fires at a near enemy', 100, { jump: true, fire: true, sense: { kind: 'enemy' } }],
+    ['only fires at a far enemy', 300, { jump: false, fire: true }],
+    ['ignores an enemy behind its front', -100, { jump: false, fire: false }],
+  ])('%s', (_caseName, distanceFromFront, expectedMove) => {
+    const enemyX = 200 + PLAYER_WIDTH + distanceFromFront
+
+    const move = decideBotMove(view({ enemyXs: [enemyX] }))
+
+    expect(move).toMatchObject(expectedMove)
   })
 
   test('jumps to hit a gold box just ahead', () => {
     // The box at column 4 has its middle at x 324, 45 pixels ahead of a robot whose middle is at 279.
     const left = 4.5 * TILE - 45 - PLAYER_WIDTH / 2
+
     const move = decideBotMove(view({ left, goldBoxes: [{ column: 4, row: 10 }] }))
+
     expect(move.sense?.kind).toBe('box')
   })
 
   test('does not sense obstacles in the air', () => {
     const move = decideBotMove(view({ onGround: false, enemyXs: [200 + PLAYER_WIDTH + 100] }))
+
     expect(move.jump).toBe(false)
   })
 
-  test('stops near a living boss and jumps its coming shots', () => {
+  test.each([
+    ['stops near a living boss', 200, 0],
+    ['keeps running towards a far boss', 600, 1],
+  ])('%s', (_caseName, distanceFromFront, expectedDirection) => {
+    const bossX = 200 + PLAYER_WIDTH + distanceFromFront
+
+    const move = decideBotMove(view({ bossX }))
+
+    expect(move.direction).toBe(expectedDirection)
+  })
+
+  test('jumps the coming shots of the boss', () => {
     const front = 200 + PLAYER_WIDTH
-    expect(decideBotMove(view({ bossX: front + 200 })).direction).toBe(0)
-    expect(decideBotMove(view({ bossX: front + 600 })).direction).toBe(1)
-    expect(decideBotMove(view({ bossX: front + 600, bossBulletXs: [front + 50] })).jump).toBe(true)
+
+    const move = decideBotMove(view({ bossX: front + 600, bossBulletXs: [front + 50] }))
+
+    expect(move.jump).toBe(true)
   })
 })

@@ -54,6 +54,7 @@ const SPORTS_DB_MATCH: Match = {
 test('createFootballData combines both sources, earliest match first', () => {
   const footballData = createFootballData(TEAMS, PLAYERS, [NEXT_FIXTURE, FINISHED_FIXTURE], [SPORTS_DB_MATCH])
   const [finishedMatch, nextMatch] = footballData.matches
+
   expect(footballData.season).toBe('2026-2027')
   expect(finishedMatch).toEqual({ ...SPORTS_DB_MATCH, idEvent: '10', intHomeScore: '0', intAwayScore: '2', strStatus: 'FT', homeScorers: [], awayScorers: [] })
   expect(matchStatus(nextMatch)).toBe('scheduled')
@@ -76,8 +77,10 @@ test('createFootballData lists an own goal under the team it counts for', () => 
       { identifier: 'own_goals', h: [{ element: 101, value: 1 }], a: [{ element: 202, value: 1 }] },
     ],
   }
+
   const footballData = createFootballData(TEAMS, PLAYERS, [fixture], [SPORTS_DB_MATCH])
   const [match] = footballData.matches
+
   expect(match.homeScorers).toEqual([{ player: 'Mitoma', goals: 1, isOwnGoal: true }])
   expect(match.awayScorers).toEqual([
     { player: 'Welbeck', goals: 2, isOwnGoal: false },
@@ -87,40 +90,64 @@ test('createFootballData lists an own goal under the team it counts for', () => 
 
 test('createFootballData leaves out a scorer it does not know', () => {
   const stats = [{ identifier: 'goals_scored', h: [], a: [{ element: 999, value: 1 }, { element: 201, value: 1 }] }]
+
   const footballData = createFootballData(TEAMS, PLAYERS, [{ ...FINISHED_FIXTURE, stats }], [SPORTS_DB_MATCH])
+
   expect(footballData.matches[0].awayScorers).toEqual([{ player: 'Welbeck', goals: 1, isOwnGoal: false }])
 })
 
 test('createFootballData knows live matches and matches without a date', () => {
   const liveFixture = { ...FINISHED_FIXTURE, finished_provisional: false }
   const postponedFixture = { ...NEXT_FIXTURE, event: null, kickoff_time: null }
+
   const footballData = createFootballData(TEAMS, PLAYERS, [liveFixture, postponedFixture], [SPORTS_DB_MATCH])
   const [liveMatch, postponedMatch] = footballData.matches
+
   expect(matchStatus(liveMatch)).toBe('live')
   expect(postponedMatch.strTimestamp).toBeNull()
 })
 
 test('createFootballData refuses a team TheSportsDB does not know', () => {
   const teams = [...TEAMS, { id: 3, name: 'Real Madrid' }]
+
   expect(() => createFootballData(teams, PLAYERS, [FINISHED_FIXTURE], [SPORTS_DB_MATCH])).toThrow('Real Madrid')
 })
 
-test('roundsToFetch lists the finished rounds without a video, latest first', () => {
+test('roundsToFetch lists the finished rounds, latest first, after the first round', () => {
   const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
   const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
-  expect(roundsToFetch(fixtures, [])).toEqual([1, 3, 2])
 
+  expect(roundsToFetch(fixtures, [])).toEqual([1, 3, 2])
+})
+
+test('roundsToFetch leaves out a round that has its video', () => {
+  const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
+  const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
   const matchWithVideo = { ...SPORTS_DB_MATCH, idEvent: '10' }
+
   expect(roundsToFetch(fixtures, [matchWithVideo])).toEqual([2])
-  expect(roundsToFetch(fixtures, [{ ...matchWithVideo, strVideo: null }])).toEqual([3, 2])
+})
+
+test('roundsToFetch keeps a round whose match has no video', () => {
+  const olderFixture = { ...FINISHED_FIXTURE, id: 9, event: 2 }
+  const fixtures = [olderFixture, FINISHED_FIXTURE, NEXT_FIXTURE]
+  const matchWithoutVideo = { ...SPORTS_DB_MATCH, idEvent: '10', strVideo: null }
+
+  expect(roundsToFetch(fixtures, [matchWithoutVideo])).toEqual([3, 2])
 })
 
 test('createFootballData keeps the badges and videos of the previous file', () => {
   const previousData = createFootballData(TEAMS, PLAYERS, [FINISHED_FIXTURE], [SPORTS_DB_MATCH])
-  expect(createFootballData(TEAMS, PLAYERS, [FINISHED_FIXTURE], previousData.matches)).toEqual(previousData)
+
+  const footballData = createFootballData(TEAMS, PLAYERS, [FINISHED_FIXTURE], previousData.matches)
+
+  expect(footballData).toEqual(previousData)
 })
 
-test('seasonOf needs a kick-off time', () => {
+test('seasonOf reads the season from the kick-off times', () => {
   expect(seasonOf([NEXT_FIXTURE, FINISHED_FIXTURE])).toBe('2026-2027')
+})
+
+test('seasonOf refuses fixtures without a kick-off time', () => {
   expect(() => seasonOf([])).toThrow()
 })
