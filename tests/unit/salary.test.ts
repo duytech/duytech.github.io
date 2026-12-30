@@ -37,9 +37,12 @@ describe('calculateTaxBrackets', () => {
   })
 
   test.each([10_000_000, 11_350_000, 98_631_000, 101_000_000])('rows add up to the total tax for %i', (taxable) => {
-    const sum = calculateTaxBrackets(taxable).reduce((total, row) => total + row.tax, 0)
+    const expectedTax = calculatePersonalIncomeTax(taxable)
 
-    expect(sum).toBe(calculatePersonalIncomeTax(taxable))
+    const rows = calculateTaxBrackets(taxable)
+    const totalTax = rows.reduce((sum, row) => sum + row.tax, 0)
+
+    expect(totalTax).toBe(expectedTax)
   })
 })
 

@@ -17,6 +17,7 @@ describe('calculateLoan', () => {
 
   test('equalPayment: 100M, 12%/year, 12 months', () => {
     const result = calculateLoan({ loanAmount: 100_000_000, annualRate: 0.12, months: 12, method: 'equalPayment' })
+    const totalLoanRepaid = result.rows.reduce((sum, row) => sum + row.loanRepaid, 0)
 
     expect(result.firstPayment).toBe(8_884_879)
     expect(result.rows[0].interest).toBe(1_000_000)
@@ -25,13 +26,14 @@ describe('calculateLoan', () => {
       expect(Math.abs(row.payment - 8_884_879)).toBeLessThanOrEqual(12)
     }
     expect(result.rows[11].remainingLoan).toBe(0)
-    expect(result.rows.reduce((sum, row) => sum + row.loanRepaid, 0)).toBe(100_000_000)
+    expect(totalLoanRepaid).toBe(100_000_000)
   })
 
   test.each(['equalLoanRepaid', 'equalPayment'] as const)('%s at 0%% splits the loan evenly', (method) => {
     const result = calculateLoan({ loanAmount: 10_000_000, annualRate: 0, months: 3, method })
+    const payments = result.rows.map((row) => row.payment)
 
-    expect(result.rows.map((row) => row.payment)).toEqual([3_333_333, 3_333_333, 3_333_334])
+    expect(payments).toEqual([3_333_333, 3_333_333, 3_333_334])
     expect(result.totalInterest).toBe(0)
   })
 
