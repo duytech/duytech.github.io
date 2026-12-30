@@ -5013,13 +5013,35 @@
    "strAwayTeam": "Brentford",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/uxyqys1424033798.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/grv1aw1546453779.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "3",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
-   "homeScorers": [],
-   "awayScorers": []
+   "homeScorers": [
+    {
+     "player": "Rudoni",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Carvalho",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Anthony",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Thiago",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "173",
@@ -5028,13 +5050,24 @@
    "strAwayTeam": "Bournemouth",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/y08nak1534071116.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "2",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
    "homeScorers": [],
-   "awayScorers": []
+   "awayScorers": [
+    {
+     "player": "Kluivert",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Brooks",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "175",
@@ -5043,13 +5076,30 @@
    "strAwayTeam": "Arsenal",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/xwwvyt1448811086.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "1",
+   "intAwayScore": "2",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
-   "homeScorers": [],
-   "awayScorers": []
+   "homeScorers": [
+    {
+     "player": "Bassey",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Hincapie",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Tzolis",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "178",
@@ -5058,12 +5108,23 @@
    "strAwayTeam": "Sunderland",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "2",
+   "intAwayScore": "0",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
-   "homeScorers": [],
+   "homeScorers": [
+    {
+     "player": "B.Fernandes",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Rashford",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
    "awayScorers": []
   },
   {
@@ -5073,13 +5134,30 @@
    "strAwayTeam": "Nottingham Forest",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/kwaz8w1793219401.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/sar2y41781740886.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "2",
+   "intAwayScore": "2",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
-   "homeScorers": [],
-   "awayScorers": []
+   "homeScorers": [
+    {
+     "player": "Barnes",
+     "goals": 2,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Delap",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Gibbs-White",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "171",
@@ -5088,13 +5166,50 @@
    "strAwayTeam": "Liverpool",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "2",
+   "intAwayScore": "5",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
-   "homeScorers": [],
-   "awayScorers": []
+   "homeScorers": [
+    {
+     "player": "Pau",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "McGinn",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ],
+   "awayScorers": [
+    {
+     "player": "Wirtz",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Chiesa",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Mac Allister",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Nyoni",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Koumas",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "177",
@@ -5103,13 +5218,29 @@
    "strAwayTeam": "Chelsea",
    "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/mdj1ey1634670785.png",
    "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/pbf4ul1782638263.png",
-   "intHomeScore": null,
-   "intAwayScore": null,
-   "strStatus": "NS",
+   "intHomeScore": "0",
+   "intAwayScore": "4",
+   "strStatus": "FT",
    "strPostponed": "no",
    "strVideo": "",
    "homeScorers": [],
-   "awayScorers": []
+   "awayScorers": [
+    {
+     "player": "Caicedo",
+     "goals": 2,
+     "isOwnGoal": false
+    },
+    {
+     "player": "Rogers",
+     "goals": 1,
+     "isOwnGoal": false
+    },
+    {
+     "player": "João Pedro",
+     "goals": 1,
+     "isOwnGoal": false
+    }
+   ]
   },
   {
    "idEvent": "186",
