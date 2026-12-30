@@ -18,6 +18,7 @@ function expectNoOverlap(segments: Segment[]) {
   let previousEnd = 0
   for (const segment of sortedSegments) {
     expect(segment.start).toBeGreaterThanOrEqual(previousEnd)
+
     previousEnd = segment.start + segment.duration
   }
 }

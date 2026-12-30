@@ -13,6 +13,7 @@ test.each(walkthroughs)('$title: every output of the main thread points at the l
   const mainOutputSteps = steps.filter((step) => step.output && step.mainLine)
 
   expect(mainOutputSteps).not.toHaveLength(0)
+
   for (const step of mainOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
     // The code prints the turn number from a variable, so leave it out.
@@ -27,6 +28,7 @@ test.each(walkthroughs)('$title: every output of a worker points at the line tha
   const workerOutputSteps = steps.filter((step) => step.output && !step.mainLine)
 
   expect(workerOutputSteps).not.toHaveLength(0)
+
   for (const step of workerOutputSteps) {
     const codeLine = codeLineAt(code, outputLineNumber(step))
 
@@ -39,6 +41,7 @@ test.each(walkthroughs)('$title: the gate opens on Set()', ({ code, steps }) => 
   const openingSteps = steps.filter((step, index) => step.gateOpen && !steps[index - 1]?.gateOpen)
 
   expect(openingSteps).not.toHaveLength(0)
+
   for (const step of openingSteps) {
     const codeLine = codeLineAt(code, step.mainLine)
 
@@ -50,6 +53,7 @@ test.each(walkthroughs)('$title: waiting workers stand on WaitOne()', ({ code, s
   const waitingSteps = steps.filter((step) => step.mainLine && step.workerLine)
 
   expect(waitingSteps).not.toHaveLength(0)
+
   for (const step of waitingSteps) {
     const codeLine = codeLineAt(code, step.workerLine)
 

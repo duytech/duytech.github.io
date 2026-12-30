@@ -21,6 +21,7 @@ describe('calculateLoan', () => {
 
     expect(result.firstPayment).toBe(8_884_879)
     expect(result.rows[0].interest).toBe(1_000_000)
+
     // Equal payments, give or take rounding in the last month.
     for (const row of result.rows) {
       expect(Math.abs(row.payment - 8_884_879)).toBeLessThanOrEqual(12)
