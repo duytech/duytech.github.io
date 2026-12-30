@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router'
 import { useText } from '../i18n.ts'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
+import { ThemeSwitcher } from './ThemeSwitcher.tsx'
 
 export function Header() {
   const text = useText()
@@ -23,7 +24,10 @@ export function Header() {
         <NavLink to="/coding-fundamental">{text.navCodingFundamental}</NavLink>
         <NavLink to="/coding-advanced">{text.navCodingAdvanced}</NavLink>
       </nav>
-      <LanguageSwitcher />
+      <div className="header-controls">
+        <ThemeSwitcher />
+        <LanguageSwitcher />
+      </div>
     </header>
   )
 }

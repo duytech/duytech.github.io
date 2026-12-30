@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Runs before the first paint, so a saved dark theme does not flash white. ThemeSwitcher.tsx saves the choice.
+      try {
+        const chosenTheme = localStorage.getItem('theme')
+        if (chosenTheme === 'light' || chosenTheme === 'dark') {
+          document.documentElement.style.colorScheme = chosenTheme
+        }
+      } catch {
+        // Storage is blocked: the page follows the operating system.
+      }
+    </script>
     <title>Duy Pham homepage</title>
   </head>
   <body>
