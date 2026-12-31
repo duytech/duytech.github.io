@@ -1,4 +1,6 @@
 import { CodeBlock } from '../../components/CodeBlock.tsx'
+import { TextList } from '../../components/TextList.tsx'
+import { TextTable } from '../../components/TextTable.tsx'
 import { useLang, useText } from '../../i18n.ts'
 import {
   atomicUpdateCode,
@@ -20,53 +22,6 @@ import {
   updateLockCode,
   updateLockSql,
 } from './codeExamples.ts'
-
-interface TextListProps {
-  items: string[]
-}
-
-function TextList({ items }: TextListProps) {
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
-
-interface TextTableProps {
-  headings: string[]
-  rows: string[][]
-}
-
-function TextTable({ headings, rows }: TextTableProps) {
-  return (
-    <div className="table-scroll">
-      <table className="comparison-table">
-        <thead>
-          <tr>
-            {headings.map((heading) => (
-              <th key={heading} scope="col">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([rowName, ...cells]) => (
-            <tr key={rowName}>
-              <th scope="row">{rowName}</th>
-              {cells.map((cell) => (
-                <td key={cell}>{cell}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
 
 interface TransactionStepsTableProps {
   steps: TransactionStep[]

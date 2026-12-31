@@ -27,6 +27,9 @@ export function CodingAdvancedPage() {
         <li>
           <Link to="/coding-advanced/sql-server">{text.sqlServerLesson.title}</Link>: {text.sqlServerLesson.description}
         </li>
+        <li>
+          <Link to="/coding-advanced/session-cookie-jwt">{text.sessionCookieJwtLesson.title}</Link>: {text.sessionCookieJwtLesson.description}
+        </li>
       </ol>
     </>
   )
