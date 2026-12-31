@@ -12,7 +12,7 @@ async function expectNoHorizontalScroll(page: Page) {
 
 const questionPaths = questions.map((question) => `/spot-the-bug/${question.id}`)
 
-for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', ...questionPaths, '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server']) {
+for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', ...questionPaths, '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server', '/coding-advanced/session-cookie-jwt']) {
   test(`${path} fits the screen`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()
