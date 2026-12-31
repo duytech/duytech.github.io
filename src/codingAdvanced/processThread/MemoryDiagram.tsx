@@ -1,4 +1,5 @@
 import { useText } from '../../i18n.ts'
+import './MemoryDiagram.css'
 
 const processNames = ['Process A', 'Process B']
 const threadNames = ['Thread 1', 'Thread 2']

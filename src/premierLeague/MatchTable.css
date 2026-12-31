@@ -1,0 +1,25 @@
+.salary-results .match-table th,
+.salary-results .match-table td {
+  text-align: left;
+}
+
+.salary-results .match-table tr > :first-child {
+  padding-left: 0;
+}
+
+/* Dates and team names wrap, so the score stays on a phone screen. */
+.salary-results .match-table td:not(:nth-child(3)) {
+  white-space: normal;
+}
+
+/* Some systems have a wider default font, which would push the table past a small screen. */
+@media (max-width: 480px) {
+  .match-table {
+    font-size: 0.8rem;
+  }
+
+  .salary-results .match-table th,
+  .salary-results .match-table td {
+    padding-left: 8px;
+  }
+}

@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { useText } from '../i18n.ts'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 import { ThemeSwitcher } from './ThemeSwitcher.tsx'
+import './Header.css'
 
 export function Header() {
   const text = useText()

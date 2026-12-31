@@ -1,5 +1,6 @@
 import { useLang, useText } from '../../i18n.ts'
 import { TIMELINE_DURATION, totalDuration, type Scenario } from './scenarios.ts'
+import './Timeline.css'
 
 interface TimelineProps {
   scenario: Scenario

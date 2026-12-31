@@ -7,6 +7,7 @@ import type { ZombieGameController } from './startZombieGame.ts'
 import type { GamePhase } from './zombieGame.ts'
 import type { ZombieLink } from './zombieGameLink.ts'
 import { LEVEL_NUMBERS, LEVELS, type LevelNumber } from './zombieLevels.ts'
+import './ZombieGamePage.css'
 
 const KEY_DIRECTIONS = { left: -1, right: 1 }
 const UNLOCKED_LEVEL_KEY = 'zombie-game-unlocked-level'

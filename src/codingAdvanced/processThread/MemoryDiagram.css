@@ -1,0 +1,36 @@
+.memory-diagram {
+  margin: 16px 0;
+}
+
+.memory-processes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.memory-process,
+.memory-heap,
+.memory-thread {
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.memory-process {
+  border: 2px solid currentColor;
+}
+
+.memory-heap {
+  margin: 8px 0;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.memory-threads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.memory-thread {
+  border: 1px dashed currentColor;
+}

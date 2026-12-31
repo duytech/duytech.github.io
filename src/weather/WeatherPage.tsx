@@ -6,6 +6,7 @@ import { ForecastTable } from './ForecastTable.tsx'
 import { PlaceSearch } from './PlaceSearch.tsx'
 import { useWeather } from './useWeather.ts'
 import { parseStoredPlace, type Place } from './weather.ts'
+import './WeatherPage.css'
 
 const STORAGE_KEY = 'weatherPlace'
 

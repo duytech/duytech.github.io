@@ -1,0 +1,22 @@
+/* On top of the game, where they do not move it. */
+.game-buttons button {
+  position: absolute;
+  z-index: 1;
+  top: 2%;
+  left: 50%;
+  translate: -50%;
+  background: Canvas;
+  color: CanvasText;
+}
+
+/* Hidden from sight until Tab reaches them. */
+.game-buttons button:not(:focus-visible, .stop-recording) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.game-buttons .stop-recording {
+  top: auto;
+  bottom: 2%;
+  white-space: nowrap;
+}

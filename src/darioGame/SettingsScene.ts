@@ -3,6 +3,7 @@ import Phaser from 'phaser'
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from './darioLayout.ts'
 import type { DarioLink } from './darioGameLink.ts'
 import { CREAM, fitWidth, NAVY, NAVY_TEXT_COLOR, ORANGE, textStyle } from './HudScene.ts'
+import './SettingsScene.css'
 
 const PANEL = new Phaser.Geom.Rectangle(140, 600, 800, 720)
 const NAME_FIELD = new Phaser.Geom.Rectangle(200, 840, 680, 120)

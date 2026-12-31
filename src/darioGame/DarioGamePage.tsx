@@ -12,6 +12,7 @@ import { canRecord, useClipRecorder } from './useClipRecorder.ts'
 import { useText } from '../i18n.ts'
 import { createLink } from './darioGameLink.ts'
 import type { DarioGameController } from './startDarioGame.ts'
+import './DarioGamePage.css'
 
 const UNLOCKED_LEVEL_KEY = 'dario-game-unlocked-level'
 

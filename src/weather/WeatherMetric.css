@@ -1,0 +1,21 @@
+/* Darkens the sky, so the text on it stays readable. */
+.weather-metric {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.18);
+}
+
+/* Fills the row when the last metric would stand alone. */
+.weather-metric:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.weather-metric dt {
+  font-size: 0.9rem;
+}
+
+.weather-metric dd {
+  padding-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}

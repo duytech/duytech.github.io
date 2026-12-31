@@ -1,3 +1,5 @@
+import './ResultRow.css'
+
 interface ResultRowProps {
   label: string
   value: string

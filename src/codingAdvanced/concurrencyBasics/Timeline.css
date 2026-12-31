@@ -1,0 +1,74 @@
+.timeline {
+  margin: 16px 0;
+}
+
+.timeline-lanes {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.timeline-lane {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.timeline-track {
+  position: relative;
+  height: 32px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.timeline-segment {
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 1px solid Canvas;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+}
+
+.timeline-segment[data-task='A'] {
+  background: #1d4ed8;
+}
+
+.timeline-segment[data-task='B'] {
+  background: #b45309;
+}
+
+.timeline-segment[data-task='C'] {
+  background: #15803d;
+}
+
+.timeline-segment[data-kind='wait'] {
+  border: 2px dashed currentColor;
+  background: none;
+  color: inherit;
+}
+
+/* Every track is equally wide, so one duration gives every scenario the same speed. */
+.timeline-track.playing {
+  animation: reveal-timeline 6s linear;
+}
+
+@keyframes reveal-timeline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* One time unit appears at a time instead of sliding, so the run button still does something. */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-track.playing {
+    animation-timing-function: steps(12);
+  }
+}

@@ -1,0 +1,10 @@
+/* Under the score. */
+.highlights-links {
+  display: flex;
+  gap: 0.8em;
+  font-size: 0.85em;
+}
+
+.highlights-link {
+  text-decoration: none;
+}

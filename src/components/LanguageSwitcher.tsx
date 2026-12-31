@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { useLang, useText, type Lang } from '../i18n.ts'
 import { UsFlag, VietnamFlag } from './Flags.tsx'
+import './LanguageSwitcher.css'
 
 const LANGUAGES: { lang: Lang; label: string; Flag: ComponentType }[] = [
   // Labels stay in their own language so users can find theirs.

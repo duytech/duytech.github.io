@@ -1,5 +1,6 @@
 import { useText } from '../i18n.ts'
 import type { Scorer } from './matches.ts'
+import './ScorerList.css'
 
 interface ScorerListProps {
   /** Undefined when the scorers are not known. */
