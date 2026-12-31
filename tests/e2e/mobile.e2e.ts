@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { questions } from '../../src/spotTheBug/questions'
 import { mockMatches } from './mockMatches'
 import { mockWeather } from './mockWeather'
 
@@ -9,7 +10,9 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(contentWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth)
 }
 
-for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', '/spot-the-bug/order-service', '/spot-the-bug/report-worker', '/spot-the-bug/email-worker', '/spot-the-bug/photo-importer', '/spot-the-bug/shop-api', '/spot-the-bug/money-transfer', '/spot-the-bug/payment-events', '/spot-the-bug/product-search', '/spot-the-bug/checkout-form', '/spot-the-bug/chat-room', '/spot-the-bug/appointment-booking', '/spot-the-bug/micro-frontend', '/spot-the-bug/order-board', '/spot-the-bug/flash-sale-design', '/spot-the-bug/chat-design', '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server']) {
+const questionPaths = questions.map((question) => `/spot-the-bug/${question.id}`)
+
+for (const path of ['/', '/salary-calculator', '/loan-calculator', '/cagr-calculator', '/day-counter', '/dario-game', '/zombie-game', '/spot-the-bug', ...questionPaths, '/coding-fundamental', '/coding-fundamental/boxing-unboxing', '/coding-advanced', '/coding-advanced/process-thread', '/coding-advanced/task', '/coding-advanced/concurrency-parallelism-async', '/coding-advanced/sql-server']) {
   test(`${path} fits the screen`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()

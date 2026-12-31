@@ -634,6 +634,236 @@ public class ManualsController(IWebHostEnvironment environment) : ControllerBase
 }`,
   },
   {
+    id: 'account-api',
+    group: 'Backend',
+    title: 'AccountApi (Security, ASP.NET Core)',
+    prompt: {
+      vi: 'Bài này về bảo mật khi đăng nhập và đặt lại mật khẩu. API này compile được và chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi, nêu kẻ tấn công làm được gì và cách sửa:',
+      en: 'This one is about security when logging in and resetting a password. This API compiles and works for normal users, but has at least 8 security holes. For each one, find the line that causes it, say what an attacker can do, and how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core và EF Core, SQL Server, frontend và API cùng một domain, luôn dùng HTTPS',
+        'AllowedHosts giữ giá trị mặc định là "*". Không có giới hạn số request ở bất kỳ đâu khác',
+        'Link đặt lại mật khẩu phải chỉ dùng được một lần, trong vòng 30 phút',
+        'EmailQueue chỉ đưa email vào hàng đợi rồi trả về ngay. Code của nó đã được lược bỏ',
+        'Cả team dev và team hỗ trợ đều đọc được log',
+        'Xác nhận email và đăng xuất đã được lược bỏ, không tính là lỗi',
+      ],
+      en: [
+        'ASP.NET Core and EF Core, SQL Server, the frontend and the API are on the same domain, always over HTTPS',
+        'AllowedHosts keeps its default value "*". Nothing else limits the number of requests',
+        'A password reset link must work only once, within 30 minutes',
+        'EmailQueue only puts the email in a queue and returns right away. Its code is left out',
+        'The whole dev team and the support team can read the logs',
+        'Email confirmation and logging out are left out and do not count as bugs',
+      ],
+    },
+    hints: {
+      vi: [
+        'Database bị lộ, vì sao kẻ tấn công tìm ra mật khẩu của rất nhiều tài khoản chỉ trong thời gian ngắn?',
+        'Tôi có một danh sách email. Làm sao biết email nào có tài khoản ở đây?',
+        'Tôi thử 1 triệu mật khẩu phổ biến cho một tài khoản thì có gì cản lại không?',
+        'Mã đặt lại mật khẩu dài 64 ký tự, vì sao kẻ tấn công vẫn đoán được chỉ sau vài lần thử?',
+        'Email đặt lại mật khẩu do chính hệ thống gửi, vì sao link bên trong lại dẫn đến trang của kẻ tấn công?',
+        'Ai đó tìm thấy email đặt lại mật khẩu từ năm ngoái, link đã dùng rồi, họ làm được gì?',
+        'Khách biết mình bị hack nên đã đổi mật khẩu, vì sao kẻ tấn công vẫn vào được tài khoản?',
+        'Một nhân viên hỗ trợ mở log lên, họ thấy gì mà lẽ ra không được thấy?',
+      ],
+      en: [
+        'The database leaks. Why can an attacker find the passwords of so many accounts in a short time?',
+        'I have a list of emails. How can I find out which ones have an account here?',
+        'I try 1 million common passwords on one account. Does anything stop me?',
+        'The reset code has 64 characters. Why can an attacker still guess it in a few tries?',
+        'The system itself sent the password reset email. Why does the link in it lead to the attacker\'s site?',
+        'Someone finds a password reset email from last year, and the link was already used. What can they do?',
+        'A customer was hacked and changed the password. Why can the attacker still use the account?',
+        'A support agent opens the logs. What do they see that should not be there?',
+      ],
+    },
+    language: 'csharp',
+    code: `// Program.cs
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Accounts");
+
+builder.Services.AddControllers();
+builder.Services.AddDbContext<AccountDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddSingleton<IEmailQueue, EmailQueue>();
+
+var app = builder.Build();
+app.MapControllers();
+app.Run();
+
+public class Account
+{
+    public int Id { get; set; }
+    public string Email { get; set; } = "";
+    public string PasswordHash { get; set; } = "";
+    public string? ResetCodeHash { get; set; }
+}
+
+public class Session
+{
+    public int Id { get; set; }
+    public int AccountId { get; set; }
+    public string TokenHash { get; set; } = "";
+    public DateTime ExpiresAt { get; set; }
+}
+
+public class AccountDbContext(DbContextOptions<AccountDbContext> options) : DbContext(options)
+{
+    public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<Session> Sessions => Set<Session>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Account>().HasIndex(account => account.Email).IsUnique();
+    }
+}
+
+public record SignUpRequest([Required, EmailAddress] string Email, [Required, MinLength(12)] string Password);
+public record LoginRequest([Required] string Email, [Required] string Password);
+public record ForgotPasswordRequest([Required] string Email);
+public record ResetPasswordRequest([Required] string Code, [Required, MinLength(12)] string NewPassword);
+
+[ApiController]
+[Route("api/accounts")]
+public class AccountsController(
+    AccountDbContext database,
+    IEmailQueue emailQueue,
+    ILogger<AccountsController> logger) : ControllerBase
+{
+    private const string SessionCookieName = "session";
+    private static readonly TimeSpan SessionLifetime = TimeSpan.FromDays(30);
+
+    [HttpPost("sign-up")]
+    public async Task<IActionResult> SignUp(SignUpRequest request)
+    {
+        var isEmailTaken = await database.Accounts.AnyAsync(account => account.Email == request.Email);
+        if (isEmailTaken)
+        {
+            emailQueue.Enqueue(request.Email, "Sign up", "You already have an account. Please log in.");
+            return Accepted();
+        }
+
+        var newAccount = new Account
+        {
+            Email = request.Email,
+            PasswordHash = ComputeHash(request.Password)
+        };
+        database.Accounts.Add(newAccount);
+        await database.SaveChangesAsync();
+
+        emailQueue.Enqueue(request.Email, "Sign up", "Welcome! Your account is ready.");
+        return Accepted();
+    }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginRequest request)
+    {
+        logger.LogInformation("Login attempt: {Request}", request);
+
+        var account = await database.Accounts.SingleOrDefaultAsync(candidate => candidate.Email == request.Email);
+        if (account is null)
+        {
+            return Unauthorized("There is no account with this email.");
+        }
+
+        var passwordHash = ComputeHash(request.Password);
+        if (account.PasswordHash != passwordHash)
+        {
+            return Unauthorized("The password is wrong.");
+        }
+
+        var tokenBytes = RandomNumberGenerator.GetBytes(32);
+        var sessionToken = Convert.ToHexString(tokenBytes);
+        var expiresAt = DateTime.UtcNow.Add(SessionLifetime);
+        var session = new Session
+        {
+            AccountId = account.Id,
+            TokenHash = ComputeHash(sessionToken),
+            ExpiresAt = expiresAt
+        };
+        database.Sessions.Add(session);
+        await database.SaveChangesAsync();
+
+        var cookieOptions = new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Lax,
+            Expires = expiresAt
+        };
+        Response.Cookies.Append(SessionCookieName, sessionToken, cookieOptions);
+        return NoContent();
+    }
+
+    [HttpGet("me")]
+    public async Task<IActionResult> GetMyEmail()
+    {
+        var sessionToken = Request.Cookies[SessionCookieName] ?? "";
+        var tokenHash = ComputeHash(sessionToken);
+        var session = await database.Sessions.SingleOrDefaultAsync(candidate => candidate.TokenHash == tokenHash);
+        if (session is null || session.ExpiresAt < DateTime.UtcNow)
+        {
+            return Unauthorized();
+        }
+
+        var account = await database.Accounts.SingleAsync(candidate => candidate.Id == session.AccountId);
+        return Ok(new { account.Email });
+    }
+
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request)
+    {
+        var account = await database.Accounts.SingleOrDefaultAsync(candidate => candidate.Email == request.Email);
+        if (account is null)
+        {
+            return Accepted();
+        }
+
+        var resetCode = CreateResetCode();
+        account.ResetCodeHash = ComputeHash(resetCode);
+        await database.SaveChangesAsync();
+
+        var resetLink = $"https://{Request.Host}/reset-password?code={resetCode}";
+        emailQueue.Enqueue(account.Email, "Reset your password", $"Open this link: {resetLink}");
+        return Accepted();
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request)
+    {
+        var resetCodeHash = ComputeHash(request.Code);
+        var account = await database.Accounts.SingleOrDefaultAsync(candidate => candidate.ResetCodeHash == resetCodeHash);
+        if (account is null)
+        {
+            return BadRequest("The reset code is wrong.");
+        }
+
+        account.PasswordHash = ComputeHash(request.NewPassword);
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+
+    private static string CreateResetCode()
+    {
+        var currentSecond = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var random = new Random((int)currentSecond);
+        var codeBytes = new byte[32];
+        random.NextBytes(codeBytes);
+        return Convert.ToHexString(codeBytes);
+    }
+
+    private static string ComputeHash(string text)
+    {
+        var textBytes = Encoding.UTF8.GetBytes(text);
+        var hashBytes = SHA256.HashData(textBytes);
+        return Convert.ToHexString(hashBytes);
+    }
+}`,
+  },
+  {
     id: 'money-transfer',
     group: 'Backend',
     title: 'MoneyTransfer (SQL Server)',
