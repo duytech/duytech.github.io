@@ -1178,6 +1178,167 @@ BEGIN
 END;`,
   },
   {
+    id: 'slow-orders',
+    group: 'Backend',
+    title: 'SlowOrders (SQL Server)',
+    prompt: {
+      vi: 'Bài này về index và query chậm. Các bảng và stored procedure này trả về kết quả đúng, nhưng có ít nhất 8 lỗi làm chúng chạy chậm khi có nhiều dữ liệu. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This one is about indexes and slow queries. These tables and stored procedures return correct results, but have at least 8 bugs that make them slow when there is a lot of data. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'SQL Server 2022, collation SQL_Latin1_General_CP1_CI_AS',
+        '2 triệu khách hàng, 20 triệu đơn hàng, 60 triệu dòng trong OrderItems',
+        'Hàng nghìn đơn hàng mới mỗi phút',
+        'Khi tìm theo tên, nhân viên luôn gõ từ đầu FullName',
+        'Trang danh sách đơn hàng chỉ có nút "Trang trước" và "Trang sau"',
+        'GetRevenue: bỏ trống @Status hoặc @FromDate nghĩa là không lọc theo cột đó',
+      ],
+      en: [
+        'SQL Server 2022, collation SQL_Latin1_General_CP1_CI_AS',
+        '2 million customers, 20 million orders, 60 million rows in OrderItems',
+        'Thousands of new orders every minute',
+        'When searching by name, the staff always type FullName from its start',
+        'The order list page only has the buttons "Previous page" and "Next page"',
+        'GetRevenue: leaving out @Status or @FromDate means no filter on that column',
+      ],
+    },
+    hints: {
+      vi: [
+        'PhoneNumber đã có index, vì sao tìm một số điện thoại vẫn đọc cả 2 triệu dòng?',
+        'FullName đã có index, vì sao tìm theo tên vẫn đọc gần hết index?',
+        'Khách chỉ có 5 đơn hàng, index có cả CustomerId và CreatedAt, vì sao GetCustomerOrders vẫn đọc hàng triệu dòng?',
+        'OrderId trong OrderItems là khóa ngoại, vì sao lấy các món của một đơn vẫn đọc cả bảng?',
+        'Trang 1 mở ngay, vì sao trang 20000 lại rất chậm dù cũng chỉ có 20 dòng?',
+        'Tính doanh thu các đơn "Cancelled" trong hôm nay, đã có index phù hợp, vì sao GetRevenue vẫn đọc cả 20 triệu dòng?',
+        'Mỗi đơn hàng mới phải ghi vào cả 3 index của Orders. Xóa được index nào mà không query nào chậm đi?',
+        'Vì sao thêm dòng vào OrderItems ngày càng chậm, và bảng chiếm nhiều chỗ hơn hẳn dữ liệu thật?',
+      ],
+      en: [
+        'PhoneNumber has an index. Why does searching for one phone number still read all 2 million rows?',
+        'FullName has an index. Why does searching by name still read almost the whole index?',
+        'A customer has only 5 orders, and an index has both CustomerId and CreatedAt. Why does GetCustomerOrders still read millions of rows?',
+        'OrderId in OrderItems is a foreign key. Why does getting the items of one order still read the whole table?',
+        'Page 1 opens right away. Why is page 20000 very slow, although it also has only 20 rows?',
+        'You ask for the revenue of today\'s "Cancelled" orders, and there is a good index for it. Why does GetRevenue still read all 20 million rows?',
+        'Each new order is written to all 3 indexes of Orders. Which one can you drop without making any query slower?',
+        'Why does adding rows to OrderItems get slower and slower, and why does the table take much more space than its data?',
+      ],
+    },
+    language: 'sql',
+    code: `CREATE TABLE dbo.Customers
+(
+    CustomerId  INT IDENTITY PRIMARY KEY,
+    FullName    NVARCHAR(100) NOT NULL,
+    PhoneNumber VARCHAR(15) NOT NULL
+);
+
+CREATE TABLE dbo.Orders
+(
+    OrderId    INT IDENTITY PRIMARY KEY,
+    CustomerId INT NOT NULL REFERENCES dbo.Customers (CustomerId),
+    Status     VARCHAR(20) NOT NULL,
+    Total      DECIMAL(18, 2) NOT NULL,
+    CreatedAt  DATETIME2 NOT NULL
+);
+
+CREATE TABLE dbo.OrderItems
+(
+    OrderItemId UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY CLUSTERED,
+    OrderId     INT NOT NULL REFERENCES dbo.Orders (OrderId),
+    ProductId   INT NOT NULL,
+    Quantity    INT NOT NULL
+);
+
+CREATE INDEX IX_Customers_FullName ON dbo.Customers (FullName);
+CREATE INDEX IX_Customers_PhoneNumber ON dbo.Customers (PhoneNumber) INCLUDE (FullName);
+
+CREATE INDEX IX_Orders_Status ON dbo.Orders (Status);
+CREATE INDEX IX_Orders_Status_CreatedAt ON dbo.Orders (Status, CreatedAt) INCLUDE (Total);
+CREATE INDEX IX_Orders_CreatedAt_CustomerId ON dbo.Orders (CreatedAt, CustomerId) INCLUDE (Status, Total);
+GO
+
+CREATE PROCEDURE dbo.FindCustomerByPhone
+    @PhoneNumber NVARCHAR(15)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT CustomerId, FullName
+    FROM dbo.Customers
+    WHERE PhoneNumber = @PhoneNumber;
+END;
+GO
+
+CREATE PROCEDURE dbo.FindCustomersByName
+    @NameStart NVARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT TOP (20) CustomerId, FullName
+    FROM dbo.Customers
+    WHERE FullName LIKE N'%' + @NameStart + N'%'
+    ORDER BY FullName;
+END;
+GO
+
+CREATE PROCEDURE dbo.GetCustomerOrders
+    @CustomerId INT,
+    @FromDate   DATETIME2
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT OrderId, Status, Total, CreatedAt
+    FROM dbo.Orders
+    WHERE CustomerId = @CustomerId
+      AND CreatedAt >= @FromDate
+    ORDER BY CreatedAt DESC;
+END;
+GO
+
+CREATE PROCEDURE dbo.GetOrderItems
+    @OrderId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT ProductId, Quantity
+    FROM dbo.OrderItems
+    WHERE OrderId = @OrderId;
+END;
+GO
+
+CREATE PROCEDURE dbo.GetOrderPage
+    @PageNumber INT,
+    @PageSize   INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT OrderId, CustomerId, Status, Total, CreatedAt
+    FROM dbo.Orders
+    ORDER BY OrderId DESC
+    OFFSET (@PageNumber - 1) * @PageSize ROWS
+    FETCH NEXT @PageSize ROWS ONLY;
+END;
+GO
+
+CREATE PROCEDURE dbo.GetRevenue
+    @Status   VARCHAR(20) = NULL,
+    @FromDate DATETIME2 = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT COUNT(*) AS OrderCount, SUM(Total) AS Revenue
+    FROM dbo.Orders
+    WHERE (@Status IS NULL OR Status = @Status)
+      AND (@FromDate IS NULL OR CreatedAt >= @FromDate);
+END;`,
+  },
+  {
     id: 'invoice-import',
     group: 'Backend',
     title: 'InvoiceImport (Security, ASP.NET Core)',
