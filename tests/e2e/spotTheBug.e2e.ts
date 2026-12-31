@@ -80,6 +80,23 @@ test('a full stack question shows the C# code and the React code', async ({ page
   await expect(codeBlocks.last()).toContainText('export function AppointmentBooking')
 })
 
+test('long code lines use the empty space on a large screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/spot-the-bug/account-api')
+  const codeBlock = page.getByRole('region', { name: 'AccountApi' }).first()
+  await expect(codeBlock).toContainText('public class Account')
+
+  const textBox = (await page.locator('main > p').first().boundingBox())!
+  const codeBox = (await codeBlock.boundingBox())!
+  expect(codeBox.width, 'the code is wider than the text').toBeGreaterThan(textBox.width)
+
+  const codeWidths = await codeBlock.evaluate((element) => ({ content: element.scrollWidth, visible: element.clientWidth }))
+  expect(codeWidths.content, 'the code does not scroll sideways').toBeLessThanOrEqual(codeWidths.visible)
+
+  const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+  expect(pageWidth, 'the page does not scroll sideways').toBeLessThanOrEqual(1440)
+})
+
 test('an unknown question shows the not found page', async ({ page }) => {
   await page.goto('/spot-the-bug/no-such-question')
   await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible()

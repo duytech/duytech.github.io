@@ -305,6 +305,13 @@ main {
 }
 
 .code-block {
+  /* Long code lines may use the empty space beside the text column. */
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 64px);
+  margin-left: 50%;
+  transform: translateX(-50%);
   overflow-x: auto;
   padding: 16px;
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
