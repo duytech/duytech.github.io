@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLang, useText } from '../../i18n.ts'
 import { scenarios, type Scenario, type ScenarioId } from './scenarios.ts'
 import { Timeline } from './Timeline.tsx'
+import './Simulation.css'
 
 const allScenarios = Object.values(scenarios)
 const cpuScenarios = allScenarios.filter((scenario) => scenario.workload === 'cpu')

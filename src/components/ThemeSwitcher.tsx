@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react'
 import { readStorage, writeStorage } from '../browserStorage.ts'
 import { useText } from '../i18n.ts'
+import './ThemeSwitcher.css'
 
 type Theme = 'light' | 'dark'
 

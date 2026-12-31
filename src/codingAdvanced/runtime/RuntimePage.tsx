@@ -1,6 +1,7 @@
 import { CodeBlock } from '../../components/CodeBlock.tsx'
 import { useText } from '../../i18n.ts'
 import { manyTasksCode, threadSwitchCode } from './codeExamples.ts'
+import './RuntimePage.css'
 
 // Copied from a real run on .NET 11.
 const threadSwitchOutput = `1. Main starts: thread 2, pool thread: False

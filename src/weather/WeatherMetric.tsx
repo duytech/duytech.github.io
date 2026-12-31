@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import './WeatherMetric.css'
 
 interface WeatherMetricProps {
   icon: string

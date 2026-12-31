@@ -1,0 +1,25 @@
+.runtime-layers {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.runtime-layers li {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+}
+
+/* The lower the layer, the darker the box. */
+.runtime-layers li:nth-child(2) {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.runtime-layers li:nth-child(3) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.runtime-layers li:nth-child(4) {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}

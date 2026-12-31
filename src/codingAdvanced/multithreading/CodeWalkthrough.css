@@ -1,0 +1,112 @@
+.walkthrough-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Room for the longest note, so the code below does not jump. */
+.walkthrough-note {
+  min-height: 3lh;
+}
+
+.walkthrough-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.85rem;
+}
+
+.walkthrough [data-thread] {
+  border-left-color: var(--thread-color);
+  background: color-mix(in srgb, var(--thread-color) 25%, transparent);
+}
+
+.walkthrough [data-thread='main'] {
+  --thread-color: #3b82f6;
+}
+
+.walkthrough [data-thread='worker'] {
+  --thread-color: #22a35a;
+}
+
+.walkthrough-legend span,
+.walkthrough-code li {
+  padding: 0 8px;
+  border-left: 4px solid transparent;
+}
+
+.walkthrough-columns {
+  display: grid;
+  gap: 16px;
+}
+
+.walkthrough-columns > * {
+  min-width: 0;
+}
+
+.walkthrough-status {
+  font-size: 0.85rem;
+}
+
+.walkthrough-status p {
+  margin: 0 0 4px;
+}
+
+.walkthrough-status ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.walkthrough-output {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.walkthrough-output code {
+  white-space: pre-wrap;
+}
+
+.walkthrough-output span {
+  white-space: nowrap;
+}
+
+.walkthrough-output[aria-current='true'] {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.walkthrough-code {
+  margin: 0;
+  padding: 12px 0 12px 32px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.walkthrough-code code {
+  white-space: pre-wrap;
+}
+
+@media (min-width: 640px) {
+  .walkthrough-columns {
+    grid-template-columns: 5fr 3fr;
+  }
+
+  .walkthrough-status {
+    grid-column: 2;
+  }
+
+  .walkthrough-code {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

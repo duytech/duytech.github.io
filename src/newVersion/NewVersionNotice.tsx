@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useText } from '../i18n.ts'
 import { fetchLatestHtml, hasNewVersion } from './newVersion.ts'
+import './NewVersionNotice.css'
 
 const CHECK_INTERVAL_MILLISECONDS = 5 * 60 * 1000
 

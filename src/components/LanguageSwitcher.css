@@ -1,0 +1,34 @@
+.lang-switcher {
+  display: flex;
+  gap: 8px;
+}
+
+.flag-button {
+  display: flex;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.flag-button:hover,
+.flag-button[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.flag-button[aria-pressed='true'] {
+  border-color: currentColor;
+}
+
+.flag-button:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.flag-button svg {
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+}

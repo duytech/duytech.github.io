@@ -1,4 +1,5 @@
 import { highlightsUrl, vietnameseHighlightsSearchUrl, type Match } from './matches.ts'
+import './HighlightsLink.css'
 
 interface HighlightsLinkProps {
   match: Match

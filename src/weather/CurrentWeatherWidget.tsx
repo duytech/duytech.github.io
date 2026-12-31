@@ -13,6 +13,7 @@ import {
 } from './weather.ts'
 import type { AirQuality, CurrentWeather } from './weatherApi.ts'
 import { WeatherMetric } from './WeatherMetric.tsx'
+import './CurrentWeatherWidget.css'
 
 const DAY_ICONS: Record<WeatherCondition, string> = {
   clear: '☀️',

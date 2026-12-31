@@ -1,6 +1,7 @@
 import type { PointerEvent } from 'react'
 import { useText } from '../i18n.ts'
 import type { Action } from './gameControls.ts'
+import './TouchButtons.css'
 
 const TOUCH_BUTTONS: [Action, string][] = [
   ['left', '◀'],

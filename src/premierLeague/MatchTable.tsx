@@ -4,6 +4,7 @@ import { HighlightsLink } from './HighlightsLink.tsx'
 import { kickoffDate, matchStatus, type Match } from './matches.ts'
 import { ScorerList } from './ScorerList.tsx'
 import { TeamName } from './TeamName.tsx'
+import './MatchTable.css'
 
 interface MatchTableProps {
   matches: Match[]

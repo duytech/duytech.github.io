@@ -1,0 +1,22 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-nav a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}

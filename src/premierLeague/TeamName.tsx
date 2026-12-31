@@ -1,3 +1,5 @@
+import './TeamName.css'
+
 interface TeamNameProps {
   name: string
   badgeUrl: string | null

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { highlightCode } from '../../components/highlightCode.ts'
 import { useLang, useText } from '../../i18n.ts'
 import { outputLineNumber, workerStatesAt, type Walkthrough } from './walkthroughs.ts'
+import './CodeWalkthrough.css'
 
 const STEP_MILLISECONDS = 1800
 

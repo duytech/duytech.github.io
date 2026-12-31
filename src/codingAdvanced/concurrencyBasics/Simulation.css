@@ -1,0 +1,11 @@
+.scenario-buttons {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.simulation .run-button {
+  margin-top: 8px;
+  padding: 8px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+}

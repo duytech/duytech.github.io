@@ -1,0 +1,9 @@
+.salary-results tr.muted {
+  opacity: 0.7;
+}
+
+.salary-results tr.total th,
+.salary-results tr.total td {
+  font-weight: 700;
+  border-bottom: none;
+}
