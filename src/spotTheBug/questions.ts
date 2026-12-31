@@ -26,10 +26,11 @@ interface Answer {
   priority: string
 }
 
+const FULL_STACK = 'Full stack'
 const SYSTEM_DESIGN = 'System design'
 
 // In the order the list page shows them. The names are the same in both languages.
-export const questionGroups = ['Backend', 'Frontend', 'Full stack', SYSTEM_DESIGN] as const
+export const questionGroups = ['Backend', 'Frontend', FULL_STACK, SYSTEM_DESIGN] as const
 
 export interface Question {
   id: string
@@ -1531,7 +1532,7 @@ export function ChatRoom({ roomId }: ChatRoomProps) {
   },
   {
     id: 'appointment-booking',
-    group: 'Full stack',
+    group: FULL_STACK,
     title: 'AppointmentBooking (React + .NET)',
     prompt: {
       vi: 'Trang đặt lịch khám này gồm API C# và component React. Từng bên đọc riêng thì có vẻ ổn, không bên nào có lỗi compile, nhưng ghép lại có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi ở cả hai bên, giải thích vì sao và nêu cách sửa:',
@@ -1778,6 +1779,351 @@ export function AppointmentBooking({ doctorId }: AppointmentBookingProps) {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}`,
+  },
+  {
+    id: 'product-reviews',
+    group: FULL_STACK,
+    title: 'ProductReviews (Security, React + .NET)',
+    prompt: {
+      vi: 'Bài này về bảo mật trong trình duyệt. Trang đánh giá sản phẩm gồm API C# và component React, chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi ở API, ở React hoặc ở cả hai, nêu kẻ tấn công làm được gì và cách sửa:',
+      en: 'This one is about security in the browser. The product review page has a C# API and React components. It works for normal users, but has at least 8 security holes. For each one, find the line that causes it in the API, in React or in both, say what an attacker can do, and how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core, EF Core và React 19 (Vite). Frontend ở https://shop.example.com, API ở https://api.example.com',
+        'API đăng nhập (POST api/login) đã được lược bỏ. Nó kiểm tra mật khẩu, giới hạn số lần thử và đặt cookie "login"',
+        'Khách được viết chữ đậm, chữ nghiêng trong đánh giá, nên content là HTML',
+        'Khung chat hỗ trợ ở https://chat.example.net gửi { type: "get-profile" } để hỏi tên và email của khách',
+        'Dịch vụ dịch thuật tính tiền công ty theo số chữ, và nhận ra công ty qua API key',
+        'Email quên mật khẩu được gửi đến địa chỉ trong Customer.Email',
+      ],
+      en: [
+        'ASP.NET Core, EF Core and React 19 (Vite). The frontend is at https://shop.example.com, the API is at https://api.example.com',
+        'The login API (POST api/login) is left out. It checks the password, limits the number of attempts and sets the "login" cookie',
+        'Customers may use bold and italic text in a review, so content is HTML',
+        'The support chat frame at https://chat.example.net sends { type: "get-profile" } to ask for the customer\'s name and email',
+        'The translation service charges the company per word, and knows the company by its API key',
+        'Password reset emails are sent to the address in Customer.Email',
+      ],
+    },
+    hints: {
+      vi: [
+        'Tôi gửi đánh giá có nội dung <img src="x" onerror="alert(1)"> thì những người mở trang này thấy gì?',
+        'Tôi gửi cho bạn link https://shop.example.com/login?returnUrl=https://shop-example.net/login. Đăng nhập xong, bạn đến đâu?',
+        'Bạn đã đăng nhập, rồi mở một trang web lạ. Code JavaScript trên trang đó đọc được gì từ API?',
+        'Một trang web lạ chứa form ẩn, tự gửi đến api/profile/email. Vì sao tài khoản của bạn bị chiếm, dù trang đó không cần chạy fetch?',
+        'Kẻ tấn công chạy được một đoạn script trên trang, vì sao hắn dùng được tài khoản của bạn từ máy của hắn?',
+        'Một trang web lạ mở shop.example.com trong cửa sổ mới rồi gửi cho nó { type: "get-profile" }. Ai nhận được câu trả lời?',
+        'Vì sao hóa đơn dịch thuật tháng này tăng 100 lần, dù số khách không đổi?',
+        'Form chỉ cho chọn 1 đến 5 sao, vì sao điểm trung bình của sản phẩm lại là 502?',
+      ],
+      en: [
+        'I send a review with the content <img src="x" onerror="alert(1)">. What do people who open this page see?',
+        'I send you the link https://shop.example.com/login?returnUrl=https://shop-example.net/login. Where are you after logging in?',
+        'You are logged in and open a strange website. What can the JavaScript on that site read from the API?',
+        'A strange website has a hidden form that sends itself to api/profile/email. Why do you lose your account, although that site never needs to call fetch?',
+        'An attacker gets one script to run on the page. Why can they use your account from their own computer?',
+        'A strange website opens shop.example.com in a new window and sends it { type: "get-profile" }. Who gets the answer?',
+        'Why is the translation bill 100 times higher this month, although the number of customers is the same?',
+        'The form only allows 1 to 5 stars. Why is the average for this product 502?',
+      ],
+    },
+    csharpCode: `// Program.cs
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Shop");
+
+builder.Services.AddControllers();
+builder.Services.AddDbContext<ShopDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy => policy
+        .SetIsOriginAllowed(origin => true)
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials());
+});
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "login";
+        options.Cookie.Domain = "example.com";
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.None;
+        options.Cookie.HttpOnly = false;
+    });
+
+var app = builder.Build();
+app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+
+public class Customer
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+}
+
+public class Review
+{
+    public int Id { get; set; }
+    public int ProductId { get; set; }
+    public string AuthorName { get; set; } = "";
+    public int Stars { get; set; }
+    public string Content { get; set; } = "";
+}
+
+public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<Review> Reviews => Set<Review>();
+}
+
+public record AddReviewRequest(int Stars, [Required, MaxLength(2000)] string Content);
+public record ProfileResponse(string Name, string Email);
+
+[ApiController]
+[Route("api/products/{productId:int}/reviews")]
+public class ReviewsController(ShopDbContext database) : ControllerBase
+{
+    private int CurrentCustomerId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+    [HttpGet]
+    public async Task<List<Review>> GetReviews(int productId)
+    {
+        return await database.Reviews
+            .Where(review => review.ProductId == productId)
+            .OrderByDescending(review => review.Id)
+            .Take(50)
+            .ToListAsync();
+    }
+
+    [HttpPost]
+    [Authorize]
+    public async Task<ActionResult<Review>> AddReview(int productId, AddReviewRequest request)
+    {
+        var customer = await database.Customers.SingleAsync(candidate => candidate.Id == CurrentCustomerId);
+        var newReview = new Review
+        {
+            ProductId = productId,
+            AuthorName = customer.Name,
+            Stars = request.Stars,
+            Content = request.Content
+        };
+        database.Reviews.Add(newReview);
+        await database.SaveChangesAsync();
+        return newReview;
+    }
+}
+
+[ApiController]
+[Authorize]
+[Route("api/profile")]
+public class ProfileController(ShopDbContext database) : ControllerBase
+{
+    private int CurrentCustomerId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+    [HttpGet]
+    public async Task<ProfileResponse> GetProfile()
+    {
+        var customer = await database.Customers.SingleAsync(candidate => candidate.Id == CurrentCustomerId);
+        return new ProfileResponse(customer.Name, customer.Email);
+    }
+
+    [HttpPost("email")]
+    public async Task<IActionResult> ChangeEmail([FromForm, Required, EmailAddress] string newEmail)
+    {
+        var customer = await database.Customers.SingleAsync(candidate => candidate.Id == CurrentCustomerId);
+        customer.Email = newEmail;
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+}`,
+    language: 'tsx',
+    code: `import { useEffect, useState, type SubmitEvent } from 'react'
+
+const API_URL = 'https://api.example.com/api'
+const TRANSLATE_URL = 'https://translate.example.net/v1/translate'
+const TRANSLATE_API_KEY = import.meta.env.VITE_TRANSLATE_API_KEY
+
+interface Review {
+  id: number
+  authorName: string
+  stars: number
+  content: string
+}
+
+interface Profile {
+  name: string
+  email: string
+}
+
+interface ProductReviewsProps {
+  productId: number
+}
+
+export function LoginPage() {
+  const [errorMessage, setErrorMessage] = useState('')
+
+  async function logIn(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const response = await fetch(\`\${API_URL}/login\`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    })
+    if (!response.ok) {
+      setErrorMessage('The email or password is wrong.')
+      return
+    }
+
+    const searchParameters = new URLSearchParams(window.location.search)
+    const returnUrl = searchParameters.get('returnUrl') ?? '/'
+    window.location.assign(returnUrl)
+  }
+
+  return (
+    <form onSubmit={logIn}>
+      <input name="email" aria-label="Email" type="email" required />
+      <input name="password" aria-label="Password" type="password" required />
+      <button type="submit">Log in</button>
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+    </form>
+  )
+}
+
+export function ProductReviews({ productId }: ProductReviewsProps) {
+  const [reviews, setReviews] = useState<Review[]>([])
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [translation, setTranslation] = useState('')
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    let isCurrent = true
+
+    async function loadPage() {
+      const reviewsResponse = await fetch(\`\${API_URL}/products/\${productId}/reviews\`)
+      const loadedReviews = (await reviewsResponse.json()) as Review[]
+      if (isCurrent) {
+        setReviews(loadedReviews)
+      }
+
+      const profileResponse = await fetch(\`\${API_URL}/profile\`, { credentials: 'include' })
+      if (profileResponse.ok && isCurrent) {
+        const loadedProfile = (await profileResponse.json()) as Profile
+        setProfile(loadedProfile)
+      }
+    }
+
+    loadPage().catch(() => setMessage('Could not load the page.'))
+    return () => {
+      isCurrent = false
+    }
+  }, [productId])
+
+  useEffect(() => {
+    function sendProfileToSupportChat(event: MessageEvent) {
+      if (event.data?.type !== 'get-profile') {
+        return
+      }
+
+      const reply = { type: 'profile', profile }
+      event.source?.postMessage(reply, { targetOrigin: event.origin })
+    }
+
+    window.addEventListener('message', sendProfileToSupportChat)
+    return () => window.removeEventListener('message', sendProfileToSupportChat)
+  }, [profile])
+
+  async function addReview(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const stars = Number(formData.get('stars'))
+    if (stars < 1 || stars > 5) {
+      setMessage('Please choose 1 to 5 stars.')
+      return
+    }
+
+    const response = await fetch(\`\${API_URL}/products/\${productId}/reviews\`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stars, content: formData.get('content') }),
+    })
+    if (!response.ok) {
+      setMessage('Could not save the review.')
+      return
+    }
+
+    const newReview = (await response.json()) as Review
+    setReviews((current) => [newReview, ...current])
+  }
+
+  async function changeEmail(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const response = await fetch(\`\${API_URL}/profile/email\`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    })
+    setMessage(response.ok ? 'Your email was changed.' : 'Could not change the email.')
+  }
+
+  async function translateReview(review: Review) {
+    const response = await fetch(TRANSLATE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: \`Bearer \${TRANSLATE_API_KEY}\`,
+      },
+      body: JSON.stringify({ text: review.content }),
+    })
+    const result = (await response.json()) as { translatedText: string }
+    setTranslation(result.translatedText)
+  }
+
+  const totalStars = reviews.reduce((total, review) => total + review.stars, 0)
+  const averageStars = reviews.length > 0 ? totalStars / reviews.length : 0
+
+  return (
+    <section>
+      <h2>Reviews: {averageStars.toFixed(1)} of 5 stars</h2>
+      {message && <p role="alert">{message}</p>}
+      {translation && <p>Translation: {translation}</p>}
+
+      <ul>
+        {reviews.map((review) => (
+          <li key={review.id}>
+            <strong>{review.authorName}</strong>: {review.stars} stars
+            <div dangerouslySetInnerHTML={{ __html: review.content }} />
+            <button type="button" onClick={() => translateReview(review)}>Translate</button>
+          </li>
+        ))}
+      </ul>
+
+      {profile && (
+        <>
+          <form onSubmit={addReview}>
+            <input name="stars" aria-label="Stars" type="number" min="1" max="5" required />
+            <textarea name="content" aria-label="Review" maxLength={2000} required />
+            <button type="submit">Send review</button>
+          </form>
+          <form onSubmit={changeEmail}>
+            <input name="newEmail" aria-label="New email" type="email" required />
+            <button type="submit">Change email</button>
+          </form>
+        </>
+      )}
+
+      <iframe src="https://chat.example.net" title="Support chat" />
     </section>
   )
 }`,
