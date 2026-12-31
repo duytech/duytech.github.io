@@ -1267,6 +1267,196 @@ public class PaymentEventsController(InvoiceDbContext database, IConfiguration c
 }`,
   },
   {
+    id: 'checkout-tests',
+    group: 'Backend',
+    title: 'CheckoutTests (C#, xUnit)',
+    prompt: {
+      vi: 'Bài này về unit test. Cả 8 test đều pass, nhưng các test này có ít nhất 8 lỗi: có test vẫn pass khi code sai, có test sẽ fail dù code đúng. Hãy tìm lỗi trong CheckoutTests.cs, giải thích vì sao và nêu cách sửa. Trong Checkout.cs cũng có 2 lỗi thật mà các test đang che mất:',
+      en: 'This one is about unit tests. All 8 tests pass, but they have at least 8 bugs: some still pass when the code is wrong, and some will fail although the code is right. Find the bugs in CheckoutTests.cs, explain why, and say how to fix them. Checkout.cs also has 2 real bugs that these tests hide:',
+    },
+    context: {
+      vi: [
+        '.NET, xUnit và Moq. Test được viết vào năm 2026, trên máy dùng tiếng Anh (Mỹ)',
+        'Yêu cầu: coupon giảm theo phần trăm, nhưng tối đa 100000 đồng',
+        'Yêu cầu: tổng tiền không bao giờ âm, kể cả khi DiscountRate bị nhập sai',
+        'Yêu cầu: miễn phí giao hàng khi tổng tiền sau giảm giá từ 1000000 đồng trở lên',
+        'xUnit tạo một object CheckoutTests mới cho mỗi test. Khi chạy cả class, Receipt_shows_the_paid_amount chạy trước Paying_charges_the_customer',
+      ],
+      en: [
+        '.NET, xUnit and Moq. The tests were written in 2026, on a computer set to English (US)',
+        'Requirement: a coupon takes a percentage off, but at most 100000 VND',
+        'Requirement: the total is never negative, even when DiscountRate was entered wrong',
+        'Requirement: shipping is free when the total after the discount is 1000000 VND or more',
+        'xUnit creates a new CheckoutTests object for each test. When the whole class runs, Receipt_shows_the_paid_amount runs before Paying_charges_the_customer',
+      ],
+    },
+    hints: {
+      vi: [
+        'Đơn 2000000 đồng dùng coupon 10% phải trả 1900000, code lại tính 1800000. Vì sao Coupon_reduces_the_total vẫn pass?',
+        'Ai đó đổi >= thành > ở dòng tính phí giao hàng. Vì sao không test nào fail?',
+        'Xóa phần kiểm tra giỏ hàng trống trong CalculateTotal, vì sao Empty_cart_is_rejected vẫn pass?',
+        'Xóa phần kiểm tra coupon hết hạn, vì sao Expired_coupon_is_rejected vẫn pass? Exception đến từ đâu?',
+        'Đơn 100000 đồng với DiscountRate 1.5, code thật trả về -20000. Total_is_never_negative đang kiểm tra code nào?',
+        'Code quên gọi ChargeAsync khi khách dùng coupon. Vì sao Paying_charges_the_customer fail khi chạy riêng, nhưng pass khi chạy cả class?',
+        'Không ai sửa code, vì sao đầu năm 2028 có 2 test tự nhiên fail?',
+        'Vì sao Receipt_shows_the_paid_amount pass trên máy bạn nhưng fail trên máy đồng nghiệp dùng Windows tiếng Việt?',
+      ],
+      en: [
+        'A 2000000 VND order with a 10% coupon should cost 1900000, but the code returns 1800000. Why does Coupon_reduces_the_total still pass?',
+        'Someone changes >= to > in the line about free shipping. Why does no test fail?',
+        'You delete the empty cart check in CalculateTotal. Why does Empty_cart_is_rejected still pass?',
+        'You delete the check for expired coupons. Why does Expired_coupon_is_rejected still pass? Where does the exception come from?',
+        'For a 100000 VND order with a DiscountRate of 1.5, the real code returns -20000. Which code does Total_is_never_negative check?',
+        'The code forgets to call ChargeAsync when a coupon is used. Why does Paying_charges_the_customer fail on its own, but pass when the whole class runs?',
+        'Nobody changed the code. Why do 2 tests suddenly fail at the start of 2028?',
+        'Why does Receipt_shows_the_paid_amount pass on your computer but fail for a colleague with Vietnamese Windows?',
+      ],
+    },
+    language: 'csharp',
+    code: `// ===== Checkout.cs =====
+public record Coupon(decimal DiscountRate, DateTimeOffset ExpiresAt);
+
+public interface IPaymentGateway
+{
+    Task ChargeAsync(string orderId, decimal amount);
+}
+
+public interface ITotalCalculator
+{
+    decimal CalculateTotal(decimal itemsTotal, Coupon? coupon);
+}
+
+public class TotalCalculator(TimeProvider timeProvider) : ITotalCalculator
+{
+    private const decimal FreeShippingMinimum = 1_000_000;
+    private const decimal ShippingFee = 30_000;
+
+    public decimal CalculateTotal(decimal itemsTotal, Coupon? coupon)
+    {
+        if (itemsTotal <= 0)
+        {
+            throw new ArgumentException("The cart is empty.");
+        }
+
+        var currentTime = timeProvider.GetUtcNow();
+        if (coupon is not null && coupon.ExpiresAt < currentTime)
+        {
+            throw new InvalidOperationException("The coupon has expired.");
+        }
+
+        var discountRate = coupon?.DiscountRate ?? 0;
+        var discountedTotal = itemsTotal - itemsTotal * discountRate;
+        var isShippingFree = discountedTotal >= FreeShippingMinimum;
+        return isShippingFree ? discountedTotal : discountedTotal + ShippingFee;
+    }
+}
+
+public class CheckoutService(ITotalCalculator totalCalculator, IPaymentGateway paymentGateway)
+{
+    public async Task<string> PayAsync(string orderId, decimal itemsTotal, Coupon? coupon)
+    {
+        var total = totalCalculator.CalculateTotal(itemsTotal, coupon);
+        await paymentGateway.ChargeAsync(orderId, total);
+        return $"Paid {total:N0} VND";
+    }
+}
+
+// ===== CheckoutTests.cs =====
+public class FakePaymentGateway : IPaymentGateway
+{
+    public List<string> ChargedOrderIds { get; } = new();
+
+    public Task ChargeAsync(string orderId, decimal amount)
+    {
+        ChargedOrderIds.Add(orderId);
+        return Task.CompletedTask;
+    }
+}
+
+public class CheckoutTests
+{
+    private static readonly FakePaymentGateway PaymentGateway = new();
+    private static readonly Coupon ValidCoupon = new(0.1m, new DateTimeOffset(2027, 12, 31, 0, 0, 0, TimeSpan.Zero));
+    private static readonly Coupon ExpiredCoupon = new(0.1m, new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero));
+
+    private readonly TotalCalculator _totalCalculator = new(TimeProvider.System);
+
+    [Fact]
+    public void Coupon_reduces_the_total()
+    {
+        var itemsTotal = 2_000_000m;
+
+        var total = _totalCalculator.CalculateTotal(itemsTotal, ValidCoupon);
+
+        var expectedTotal = itemsTotal - itemsTotal * ValidCoupon.DiscountRate;
+        Assert.Equal(expectedTotal, total);
+    }
+
+    [Theory]
+    [InlineData(500_000, 530_000)]
+    [InlineData(2_000_000, 2_000_000)]
+    public void Shipping_is_free_from_1_000_000(int itemsTotal, int expectedTotal)
+    {
+        var total = _totalCalculator.CalculateTotal(itemsTotal, null);
+
+        Assert.Equal(expectedTotal, total);
+    }
+
+    [Fact]
+    public void Empty_cart_is_rejected()
+    {
+        try
+        {
+            _totalCalculator.CalculateTotal(0, null);
+        }
+        catch (ArgumentException exception)
+        {
+            Assert.Equal("The cart is empty.", exception.Message);
+        }
+    }
+
+    [Fact]
+    public async Task Expired_coupon_is_rejected()
+    {
+        var checkoutService = new CheckoutService(null!, PaymentGateway);
+
+        await Assert.ThrowsAnyAsync<Exception>(() => checkoutService.PayAsync("order-1", 200_000, ExpiredCoupon));
+    }
+
+    [Fact]
+    public void Total_is_never_negative()
+    {
+        var tooBigCoupon = new Coupon(1.5m, ValidCoupon.ExpiresAt);
+        var calculatorMock = new Mock<ITotalCalculator>();
+        calculatorMock.Setup(calculator => calculator.CalculateTotal(100_000, tooBigCoupon)).Returns(0);
+
+        var total = calculatorMock.Object.CalculateTotal(100_000, tooBigCoupon);
+
+        Assert.True(total >= 0);
+    }
+
+    [Fact]
+    public async Task Receipt_shows_the_paid_amount()
+    {
+        var checkoutService = new CheckoutService(_totalCalculator, PaymentGateway);
+
+        var receipt = await checkoutService.PayAsync("order-1", 2_000_000, null);
+
+        Assert.Equal("Paid 2,000,000 VND", receipt);
+    }
+
+    [Fact]
+    public async Task Paying_charges_the_customer()
+    {
+        var checkoutService = new CheckoutService(_totalCalculator, PaymentGateway);
+
+        await checkoutService.PayAsync("order-1", 200_000, ValidCoupon);
+
+        Assert.Contains("order-1", PaymentGateway.ChargedOrderIds);
+    }
+}`,
+  },
+  {
     id: 'payment-events',
     group: 'Frontend',
     title: 'PaymentEvents (TypeScript)',
