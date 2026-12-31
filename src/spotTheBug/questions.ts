@@ -278,6 +278,185 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender) : BackgroundServ
 }`,
   },
   {
+    id: 'product-catalog',
+    group: 'Backend',
+    title: 'ProductCatalog (C#, Redis)',
+    prompt: {
+      vi: 'Bài này về caching. Class này lưu dữ liệu sản phẩm vào Redis để trang bán hàng chạy nhanh hơn. Code compile được nhưng có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, giải thích vì sao và nêu cách sửa:',
+      en: 'This one is about caching. This class keeps product data in Redis to make the shop faster. The code compiles but has at least 8 bugs. For each bug, find the line that causes it, explain why, and say how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core và EF Core, SQL Server, một Redis dùng chung cho 4 server',
+        'Mỗi khách có DiscountRate riêng: 0.1 nghĩa là giảm 10%',
+        'Sau khi cửa hàng gọi ChangePriceAsync, khách phải thấy giá mới ngay ở mọi trang',
+        'Mỗi đêm, một job khác cập nhật giá thẳng vào database. Giá này được phép hiện chậm tối đa 10 phút',
+        'Truy vấn sản phẩm bán chạy mất 3 giây, trang chủ có 1.000 request mỗi giây',
+        'Khách được tìm với từ khóa bất kỳ',
+      ],
+      en: [
+        'ASP.NET Core and EF Core, SQL Server, one Redis shared by 4 servers',
+        'Each customer has their own DiscountRate: 0.1 means 10% off',
+        'After the shop calls ChangePriceAsync, customers must see the new price on every page right away',
+        'Every night another job updates prices directly in the database. These prices may show up at most 10 minutes late',
+        'The best sellers query takes 3 seconds, and the home page gets 1,000 requests per second',
+        'Customers can search for any keyword',
+      ],
+    },
+    hints: {
+      vi: [
+        'Khách thường mở một sản phẩm ngay sau khách VIP, vì sao lại thấy giá của khách VIP?',
+        'Một khách mở sản phẩm đúng lúc cửa hàng đang đổi giá, vì sao sau đó mọi người vẫn thấy giá cũ?',
+        'Cửa hàng đổi giá, trang chi tiết đã đúng, vì sao trang chủ vẫn hiện giá cũ?',
+        'Job ban đêm đổi giá lúc 2 giờ. Đến trưa, vì sao sản phẩm ít người xem có giá đúng, còn sản phẩm đông người xem nhất vẫn giữ giá cũ?',
+        'Số sản phẩm không tăng, vì sao bộ nhớ của Redis cứ đầy dần?',
+        'Vì sao cứ mỗi giờ một lần, database lại quá tải trong vài giây?',
+        '100 người xem một sản phẩm cùng lúc, vì sao số lượt xem chỉ tăng vài lượt?',
+        'Redis bị sập, database vẫn chạy tốt, vì sao cả trang bán hàng cũng dừng?',
+      ],
+      en: [
+        'A normal customer opens a product right after a VIP customer. Why do they see the VIP price?',
+        'A customer opens a product just as the shop changes its price. Why does everyone still see the old price afterwards?',
+        'The shop changes a price and the details page is right. Why does the home page still show the old price?',
+        'The night job changes prices at 2:00. At noon, why is the price right for a product few people open, but still old for the most popular one?',
+        'The number of products does not grow. Why does the memory of Redis slowly fill up?',
+        'Why is the database overloaded for a few seconds once every hour?',
+        '100 people open a product at the same time. Why does the view count go up by only a few?',
+        'Redis is down but the database is fine. Why does the whole shop stop too?',
+      ],
+    },
+    language: 'csharp',
+    code: `// Program.cs
+builder.Services.AddDbContext<ShopDbContext>(options => options.UseSqlServer(shopConnectionString));
+builder.Services.AddStackExchangeRedisCache(options => options.Configuration = redisConnectionString);
+builder.Services.AddScoped<ProductCatalog>();
+
+public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public decimal Price { get; set; }
+    public int SoldCount { get; set; }
+}
+
+public class Customer
+{
+    public int Id { get; set; }
+    public decimal DiscountRate { get; set; }
+}
+
+public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+{
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<Customer> Customers => Set<Customer>();
+}
+
+public record ProductDetails(int Id, string Name, decimal PriceForCustomer);
+public record ProductSummary(int Id, string Name, decimal Price);
+
+public class ProductCatalog(ShopDbContext database, IDistributedCache cache)
+{
+    private const string BestSellersKey = "best-sellers";
+
+    public async Task<ProductDetails?> GetProductAsync(int productId, int customerId)
+    {
+        var cacheKey = $"product:{productId}";
+        var cachedJson = await cache.GetStringAsync(cacheKey);
+        if (cachedJson is not null)
+        {
+            return JsonSerializer.Deserialize<ProductDetails>(cachedJson);
+        }
+
+        var product = await database.Products
+            .AsNoTracking()
+            .SingleOrDefaultAsync(candidate => candidate.Id == productId);
+        if (product is null)
+        {
+            return null;
+        }
+
+        var customer = await database.Customers.SingleAsync(candidate => candidate.Id == customerId);
+        var discount = product.Price * customer.DiscountRate;
+        var details = new ProductDetails(product.Id, product.Name, product.Price - discount);
+
+        var cacheOptions = new DistributedCacheEntryOptions
+        {
+            SlidingExpiration = TimeSpan.FromMinutes(10)
+        };
+        var detailsJson = JsonSerializer.Serialize(details);
+        await cache.SetStringAsync(cacheKey, detailsJson, cacheOptions);
+        return details;
+    }
+
+    public async Task<List<ProductSummary>> GetBestSellersAsync()
+    {
+        var cachedJson = await cache.GetStringAsync(BestSellersKey);
+        if (cachedJson is not null)
+        {
+            return JsonSerializer.Deserialize<List<ProductSummary>>(cachedJson)!;
+        }
+
+        var bestSellers = await database.Products
+            .OrderByDescending(product => product.SoldCount)
+            .Take(20)
+            .Select(product => new ProductSummary(product.Id, product.Name, product.Price))
+            .ToListAsync();
+
+        var cacheOptions = new DistributedCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
+        };
+        var bestSellersJson = JsonSerializer.Serialize(bestSellers);
+        await cache.SetStringAsync(BestSellersKey, bestSellersJson, cacheOptions);
+        return bestSellers;
+    }
+
+    public async Task<List<int>> SearchProductIdsAsync(string keyword)
+    {
+        var cacheKey = $"search:{keyword}";
+        var cachedJson = await cache.GetStringAsync(cacheKey);
+        if (cachedJson is not null)
+        {
+            return JsonSerializer.Deserialize<List<int>>(cachedJson)!;
+        }
+
+        var productIds = await database.Products
+            .Where(product => product.Name.Contains(keyword))
+            .OrderBy(product => product.Id)
+            .Take(50)
+            .Select(product => product.Id)
+            .ToListAsync();
+
+        var productIdsJson = JsonSerializer.Serialize(productIds);
+        await cache.SetStringAsync(cacheKey, productIdsJson);
+        return productIds;
+    }
+
+    public async Task ChangePriceAsync(int productId, decimal newPrice)
+    {
+        await cache.RemoveAsync($"product:{productId}");
+
+        var product = await database.Products.SingleAsync(candidate => candidate.Id == productId);
+        product.Price = newPrice;
+        await database.SaveChangesAsync();
+    }
+
+    public async Task<int> CountViewAsync(int productId)
+    {
+        var cacheKey = $"views:{productId}";
+        var savedCount = await cache.GetStringAsync(cacheKey);
+        var viewCount = savedCount is null ? 1 : int.Parse(savedCount) + 1;
+
+        var cacheOptions = new DistributedCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromDays(1)
+        };
+        await cache.SetStringAsync(cacheKey, viewCount.ToString(), cacheOptions);
+        return viewCount;
+    }
+}`,
+  },
+  {
     id: 'photo-importer',
     group: 'Backend',
     title: 'PhotoImporter (C#, Thread + Task)',
