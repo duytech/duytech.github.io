@@ -999,6 +999,274 @@ BEGIN
 END;`,
   },
   {
+    id: 'invoice-import',
+    group: 'Backend',
+    title: 'InvoiceImport (Security, ASP.NET Core)',
+    prompt: {
+      vi: 'Bài này về bảo mật khi nhận file và webhook. API hóa đơn này compile được và chạy đúng với người dùng bình thường, nhưng có ít nhất 8 lỗ hổng. Với mỗi lỗ hổng, hãy tìm dòng gây lỗi, nêu kẻ tấn công làm được gì và cách sửa:',
+      en: 'This one is about security when receiving files and webhooks. This invoice API compiles and works for normal users, but has at least 8 security holes. For each one, find the line that causes it, say what an attacker can do, and how to fix it:',
+    },
+    context: {
+      vi: [
+        'ASP.NET Core và EF Core, SQL Server. Frontend và API cùng một domain, đăng nhập bằng cookie',
+        'Phần đăng nhập đã được lược bỏ. Ai cũng đăng ký được một công ty, CompanyId nằm trong cookie',
+        'Người dùng mở file bằng link api/files/{id} ngay trong trình duyệt. Mỗi request tối đa 30 MB',
+        'Server nằm trong mạng nội bộ, cùng với các trang quản trị không cần đăng nhập',
+        'File trong thư mục imports được một job nền đọc sau. Code của job đã được lược bỏ',
+        'Ngân hàng gọi api/payment-events khi có tiền vào, kèm chữ ký trong header X-Signature. Người trả tiền tự nhập số tiền',
+        'Ngân hàng gửi lần lượt từng sự kiện, và gửi lại nếu không nhận được trả lời trong 10 giây',
+        'Company.Balance là số tiền công ty rút được về ngân hàng',
+      ],
+      en: [
+        'ASP.NET Core and EF Core, SQL Server. The frontend and the API are on the same domain, with a login cookie',
+        'Login is left out. Anyone can sign up a company, and CompanyId is in the cookie',
+        'Users open a file with the link api/files/{id} right in the browser. A request can be at most 30 MB',
+        'The server is in an internal network, next to admin pages that need no login',
+        'A background job reads the files in the imports folder later. Its code is left out',
+        'The bank calls api/payment-events when money arrives, with a signature in the X-Signature header. The payer types the amount',
+        'The bank sends events one at a time, and sends an event again if it gets no reply within 10 seconds',
+        'Company.Balance is the money the company can withdraw to its bank account',
+      ],
+    },
+    hints: {
+      vi: [
+        'Tôi tự gọi api/payment-events mà không gửi header X-Signature thì sao?',
+        'Ngân hàng không nhận được trả lời kịp nên gửi lại sự kiện. Số dư tăng mấy lần?',
+        'Hóa đơn 5000000 đồng, khách chỉ chuyển 1 đồng, vì sao hóa đơn vẫn được ghi là đã thanh toán?',
+        'Tôi nhập link http://localhost:8080/admin để tải hóa đơn, rồi mở file vừa tải thì thấy gì?',
+        'Tôi upload một file HTML có chứa script rồi gửi link cho đồng nghiệp cùng công ty. Họ bấm vào thì sao?',
+        'Trong file ZIP có một file tên là ../../appsettings.json. Nó được ghi vào đâu?',
+        'File ZIP chỉ có 10 MB, vì sao ổ đĩa của server bị đầy?',
+        'Số hóa đơn trong file XML là &secret;, vì sao kết quả trả về lại chứa nội dung một file trên server?',
+      ],
+      en: [
+        'What if I call api/payment-events myself, without the X-Signature header?',
+        'The bank gets no reply in time and sends the event again. How many times does the balance go up?',
+        'The invoice is 5000000 VND and the customer sends only 1 VND. Why is the invoice still marked as paid?',
+        'I enter the link http://localhost:8080/admin to download an invoice, then open the saved file. What do I see?',
+        'I upload an HTML file with a script in it and send the link to a colleague in my company. What happens when they click it?',
+        'A ZIP file contains a file named ../../appsettings.json. Where is it written?',
+        'The ZIP file is only 10 MB. Why is the server\'s disk full?',
+        'The invoice number in the XML file is &secret;. Why does the response contain a file from the server?',
+      ],
+    },
+    language: 'csharp',
+    code: `// Program.cs
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Invoices");
+
+builder.Services.AddControllers();
+builder.Services.AddDbContext<InvoiceDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
+builder.Services.AddHttpClient("download", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.MaxResponseContentBufferSize = 10_000_000;
+});
+
+var app = builder.Build();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+
+public class Company
+{
+    public int Id { get; set; }
+    public decimal Balance { get; set; }
+}
+
+public class Invoice
+{
+    public int Id { get; set; }
+    public int CompanyId { get; set; }
+    public string Number { get; set; } = "";
+    public decimal Amount { get; set; }
+    public bool IsPaid { get; set; }
+}
+
+public class StoredFile
+{
+    public Guid Id { get; set; }
+    public int CompanyId { get; set; }
+    public string ContentType { get; set; } = "";
+}
+
+public class InvoiceDbContext(DbContextOptions<InvoiceDbContext> options) : DbContext(options)
+{
+    public DbSet<Company> Companies => Set<Company>();
+    public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
+}
+
+public record DownloadRequest([Required] Uri FileUrl);
+public record PaymentEvent(string EventId, int InvoiceId, decimal Amount);
+
+[ApiController]
+[Authorize]
+[Route("api/files")]
+public class FilesController(
+    InvoiceDbContext database,
+    IHttpClientFactory httpClientFactory,
+    IWebHostEnvironment environment) : ControllerBase
+{
+    private int CurrentCompanyId => int.Parse(User.FindFirstValue("CompanyId")!);
+
+    [HttpPost]
+    public async Task<ActionResult<Guid>> UploadFile(IFormFile file)
+    {
+        await using var fileStream = file.OpenReadStream();
+        return await SaveFileAsync(fileStream, file.ContentType);
+    }
+
+    [HttpPost("from-url")]
+    public async Task<ActionResult<Guid>> DownloadFromUrl(DownloadRequest request)
+    {
+        var client = httpClientFactory.CreateClient("download");
+        var content = await client.GetByteArrayAsync(request.FileUrl);
+        using var contentStream = new MemoryStream(content);
+        return await SaveFileAsync(contentStream, "application/pdf");
+    }
+
+    [HttpGet("{fileId:guid}")]
+    public async Task<IActionResult> OpenFile(Guid fileId)
+    {
+        var storedFile = await database.StoredFiles.FindAsync(fileId);
+        if (storedFile is null || storedFile.CompanyId != CurrentCompanyId)
+        {
+            return NotFound();
+        }
+
+        var filePath = GetFilePath(fileId);
+        return PhysicalFile(filePath, storedFile.ContentType);
+    }
+
+    [HttpPost("zip")]
+    public IActionResult UploadZip(IFormFile zipFile)
+    {
+        var importId = Guid.NewGuid().ToString();
+        var importFolder = Path.Combine(environment.ContentRootPath, "imports", importId);
+
+        using var zipStream = zipFile.OpenReadStream();
+        using var archive = new ZipArchive(zipStream);
+        foreach (var entry in archive.Entries)
+        {
+            var isFolder = entry.Name == "";
+            if (isFolder)
+            {
+                continue;
+            }
+
+            var destinationPath = Path.Combine(importFolder, entry.FullName);
+            var destinationFolder = Path.GetDirectoryName(destinationPath)!;
+            Directory.CreateDirectory(destinationFolder);
+            entry.ExtractToFile(destinationPath, overwrite: true);
+        }
+
+        return Accepted();
+    }
+
+    private async Task<Guid> SaveFileAsync(Stream content, string contentType)
+    {
+        var storedFile = new StoredFile
+        {
+            Id = Guid.NewGuid(),
+            CompanyId = CurrentCompanyId,
+            ContentType = contentType
+        };
+
+        var filePath = GetFilePath(storedFile.Id);
+        await using (var fileOnDisk = System.IO.File.Create(filePath))
+        {
+            await content.CopyToAsync(fileOnDisk);
+        }
+
+        database.StoredFiles.Add(storedFile);
+        await database.SaveChangesAsync();
+        return storedFile.Id;
+    }
+
+    private string GetFilePath(Guid fileId)
+    {
+        return Path.Combine(environment.ContentRootPath, "files", fileId.ToString());
+    }
+}
+
+[ApiController]
+[Authorize]
+[Route("api/invoices")]
+public class InvoicesController(InvoiceDbContext database) : ControllerBase
+{
+    private int CurrentCompanyId => int.Parse(User.FindFirstValue("CompanyId")!);
+
+    [HttpPost("xml")]
+    public async Task<ActionResult<Invoice>> ImportXml(IFormFile xmlFile)
+    {
+        var readerSettings = new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Parse,
+            XmlResolver = new XmlUrlResolver()
+        };
+        using var xmlStream = xmlFile.OpenReadStream();
+        using var xmlReader = XmlReader.Create(xmlStream, readerSettings);
+        var invoiceElement = XDocument.Load(xmlReader).Root!;
+
+        var newInvoice = new Invoice
+        {
+            CompanyId = CurrentCompanyId,
+            Number = invoiceElement.Element("Number")!.Value,
+            Amount = (decimal)invoiceElement.Element("Amount")!
+        };
+        database.Invoices.Add(newInvoice);
+        await database.SaveChangesAsync();
+        return newInvoice;
+    }
+}
+
+[ApiController]
+[Route("api/payment-events")]
+public class PaymentEventsController(InvoiceDbContext database, IConfiguration configuration) : ControllerBase
+{
+    [HttpPost]
+    public async Task<IActionResult> ReceivePaymentEvent()
+    {
+        using var bodyReader = new StreamReader(Request.Body);
+        var body = await bodyReader.ReadToEndAsync();
+
+        string? signature = Request.Headers["X-Signature"];
+        if (signature is not null && !IsSignatureValid(body, signature))
+        {
+            return Unauthorized();
+        }
+
+        var paymentEvent = JsonSerializer.Deserialize<PaymentEvent>(body, JsonSerializerOptions.Web)!;
+        var invoice = await database.Invoices.FindAsync(paymentEvent.InvoiceId);
+        if (invoice is null)
+        {
+            return NotFound();
+        }
+
+        var company = await database.Companies.SingleAsync(candidate => candidate.Id == invoice.CompanyId);
+        company.Balance += paymentEvent.Amount;
+        invoice.IsPaid = true;
+        await database.SaveChangesAsync();
+        return NoContent();
+    }
+
+    private bool IsSignatureValid(string body, string signature)
+    {
+        var secretBytes = Encoding.UTF8.GetBytes(configuration["Bank:WebhookSecret"]!);
+        var bodyBytes = Encoding.UTF8.GetBytes(body);
+        var expectedSignatureBytes = HMACSHA256.HashData(secretBytes, bodyBytes);
+        var expectedSignature = Convert.ToHexString(expectedSignatureBytes);
+
+        var expectedTextBytes = Encoding.UTF8.GetBytes(expectedSignature);
+        var receivedTextBytes = Encoding.UTF8.GetBytes(signature);
+        return CryptographicOperations.FixedTimeEquals(expectedTextBytes, receivedTextBytes);
+    }
+}`,
+  },
+  {
     id: 'payment-events',
     group: 'Frontend',
     title: 'PaymentEvents (TypeScript)',
