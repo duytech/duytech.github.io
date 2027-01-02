@@ -3658,6 +3658,120 @@ await db.SaveChangesAsync(ct);`,
     },
   },
   {
+    id: 'hotel-booking-design',
+    group: SYSTEM_DESIGN,
+    title: 'Hotel booking (System design)',
+    prompt: {
+      vi: 'Đây là thiết kế một hệ thống đặt phòng khách sạn, có ít nhất 10 vấn đề. Bạn đóng vai senior đang review thiết kế này. Với mỗi vấn đề, bạn nêu 3 ý ngắn: sai ở đâu, hậu quả thực tế với khách hoặc khách sạn và cách sửa.',
+      en: 'This is the design of a hotel booking system, and it has at least 10 problems. You are the senior engineer reviewing the design. For each problem, give 3 short points: what is wrong, the real consequence for the guest or the hotel and how to fix it.',
+    },
+    context: {
+      vi: [
+        '2.000 khách sạn ở nhiều nước, khách đặt phòng từ khắp thế giới. Server đặt ở Việt Nam và chạy giờ Việt Nam',
+        'Khách chọn một phòng cụ thể, ngày nhận phòng và ngày trả phòng. Khách trả phòng buổi trưa, khách mới nhận phòng từ 14:00 cùng ngày',
+        'Các khách sạn cũng bán chính những phòng này trên các trang đặt phòng khác',
+        'Yêu cầu: một phòng không bao giờ bị bán hai lần cho cùng một đêm, và khách không bị trừ tiền hai lần',
+      ],
+      en: [
+        '2,000 hotels in many countries, with guests booking from all over the world. The servers are in Vietnam and use Vietnam time',
+        'The guest picks a specific room, a check-in date and a check-out date. Guests leave at noon, and new guests can check in from 14:00 on the same day',
+        'The hotels also sell these same rooms on other booking sites',
+        'Requirements: a room is never sold twice for the same night, and a guest is never charged twice',
+      ],
+    },
+    language: 'text',
+    code: {
+      vi: `      Web và app
+            |
+      Load Balancer
+            |
+     API x 4 server -----> Cổng thanh toán
+     (kèm job nền)  <----- (webhook)
+      |           |
+      |           +------> Dịch vụ email
+      |
+  SQL Server <--- file CSV mỗi đêm ---> Trang đặt phòng khác`,
+      en: `      Web and app
+            |
+      Load Balancer
+            |
+     API x 4 servers ----> Payment gateway
+     (+ background  <----- (webhook)
+        jobs)     |
+      |           +------> Email service
+      |
+  SQL Server <--- CSV file every night ---> Other booking sites`,
+    },
+    design: {
+      vi: [
+        {
+          description: 'Khi khách bấm "Đặt phòng", API làm lần lượt:',
+          steps: [
+            'Đọc các đơn đặt và các lượt giữ chỗ của phòng đó',
+            'Nếu không có lượt nào trùng ngày thì thêm một lượt giữ chỗ 15 phút',
+            'Chuyển khách sang trang của cổng thanh toán',
+          ],
+        },
+        { description: 'Hai lượt đặt được coi là trùng ngày khi: ngày nhận cũ <= ngày trả mới và ngày trả cũ >= ngày nhận mới.' },
+        { description: 'Mỗi giờ, một job xóa các lượt giữ chỗ đã quá 15 phút. Khi tìm phòng trống, mọi lượt giữ chỗ còn trong database đều được tính là đang giữ.' },
+        { description: 'Trang web đếm ngược 15 phút và khóa nút thanh toán khi hết giờ. Khi tiền về, server tạo đơn đặt phòng mà không kiểm tra lại lượt giữ chỗ.' },
+        { description: 'Cổng thanh toán gọi webhook khi khách trả tiền xong, và gọi lại nếu không nhận được trả lời. Mỗi lần được gọi, server tạo một đơn đặt phòng và gửi email xác nhận.' },
+        { description: 'Trang web lấy 0 giờ của ngày khách chọn theo giờ trên máy khách, đổi sang UTC rồi lưu. Khách sạn xem ngày này theo giờ của khách sạn.' },
+        { description: 'Khách được hủy miễn phí trước 18:00 ngày hôm trước ngày nhận phòng. Server so sánh với giờ hiện tại của chính nó.' },
+        { description: 'Lúc 8:00 mỗi sáng, job trên cả 4 server tìm các đơn nhận phòng vào ngày mai và gửi email nhắc khách.' },
+        { description: 'Mỗi đêm, hệ thống nhận file CSV các đơn từ những trang đặt phòng khác, và gửi lại file các đơn của mình.' },
+        { description: 'Khi khách hủy, server xóa đơn khỏi database rồi gọi cổng thanh toán để hoàn tiền.' },
+      ],
+      en: [
+        {
+          description: 'When the guest clicks "Book", the API does these steps in order:',
+          steps: [
+            'Read the bookings and holds of that room',
+            'If none of them overlap the dates, add a hold for 15 minutes',
+            'Send the guest to the page of the payment gateway',
+          ],
+        },
+        { description: 'Two stays count as overlapping when: old check-in date <= new check-out date and old check-out date >= new check-in date.' },
+        { description: 'Every hour, a job deletes the holds that are older than 15 minutes. When searching for free rooms, every hold still in the database counts as active.' },
+        { description: 'The website counts down 15 minutes and disables the payment button at the end. When the money arrives, the server creates the booking without checking the hold again.' },
+        { description: 'The payment gateway calls a webhook when the guest has paid, and calls it again if it gets no reply. On every call, the server creates a booking and sends a confirmation email.' },
+        { description: 'The website takes midnight of the chosen date in the time zone of the guest\'s device, converts it to UTC and saves it. The hotel sees this date in the hotel\'s own time zone.' },
+        { description: 'A guest can cancel for free until 18:00 on the day before check-in. The server compares this with its own current time.' },
+        { description: 'At 8:00 every morning, a job on each of the 4 servers finds the bookings that check in tomorrow and sends a reminder email.' },
+        { description: 'Every night, the system receives a CSV file with the bookings from the other sites, and sends back a file with its own bookings.' },
+        { description: 'When a guest cancels, the server deletes the booking from the database and then calls the payment gateway for a refund.' },
+      ],
+    },
+    hints: {
+      vi: [
+        'Hai khách bấm "Đặt phòng" cho cùng một phòng, cách nhau 10 mili giây, thì sao?',
+        'Một khách trả phòng ngày 10, khách khác muốn nhận phòng đó ngày 10. Hệ thống trả lời thế nào?',
+        'Khách giữ chỗ lúc 9:01 rồi bỏ đi, job chạy lúc đúng mỗi giờ. Đến mấy giờ phòng mới bán lại được?',
+        'Khách mở trang của cổng thanh toán ở phút 14 và trả tiền ở phút 20. Phòng lúc đó thuộc về ai?',
+        'Server xử lý xong nhưng trả lời webhook chậm. Khách có mấy đơn đặt phòng và nhận mấy email?',
+        'Khách ở Việt Nam đặt phòng ở Paris, nhận phòng ngày 10 tháng 3. Khách sạn thấy ngày nào?',
+        'Khách hủy phòng ở Paris lúc 15:00 giờ Paris, ngày hôm trước ngày nhận phòng. Có bị mất tiền không?',
+        'Sáng mai khách nhận được mấy email nhắc? Khách ở New York nhận lúc mấy giờ?',
+        'Phòng vừa được bán trên trang khác lúc 9:00 sáng. Hệ thống của bạn biết khi nào?',
+        'Hủy xong, gọi hoàn tiền bị lỗi. Khách gọi điện hỏi thì nhân viên tìm đơn ở đâu?',
+        'Câu thêm điểm: nếu chỉ được sửa 2 thứ trước mùa du lịch, bạn chọn gì và vì sao?',
+      ],
+      en: [
+        'Two guests click "Book" for the same room, 10 milliseconds apart. What happens?',
+        'One guest checks out on the 10th, and another wants to check in to that room on the 10th. What does the system say?',
+        'A guest holds a room at 9:01 and leaves, and the job runs on the hour. When can the room be sold again?',
+        'A guest opens the page of the payment gateway in minute 14 and pays in minute 20. Whose room is it then?',
+        'The server finishes the work but answers the webhook too slowly. How many bookings does the guest have, and how many emails?',
+        'A guest in Vietnam books a room in Paris with check-in on March 10. Which date does the hotel see?',
+        'A guest cancels a room in Paris at 15:00 Paris time, on the day before check-in. Do they lose their money?',
+        'How many reminder emails does the guest get tomorrow morning? What time is it for a guest in New York?',
+        'The room was just sold on another site at 9:00 in the morning. When does your system know?',
+        'The booking is cancelled, but the refund call fails. When the guest phones, where do the staff find the booking?',
+        'Bonus: if you could fix only 2 things before the holiday season, which would you choose and why?',
+      ],
+    },
+  },
+  {
     id: 'chat-design',
     group: SYSTEM_DESIGN,
     title: 'Chat app (System design)',
