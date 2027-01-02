@@ -13,7 +13,7 @@ test('the list opens one question on its own page', async ({ page }) => {
 
 test('the list shows every question once, in groups', async ({ page }) => {
   await page.goto('/spot-the-bug')
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Backend', 'Frontend', 'Full stack', 'System design'])
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Backend', 'Frontend', 'Full stack', 'DevOps', 'System design'])
   await expect(page.getByRole('main').getByRole('link')).toHaveCount(questions.length)
   await expect(page.getByRole('list', { name: 'Full stack' }).getByRole('link')).toHaveText(['AppointmentBooking (React + .NET)', 'ProductReviews (Security, React + .NET)'])
 })

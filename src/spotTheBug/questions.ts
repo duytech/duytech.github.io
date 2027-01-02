@@ -30,7 +30,7 @@ const FULL_STACK = 'Full stack'
 const SYSTEM_DESIGN = 'System design'
 
 // In the order the list page shows them. The names are the same in both languages.
-export const questionGroups = ['Backend', 'Frontend', FULL_STACK, SYSTEM_DESIGN] as const
+export const questionGroups = ['Backend', 'Frontend', FULL_STACK, 'DevOps', SYSTEM_DESIGN] as const
 
 export interface Question {
   id: string
@@ -3290,6 +3290,118 @@ export class OrderBoard implements OnInit {
     return this.http.get<Order[]>(url, { params: { keyword } })
   }
 }`,
+  },
+  {
+    id: 'shop-deploy',
+    group: 'DevOps',
+    title: 'ShopDeploy (Docker, GitHub Actions)',
+    prompt: {
+      vi: 'Bài này về Docker và CI/CD. Dockerfile và workflow này build được và đưa API lên server, nhưng có ít nhất 8 lỗi. Với mỗi lỗi, hãy tìm dòng gây lỗi, nêu hậu quả thực tế và cách sửa:',
+      en: 'This one is about Docker and CI/CD. This Dockerfile and workflow build the API and put it on the server, but have at least 8 bugs. For each bug, find the line that causes it, say what really happens because of it, and how to fix it:',
+    },
+    context: {
+      vi: [
+        'API Node.js viết bằng TypeScript, npm start chạy lệnh node dist/server.js',
+        'NPM_TOKEN dùng để tải các thư viện nội bộ của công ty. Khi chạy, API không cần token này',
+        'Nhiều team và đối tác bên ngoài tải được image từ registry.example.com',
+        'Runner là máy của công ty, giữ lại cache của Docker giữa các lần chạy, và đã đăng nhập sẵn vào registry và server',
+        'File .dockerignore đã bỏ qua node_modules, .git và .env',
+        'Khi nhận SIGTERM, server.js xử lý nốt các request đang chạy rồi mới thoát',
+        'Cửa hàng chấp nhận API dừng vài giây mỗi lần deploy',
+      ],
+      en: [
+        'A Node.js API written in TypeScript. npm start runs node dist/server.js',
+        'NPM_TOKEN is used to download the private libraries of the company. The running API does not need it',
+        'Many teams and outside partners can pull images from registry.example.com',
+        'The runner is a company machine. It keeps the Docker cache between runs and is already logged in to the registry and the server',
+        'The .dockerignore file already skips node_modules, .git and .env',
+        'When it gets SIGTERM, server.js finishes the running requests and then exits',
+        'The shop accepts that the API stops for a few seconds on each deploy',
+      ],
+    },
+    hints: {
+      vi: [
+        'File .npmrc đã bị xóa bằng RUN rm, vì sao đối tác tải image về vẫn lấy được NPM_TOKEN?',
+        'Kẻ tấn công chạy được lệnh trong container qua một lỗ hổng của API. Họ có quyền của user nào?',
+        'Code chạy thật chỉ vài MB, vì sao image nặng hơn 1 GB? Trong image có gì mà API không cần?',
+        'Chỉ sửa một dòng code, vì sao mỗi lần build vẫn mất 5 phút để tải lại mọi thư viện?',
+        'Không ai sửa code hay thư viện, vì sao bản build hôm nay lỗi, còn hôm qua vẫn chạy?',
+        'npm test fail, vì sao bản lỗi vẫn lên server?',
+        'Bản mới bị lỗi, bạn muốn quay về bản hôm qua. Bạn chạy lại image nào?',
+        'Vì sao docker stop luôn phải chờ đủ 10 giây, rồi các request đang chạy vẫn bị ngắt?',
+      ],
+      en: [
+        'The .npmrc file is deleted with RUN rm. Why can a partner who pulls the image still get NPM_TOKEN?',
+        'An attacker can run commands in the container through a security hole in the API. Which user\'s permissions do they have?',
+        'The code that runs is only a few MB. Why is the image more than 1 GB? What is in it that the API does not need?',
+        'You change only one line of code. Why does each build still spend 5 minutes downloading every library again?',
+        'Nobody changed the code or the libraries. Why does the build fail today, when it worked yesterday?',
+        'npm test fails. Why does the broken version still reach the server?',
+        'The new version is broken and you want to go back to yesterday\'s version. Which image do you run?',
+        'Why does docker stop always wait the full 10 seconds, and then still cut off the running requests?',
+      ],
+    },
+    language: 'yaml',
+    code: `# ===== Dockerfile =====
+FROM node:latest
+WORKDIR /app
+
+ARG NPM_TOKEN
+COPY . .
+RUN echo "//npm.example.com/:_authToken=$NPM_TOKEN" > .npmrc
+RUN npm ci
+RUN rm .npmrc
+RUN npm run build
+
+EXPOSE 3000
+CMD npm start
+
+# ===== .github/workflows/deploy.yml =====
+name: Deploy shop API
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+env:
+  IMAGE: registry.example.com/shop-api:latest
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.example.com
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: \${{ secrets.NPM_TOKEN }}
+      - run: npm test
+
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build --pull --build-arg NPM_TOKEN=\${{ secrets.NPM_TOKEN }} --tag $IMAGE .
+      - name: Push the image
+        run: docker push $IMAGE
+      - name: Restart the API on the server
+        run: |
+          ssh deploy@shop.example.com "
+            docker pull $IMAGE
+            docker stop shop-api
+            docker rm shop-api
+            docker run --detach --name shop-api --publish 3000:3000 --env-file /etc/shop-api.env $IMAGE
+          "`,
   },
   {
     id: 'flash-sale-design',
